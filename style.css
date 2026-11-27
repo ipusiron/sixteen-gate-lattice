@@ -248,7 +248,7 @@ svg.lattice.show-band .balance-band { display: inline; }
 .venn-on { fill: var(--venn-on); }
 .venn-off { fill: var(--venn-off); }
 .venn-edge { fill: none; stroke: var(--venn-edge); stroke-width: 1; }
-.venn-name { fill: var(--ink); font-weight: 700; }
+.venn-name { fill: var(--ink); font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
 .arrow-head.looser { fill: var(--up-line); }
 .arrow-head.stricter { fill: var(--down-line); }
 .arrow-head.neither { fill: var(--neither); }

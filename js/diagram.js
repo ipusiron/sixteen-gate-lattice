@@ -242,9 +242,9 @@
     text(svg, laneX, 14, 'c', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
     text(svg, xNe, 14, '(N, e)', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
     const rTop = 26;
-    // R の名前（(N, e) の矢印の左に収める）
-    const title = lines(opts.texts.r, xNe - 14 - 12);
-    writeLines(title, 12, rTop + 18, { class: 'box-title' });
+    // R の名前（c の通り道の右、(N, e) の矢印の左に収める）
+    const title = lines(opts.texts.r, xNe - 14 - (laneX + 10));
+    writeLines(title, laneX + 10, rTop + 18, { class: 'box-title' });
     let y = rTop + 18 + (title.length - 1) * lh + 16;
     // F（中を見ない箱は二重の枠）
     vArrow(xNe, 20, y);
