@@ -18,7 +18,8 @@
   const PARTICLES = 'のでをにがはとかもへや';
   const TAIL_WORDS = ['から', 'まで', 'より', 'ずつ', 'ように', 'ため', 'とき', 'ごと', 'なら', 'ならば'];
   const WHOLE_WORDS = ['Sボックス', 'RSA問題', 'RSA仮定', 'Rabin暗号', 'A・B', 'ド・モルガン', 'つり合い', '多要素認証'];
-  const NO_LINE_START = '、。，．・：；？！＝ー）」』】〕ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ〜';
+  const NO_CUT_AFTER = ['ある', 'この', 'その', 'どの', 'あの']; // 次の名詞とつながる語のあとでは区切らない
+  const NO_LINE_START ='、。，．・：；？！＝ー）」』】〕ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ〜';
   const scriptOf = (ch) => (/[゠-ヿ]/.test(ch) ? 'katakana' : /[㐀-䶿一-鿿]/.test(ch) ? 'kanji'
     : /[぀-ゟ]/.test(ch) ? 'hiragana' : /[A-Za-z0-9]/.test(ch) ? 'latin' : 'other');
   function phrases(text) {
@@ -55,7 +56,7 @@
       let run = 0;
       for (let k = i; k >= 0 && scriptOf(chars[k]) === 'hiragana'; k--) run += 1;
       const cut = (PARTICLES.includes(ch) && b !== 'hiragana')
-        || (a === 'hiragana' && b === 'kanji' && run >= 2)
+        || (a === 'hiragana' && b === 'kanji' && run >= 2 && !NO_CUT_AFTER.some((w) => tail.endsWith(w)))
         || (b !== 'hiragana' && TAIL_WORDS.some((w) => tail.endsWith(w)))
         || (a === 'katakana' && b === 'kanji') || (a === 'kanji' && b === 'katakana') || (a === 'latin' && b === 'katakana')
         || ((next === '（' || next === '「' || next === '『') && !' （「『'.includes(ch))
