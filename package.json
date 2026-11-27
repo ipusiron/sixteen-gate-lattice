@@ -1,0 +1,9 @@
+{
+  "name": "sixteen-gate-lattice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "See all 16 two-input logic operations on one diagram, from loosest to strictest. Day130.",
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
