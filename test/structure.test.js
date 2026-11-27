@@ -1,0 +1,107 @@
+'use strict';
+// index.html とスクリプトの構造：CSP・読み込みの順・タブとパネル・座学のカード・ヘルプ・外部リンク・送信と保存をしない・
+// HTML として解釈しない・手元の印を書かない
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const M = require('../js/messages.js');
+const root = path.join(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const html = read('index.html');
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+  + "base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; connect-src 'none'";
+const SCRIPTS = ['theme-init.js', 'js/lattice-core.js', 'js/messages.js', 'js/i18n.js', 'js/diagram.js', 'app.js'];
+const CODE = ['app.js', 'theme-init.js', 'js/lattice-core.js', 'js/messages.js', 'js/i18n.js', 'js/diagram.js'];
+
+test('厳しい CSP・referrer・アイコン・noscript・インラインのコードなし', () => {
+  assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy"
+    content="${CSP}">`));
+  assert.doesNotMatch(html, /frame-ancestors/);
+  assert.match(html, /<meta name="referrer" content="no-referrer">/);
+  assert.match(html, /<link rel="icon" href="data:,">/);
+  assert.match(html, /<noscript>[^<]+<\/noscript>/);
+  assert.match(html, /<title>Sixteen Gate Lattice<\/title>/);
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, 'no inline script');
+  assert.doesNotMatch(html, /<script[^>]*\btype=/, 'classic scripts only (file:// で動くように)');
+  assert.doesNotMatch(html, /<style\b|\sstyle=/, 'no inline style');
+  assert.doesNotMatch(html, /\son[a-z]+=/i, 'no inline event handlers');
+  assert.deepEqual([...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]), SCRIPTS);
+});
+
+test('タブ3つ（diagram・rules・reference）と、それぞれのパネル。主な要素', () => {
+  const tabs = ['diagram', 'rules', 'reference'];
+  assert.deepEqual([...html.matchAll(/<button\s+id="tab-([a-z]+)" class="tab" type="button" role="tab"/g)].map((m) => m[1]), tabs);
+  assert.deepEqual([...html.matchAll(/<section id="panel-([a-z]+)" class="panel" role="tabpanel" aria-labelledby="tab-\1"/g)].map((m) => m[1]), tabs);
+  for (const id of ['figure', 'sel-line', 'count-line', 'legend', 'reset', 'crypto', 'detail-body', 'scene-buttons', 'before', 'after', 'verdict',
+    'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'intro-more', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
+  assert.match(html, /<button id="crypto" class="switch" type="button" role="switch" aria-checked="false">/);
+  assert.equal((html.match(/data-scene="/g) || []).length, 5);
+});
+
+test('座学のカードは1〜11の通し番号。8〜11は横いっぱい', () => {
+  const numbers = [...html.matchAll(/<h3><span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1]));
+  assert.deepEqual(numbers, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  const cards = [...html.matchAll(/<article class="study-card( wide-card)?">\s*<h3><span class="no">(\d+)/g)];
+  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [8, 9, 10, 11]);
+  // 文と表のキーは辞書にある
+  for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) assert.ok(M.has(m[1]), m[1]);
+});
+
+test('ヘルプ：ダイアログの中に、できること・図の読み方・出典・関連ツールの順。フッターは注記と GitHub のリンクだけ', () => {
+  const dialog = html.slice(html.indexOf('<dialog id="help-dialog"'), html.indexOf('</dialog>'));
+  assert.match(html, /<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">/);
+  assert.match(html, /<button id="help" class="tool-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog">/);
+  const order = ['introFeaturesHeading', 'helpReadHeading', 'sourcesHeading', 'relatedHeading'].map((k) => dialog.indexOf('data-i18n="' + k + '"'));
+  assert.ok(order.every((at) => at >= 0), String(order));
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.equal((dialog.match(/class="help-go"/g) || []).length, 3);
+  for (const href of ['otp-animation', 'perceptron-otp-visualizer', 'account-domino-mapper']) assert.ok(dialog.includes(href), href);
+  const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  assert.deepEqual([...footer.matchAll(/data-i18n="([a-zA-Z0-9]+)"/g)].map((m) => m[1]), ['introNote', 'githubLink']);
+  // 冒頭は目的の段落・できること3つ（たためる）・T/F の対応
+  const intro = html.slice(html.indexOf('<section class="intro"'), html.indexOf('</section>', html.indexOf('<section class="intro"')));
+  assert.deepEqual([...intro.matchAll(/data-i18n="([a-zA-Z0-9]+)"/g)].map((m) => m[1]),
+    ['introLead', 'introMore', 'introFeature1', 'introFeature2', 'introFeature3', 'introTF']);
+});
+
+test('外部リンクはすべて別タブ・opener なし。フッターに GitHub のリンク', () => {
+  const links = [...html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>/g)];
+  assert.ok(links.length >= 7);
+  for (const m of links) assert.match(m[0], /target="_blank" rel="noopener noreferrer"/, m[1]);
+  assert.match(html, /href="https:\/\/github.com\/ipusiron\/sixteen-gate-lattice"[^>]*data-i18n="githubLink"/);
+});
+
+test('スクリプト：HTML として解釈しない・送信しない・乱数を使わない・保存は言語と明暗だけ', () => {
+  for (const file of CODE) {
+    const src = read(file).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(src, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/, file);
+    assert.doesNotMatch(src, /\.style\b/, file);
+    assert.doesNotMatch(src, /\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|EventSource/, file);
+    assert.doesNotMatch(src, /Math\.random/, file);
+    assert.doesNotMatch(src, /\beval\(|new Function/, file);
+    assert.doesNotMatch(src, /sessionStorage|indexedDB|document\.cookie/, file);
+  }
+  const keys = CODE.flatMap((file) => [...read(file).matchAll(/'(sixteen-gate-lattice\.[a-z]+)'/g)].map((m) => m[1]));
+  assert.deepEqual([...new Set(keys)].sort(), ['sixteen-gate-lattice.lang', 'sixteen-gate-lattice.theme']);
+});
+
+test('公開する文書に手元のパスや作業の印を書かない', () => {
+  const files = [...CODE, 'index.html', 'style.css', 'package.json', ...fs.readdirSync(path.join(root, 'test')).map((f) => 'test/' + f)];
+  if (fs.existsSync(path.join(root, 'README.md'))) files.push('README.md', 'README.en.md');
+  const marks = /(?<![A-Za-z])[A-Z]:[\\/]|ipusiron-work|scratchpad|\btmp\/|試作|プロトタイプ|渚|作者|本人|決定\d|抜け\d/;
+  for (const file of files) {
+    const lines = read(file).split('\n').filter((line) => !line.includes('const marks ='));
+    for (const line of lines) assert.doesNotMatch(line, marks, `${file}: ${line}`);
+  }
+});
+
+test('明暗の初期化：保存した値か端末の設定で、描画の前に決める', () => {
+  const src = read('theme-init.js');
+  assert.match(src, /'sixteen-gate-lattice\.theme'/);
+  assert.match(src, /prefers-color-scheme: dark/);
+  assert.doesNotMatch(src, /setItem/, '初回は保存しない');
+  assert.ok(html.indexOf('href="style.css"') < html.indexOf('src="theme-init.js"'));
+});

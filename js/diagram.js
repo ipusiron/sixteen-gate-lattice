@@ -1,0 +1,286 @@
+/* Sixteen Gate Lattice - MIT (c) 2026 ipusiron. */
+// 図を SVG の要素で組む（文字は textContent で入れ、HTML として解釈しない）。色は style.css のクラスで付ける。
+// 16の演算の図（広い画面はベン図付きの印、狭い画面は名前だけの印）、ベン図、矢印、座学のカード11の帰着の図。
+(function (root, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./lattice-core.js'));
+  else root.LatticeDiagram = factory(root.LatticeCore);
+}(typeof globalThis !== 'undefined' ? globalThis : this, function (Core) {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  let uid = 0;
+
+  function S(tag, attrs, parent) {
+    const el = parent.ownerDocument.createElementNS(NS, tag);
+    for (const [name, value] of Object.entries(attrs || {})) {
+      if (value === null || value === undefined) continue;
+      el.setAttribute(name, String(value));
+    }
+    parent.appendChild(el);
+    return el;
+  }
+  function text(parent, x, y, content, attrs) {
+    const el = S('text', Object.assign({ x, y }, attrs || {}), parent);
+    el.textContent = content;
+    return el;
+  }
+  const round = (n) => Math.round(n * 10) / 10;
+
+  // 文字の幅の見積もり（全角は1文字ぶん、半角は0.6文字ぶん）
+  function textWidth(s, fs) {
+    return Array.from(String(s)).reduce((w, ch) => w + (/[　-鿿＀-￯]/.test(ch) ? fs : fs * 0.6), 0);
+  }
+  // 句（split が返す切れ目）ごとに詰めて、maxWidth に収まる行に分ける
+  function wrap(content, maxWidth, fs, split) {
+    const pieces = split(content);
+    const lines = [];
+    let line = '';
+    for (const piece of pieces) {
+      const next = line + piece;
+      if (line && textWidth(next.trimEnd(), fs) > maxWidth) { lines.push(line.trimEnd()); line = piece.trimStart(); } else line = next;
+    }
+    if (line) lines.push(line.trimEnd());
+    return lines;
+  }
+
+  // ===== ベン図：四角い枠の中に左の円A・右の円B。枠の中で円の外は「AもBも偽」。bits は TT・TF・FT・FF =====
+  function venn(parent, x, y, w, h, bits, withNames) {
+    const g = S('g', { class: 'venn' }, parent);
+    const id = 'venn-clip-' + (++uid);
+    const r = h * 0.36, ax = x + w * 0.39, bx = x + w * 0.61, cy = y + h / 2;
+    const on = (b) => (b ? 'venn-on' : 'venn-off');
+    S('rect', { x: round(x), y: round(y), width: round(w), height: round(h), class: on(bits[3]) }, g);
+    const clip = S('clipPath', { id }, S('defs', {}, g));
+    S('circle', { cx: round(ax), cy: round(cy), r: round(r) }, clip);
+    S('circle', { cx: round(ax), cy: round(cy), r: round(r), class: on(bits[1]) }, g);
+    S('circle', { cx: round(bx), cy: round(cy), r: round(r), class: on(bits[2]) }, g);
+    S('circle', { cx: round(bx), cy: round(cy), r: round(r), class: on(bits[0]), 'clip-path': `url(#${id})` }, g);
+    S('circle', { cx: round(ax), cy: round(cy), r: round(r), class: 'venn-edge' }, g);
+    S('circle', { cx: round(bx), cy: round(cy), r: round(r), class: 'venn-edge' }, g);
+    S('rect', { x: round(x), y: round(y), width: round(w), height: round(h), class: 'venn-edge' }, g);
+    if (withNames) {
+      const fs = Math.max(12, Math.round(h * 0.16));
+      text(g, round(ax - r * 0.72), round(y + fs + 3), 'A', { class: 'venn-name', 'font-size': fs, 'text-anchor': 'middle' });
+      text(g, round(bx + r * 0.72), round(y + fs + 3), 'B', { class: 'venn-name', 'font-size': fs, 'text-anchor': 'middle' });
+    }
+    return g;
+  }
+  // ベン図だけの SVG（詳しい欄）
+  function vennSvg(parent, bits, w, h, label) {
+    const svg = S('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: 'venn-big', role: 'img', 'aria-label': label }, parent);
+    venn(svg, 1, 1, w - 2, h - 2, bits, true);
+    return svg;
+  }
+
+  // ===== 16の演算の図の寸法 =====
+  // wide：ベン図付きの印（約92×84・名前15px）。narrow：名前だけの印（44px以上・名前12px）。
+  // narrow で段の数を左に置く幅がないときは、段の数を各段の左上に置く
+  function layout(width, wide, labelOf) {
+    const W = Math.max(250, Math.floor(width));
+    let labelCol, above, fs, nw, nh, pitch, top;
+    if (wide) {
+      labelCol = 40; above = false; fs = 15; nh = 84;
+      nw = Math.min(92, Math.floor((W - labelCol) / 6 - 8));
+      pitch = nh + 46; top = 10;
+    } else {
+      fs = 12; labelCol = 30; above = false;
+      if ((W - labelCol) / 6 < 48) { labelCol = 0; above = true; }
+      const s = Math.max(44, Math.min(56, Math.floor((W - labelCol) / 6 - 3)));
+      nw = s; nh = s; pitch = s + (above ? 34 : 30); top = above ? 20 : 8;
+    }
+    const size = {};
+    const pos = {};
+    for (const r of Core.RANKS) {
+      const ids = Core.ORDER[r];
+      ids.forEach((id, i) => {
+        const w = ids.length === 1 ? Math.max(nw, Math.ceil(textWidth(labelOf(id), fs) + 18)) : nw;
+        size[id] = { w, h: nh };
+        pos[id] = [round(labelCol + (i + 0.5) * (W - labelCol) / ids.length), round(top + (4 - r) * pitch + nh / 2)];
+      });
+    }
+    return { W, H: Math.ceil(top + 4 * pitch + nh + 10), labelCol, above, fs, nw, nh, pitch, top, size, pos, wide };
+  }
+
+  // opts: { width, wide, labelOf(id), rankText(r), interactive, ariaLabel }
+  function build(container, opts) {
+    const L = layout(opts.width, opts.wide, opts.labelOf);
+    const svg = S('svg', {
+      viewBox: `0 0 ${L.W} ${L.H}`, width: L.W, height: L.H, class: 'lattice ' + (L.wide ? 'wide' : 'narrow'),
+      role: opts.interactive ? 'group' : 'img', 'aria-label': opts.ariaLabel,
+    }, container);
+    const hatchId = 'hatch-' + (++uid);
+    const pattern = S('pattern', { id: hatchId, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, S('defs', {}, svg));
+    S('rect', { width: 7, height: 7, class: 'hatch-bg' }, pattern);
+    S('line', { x1: 0, y1: 0, x2: 0, y2: 7, class: 'hatch-line' }, pattern);
+    // つり合いの帯（真になる場合が2/4の段）
+    const rowY = (r) => L.top + (4 - r) * L.pitch;
+    const band = S('rect', { x: round(L.labelCol + 2), y: round(rowY(2) - 7), width: round(L.W - L.labelCol - 4), height: L.nh + 14, rx: 10,
+      class: 'balance-band' }, svg);
+    // 段の数（4/4〜0/4）
+    for (const r of Core.RANKS) {
+      if (L.above) text(svg, 2, round(rowY(r) - 6), opts.rankText(r), { class: 'rank-label', 'font-size': 12 });
+      else {
+        text(svg, L.labelCol - 6, round(rowY(r) + L.nh / 2 + 4), opts.rankText(r),
+          { class: 'rank-label', 'font-size': L.wide ? 13 : 12, 'text-anchor': 'end' });
+      }
+    }
+    // 線（下に置く）・道の矢印の層・印・矢印の先の層（上に置く）
+    const edgeLayer = S('g', { class: 'edges' }, svg);
+    const edges = Core.edges().map(([hi, lo]) => {
+      const [x1, y1] = L.pos[hi], [x2, y2] = L.pos[lo];
+      return { hi, lo, el: S('line', { x1, y1, x2, y2, class: 'edge' }, edgeLayer) };
+    });
+    const nodeLayer = S('g', { class: 'nodes' }, svg);
+    const nodes = new Map();
+    for (const id of Core.topDown()) {
+      const [cx, cy] = L.pos[id];
+      const { w, h } = L.size[id];
+      const x = round(cx - w / 2), y = round(cy - h / 2);
+      const g = S('g', { class: 'node', 'data-id': id }, nodeLayer);
+      if (opts.interactive) { g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); }
+      S('rect', { x: x - 7, y: y - 7, width: w + 14, height: h + 14, rx: 12, class: 'same-ring' }, g);
+      S('rect', { x: x - 4, y: y - 4, width: w + 8, height: h + 8, rx: 10, class: 'focus-ring' }, g);
+      S('rect', { x, y, width: w, height: h, rx: 8, class: 'frame' }, g);
+      S('rect', { x, y, width: w, height: h, rx: 8, class: 'hatch', fill: `url(#${hatchId})` }, g);
+      S('rect', { x: x + 5, y: y + 1, width: w - 10, height: 5, rx: 2, class: 'bar-top' }, g);
+      S('rect', { x: x + 5, y: y + h - 6, width: w - 10, height: 5, rx: 2, class: 'bar-bottom' }, g);
+      if (L.wide) {
+        const vw = Math.min(72, w - 18), vh = Math.round(vw * 0.6);
+        venn(g, round(cx - vw / 2), y + 9, vw, vh, Core.op(id).bits, false);
+      }
+      const labelY = L.wide ? y + h - 10 : cy + L.fs * 0.36;
+      text(g, cx, round(labelY), opts.labelOf(id), { class: 'label', 'font-size': L.fs, 'text-anchor': 'middle' });
+      const cornerFs = L.wide ? 14 : 12;
+      text(g, x + 2, round(y - 3), '', { class: 'corner-left', 'font-size': cornerFs });
+      text(g, x + w - 2, round(y - 3), '', { class: 'corner-right', 'font-size': cornerFs, 'text-anchor': 'end' });
+      nodes.set(id, g);
+    }
+    const arrowLayer = S('g', { class: 'arrows' }, svg);
+    return { svg, layout: L, nodes, edges, band, arrowLayer };
+  }
+
+  // ===== 矢印（多角形の先。marker は使わない） =====
+  function head(layer, tip, from, size, cls) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const bx = tip[0] - ux * size, by = tip[1] - uy * size;
+    const px = -uy * size * 0.55, py = ux * size * 0.55;
+    const pts = [tip, [bx + px, by + py], [bx - px, by - py]].map((p) => `${round(p[0])},${round(p[1])}`).join(' ');
+    return S('polygon', { points: pts, class: cls }, layer);
+  }
+  // 印の中心から target の方向へ出た線が、印の枠（少し外）と交わる点
+  function edgePoint(d, id, target, margin) {
+    const [cx, cy] = d.layout.pos[id];
+    const { w, h } = d.layout.size[id];
+    const dx = target[0] - cx, dy = target[1] - cy;
+    const sx = dx ? (w / 2 + margin) / Math.abs(dx) : Infinity;
+    const sy = dy ? (h / 2 + margin) / Math.abs(dy) : Infinity;
+    const s = Math.min(sx, sy);
+    return [cx + dx * s, cy + dy * s];
+  }
+  // 変更前から変更後への矢印。道（path）があれば線の上をたどり、最後の線に先を付ける。なければ印の外を通る弧
+  function drawChange(d, before, after, verdict) {
+    d.arrowLayer.replaceChildren();
+    for (const e of d.edges) e.el.classList.remove('path');
+    if (verdict === 'same') return;
+    const cls = 'arrow ' + verdict;
+    const route = Core.path(before, after);
+    if (route) {
+      for (let i = 1; i < route.length; i++) {
+        const e = d.edges.find((x) => (x.hi === route[i - 1] && x.lo === route[i]) || (x.lo === route[i - 1] && x.hi === route[i]));
+        if (e) e.el.classList.add('path', verdict);
+      }
+      const last = route[route.length - 2];
+      const from = d.layout.pos[last];
+      const tip = edgePoint(d, after, from, 3);
+      head(d.arrowLayer, tip, from, 13, cls + ' arrow-head');
+      return;
+    }
+    const p0 = d.layout.pos[before], p1 = d.layout.pos[after];
+    let c;
+    if (p0[1] === p1[1]) {
+      c = [(p0[0] + p1[0]) / 2, p0[1] - d.layout.size[before].h / 2 - d.layout.pitch * 0.75];
+    } else {
+      const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+      const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+      const len = Math.hypot(dx, dy);
+      let nx = -dy / len, ny = dx / len;
+      // 図の外側（中心から離れる側）へふくらませる
+      if ((mx + nx - d.layout.W / 2) ** 2 < (mx - nx - d.layout.W / 2) ** 2) { nx = -nx; ny = -ny; }
+      c = [mx + nx * len * 0.3, my + ny * len * 0.3];
+    }
+    const start = edgePoint(d, before, c, 3);
+    const end = edgePoint(d, after, c, 4);
+    const dAttr = `M${round(start[0])} ${round(start[1])} Q${round(c[0])} ${round(c[1])} ${round(end[0])} ${round(end[1])}`;
+    S('path', { d: dAttr, class: 'arrow-halo' }, d.arrowLayer);
+    S('path', { d: dAttr, class: cls + ' arrow-line' }, d.arrowLayer);
+    head(d.arrowLayer, end, c, 13, cls + ' arrow-head');
+  }
+
+  // ===== 座学のカード11：素因数分解のアルゴリズム F を部品にして、RSA問題を解くアルゴリズム R を組む図 =====
+  // 外の箱 R に上から c と (N, e) が入り、N → F → p, q → 拡張ユークリッドの互除法 → d → m＝c^d mod N → m が出る
+  function buildReduction(container, opts) {
+    const W = Math.max(226, Math.min(560, Math.floor(opts.width)));
+    const fs = 13, lh = 18;
+    const laneX = 18, x0 = 40, x1 = W - 12, xc = (x0 + x1) / 2, xNe = x1 - 26;
+    const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction', role: 'img', 'aria-label': opts.ariaLabel }, container);
+    const lines = (s, max) => wrap(s, max, fs, opts.split);
+    const writeLines = (list, x, y, attrs) => list.forEach((l, i) => text(svg, round(x), round(y + i * lh), l, Object.assign({ 'font-size': fs }, attrs)));
+    const vArrow = (x, y1, y2, cls) => {
+      S('line', { x1: round(x), y1: round(y1), x2: round(x), y2: round(y2 - 9), class: 'flow ' + (cls || '') }, svg);
+      head(svg, [x, y2], [x, y1], 10, 'flow-head');
+    };
+    const box = (y, list, cls) => {
+      const h = list.length * lh + 14;
+      S('rect', { x: x0, y: round(y), width: round(x1 - x0), height: h, rx: 6, class: 'box ' + cls }, svg);
+      if (cls === 'box-f') S('rect', { x: x0 + 4, y: round(y + 4), width: round(x1 - x0 - 8), height: h - 8, rx: 4, class: 'box box-inner' }, svg);
+      writeLines(list, xc, y + 7 + lh - 4, { 'text-anchor': 'middle', class: 'box-text' });
+      return h;
+    };
+    // 入力
+    text(svg, laneX, 14, 'c', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
+    text(svg, xNe, 14, '(N, e)', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
+    const rTop = 26;
+    // R の名前（(N, e) の矢印の左に収める）
+    const title = lines(opts.texts.r, xNe - 14 - 12);
+    writeLines(title, 12, rTop + 18, { class: 'box-title' });
+    let y = rTop + 18 + (title.length - 1) * lh + 16;
+    // F（中を見ない箱は二重の枠）
+    vArrow(xNe, 20, y);
+    text(svg, xNe - 6, round(y - 6), 'N', { 'font-size': fs, 'text-anchor': 'end', class: 'io' });
+    const fLines = lines(opts.texts.f1, x1 - x0 - 20).concat(lines(opts.texts.f2, x1 - x0 - 20));
+    y += box(y, fLines, 'box-f');
+    // p, q と、互除法に入れる e, p−1, q−1
+    const gap = 46;
+    vArrow(xc, y, y + gap);
+    text(svg, xc + 8, round(y + 17), 'p, q', { 'font-size': fs, class: 'io' });
+    text(svg, xc + 8, round(y + gap - 6), 'e, p−1, q−1', { 'font-size': fs, class: 'io' });
+    y += gap;
+    const eLines = lines(opts.texts.e1, x1 - x0 - 16).concat(['ed≡1 (mod (p−1)(q−1))'], lines(opts.texts.e3, x1 - x0 - 16));
+    y += box(y, eLines, 'box-e');
+    vArrow(xc, y, y + 34);
+    text(svg, xc + 8, round(y + 22), 'd', { 'font-size': fs, class: 'io' });
+    y += 34;
+    const mLines = lines(opts.texts.m, x1 - x0 - 16);
+    const mTop = y;
+    const mh = box(y, mLines, 'box-m');
+    // c は左の通り道を下り、最後の箱の左から入る
+    const cy = mTop + mh / 2;
+    S('polyline', { points: `${laneX},20 ${laneX},${round(cy)} ${x0 - 9},${round(cy)}`, class: 'flow' }, svg);
+    head(svg, [x0, cy], [laneX, cy], 10, 'flow-head');
+    y += mh;
+    const rBottom = y + 14;
+    S('rect', { x: 4, y: rTop, width: W - 8, height: round(rBottom - rTop), rx: 8, class: 'box box-r' }, svg);
+    vArrow(xc, y, rBottom + 26);
+    text(svg, xc + 8, round(rBottom + 20), 'm', { 'font-size': fs, class: 'io' });
+    const H = Math.ceil(rBottom + 32);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    // 外の箱を最初に描いたことにする（ほかの線と文字の下に置く）
+    svg.insertBefore(svg.querySelector('.box-r'), svg.firstChild);
+    return svg;
+  }
+
+  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction });
+}));

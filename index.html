@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sixteen Gate Lattice</title>
+  <meta name="description" content="2つの条件AとBから作れる16の論理演算を、真になる場合の数で5段に並べ、線で結んだ1枚の図（ハッセ図）で見るツール。演算を選ぶと、それより緩い演算と厳しい演算に色が付き、2つ選ぶと両方を満たす演算とどちらかを満たす演算がわかる。許可・検知・復旧のルールを書き換えたときに緩くなったか厳しくなったかを判定し、「ならば」の読み方、証明の型、暗号の安全性の証明と帰着を座学のカードで読める。計算はページの中だけで行う。日英対応。">
+  <meta property="og:title" content="Sixteen Gate Lattice">
+  <meta property="og:description" content="2つの条件AとBから作れる16の論理演算を、真になる場合の数で5段に並べ、線で結んだ1枚の図（ハッセ図）で見るツール。演算を選ぶと、それより緩い演算と厳しい演算に色が付き、2つ選ぶと両方を満たす演算とどちらかを満たす演算がわかる。許可・検知・復旧のルールを書き換えたときに緩くなったか厳しくなったかを判定し、「ならば」の読み方、証明の型、暗号の安全性の証明と帰着を座学のカードで読める。計算はページの中だけで行う。日英対応。">
+  <meta property="og:url" content="https://ipusiron.github.io/sixteen-gate-lattice/">
+  <meta property="og:image" content="https://ipusiron.github.io/sixteen-gate-lattice/assets/screenshot.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme-init.js"></script>
+  <script src="js/lattice-core.js" defer></script>
+  <script src="js/messages.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/diagram.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Sixteen Gate <span>Lattice</span></h1>
+        <p class="subtitle" data-i18n="subtitle">2つの条件から作れる16の論理演算を、厳しさの順に1枚の図で見る</p>
+      </div>
+      <div class="header-buttons">
+        <button id="language" class="tool-button" type="button" data-i18n="languageButton" data-i18n-attr="aria-label:languageToggle" aria-label="EN：英語の表示にする">EN</button>
+        <button id="theme" class="tool-button" type="button"><span class="tool-icon" aria-hidden="true">◐</span><span id="theme-label">暗くする</span></button>
+        <button id="help" class="tool-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog">
+          <span class="tool-icon" aria-hidden="true">?</span><span data-i18n="helpButton">ヘルプ</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-label="Sixteen Gate Lattice">
+      <p class="intro-lead" data-i18n="introLead">2つの条件AとBから作れる論理演算は、ANDやORを含めて16個あります。このツールは16個を「どの場合に真になるか」で1枚の図に並べ、ある演算が別の演算より厳しいか緩いかを、図の上の位置で見せます。</p>
+      <details id="intro-more" class="intro-more" open>
+        <summary data-i18n="introMore">くわしく（3つのタブでできること）</summary>
+        <ul class="intro-list">
+          <li data-i18n="introFeature1">図で見る：演算を選ぶと、それより緩い演算と厳しい演算に色が付く</li>
+          <li data-i18n="introFeature2">ルールで読む：許可や検知の条件を書き換えたとき、厳しくなったかを判定する</li>
+          <li data-i18n="introFeature3">座学：16個の数え方、「ならば」の読み方、証明の型、暗号の安全性の証明</li>
+        </ul>
+      </details>
+      <p class="intro-tf" data-i18n="introTF">T（True）＝真、F（False）＝偽と書きます。</p>
+    </section>
+    <noscript>このツールを使うには、JavaScriptを有効にしてください。 / Enable JavaScript to use this tool.</noscript>
+
+    <div class="tabs" role="tablist" data-i18n-attr="aria-label:tabsLabel" aria-label="ツールのタブ">
+      <button
+        id="tab-diagram" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-diagram" data-tab="diagram">
+        <span class="tab-name" data-i18n="tabDiagram">図で見る</span>
+        <span class="tab-en" lang="en">Diagram</span></button>
+      <button
+        id="tab-rules" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-rules" data-tab="rules" tabindex="-1">
+        <span class="tab-name" data-i18n="tabRules">ルールで<wbr>読む</span>
+        <span class="tab-en" lang="en">Rules</span></button>
+      <button
+        id="tab-reference" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-reference" data-tab="reference" tabindex="-1">
+        <span class="tab-name" data-i18n="tabReference">座学</span>
+        <span class="tab-en" lang="en">Reference</span></button>
+    </div>
+
+    <div class="panels">
+      <!-- 図で見る -->
+      <section id="panel-diagram" class="panel" role="tabpanel" aria-labelledby="tab-diagram">
+        <h2 data-i18n="tabDiagram">図で見る</h2>
+        <p class="lead" data-i18n="diagramLead">演算を押すと、それより緩い演算を青、厳しい演算を橙で示します。</p>
+        <div class="diagram-layout">
+          <div class="figure-col">
+            <p class="rank-note" data-i18n="rankNote">左の数は、4つの場合のうち真になる場合の数です。</p>
+            <div id="figure" class="figure-box"></div>
+            <p id="sel-line" class="sel-line" aria-live="polite"></p>
+            <p id="count-line" class="count-line"></p>
+            <ul id="legend" class="legend"></ul>
+            <p id="legend-note" class="seg-note"></p>
+            <div class="figure-actions">
+              <button id="reset" type="button" data-i18n="resetButton">選び直す</button>
+              <button id="crypto" class="switch" type="button" role="switch" aria-checked="false">
+                <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+                <span class="switch-label" data-i18n="cryptoSwitch">暗号の部品の目で色分け</span>
+                <span id="crypto-state" class="switch-state" aria-hidden="true">オフ</span>
+              </button>
+            </div>
+          </div>
+          <aside id="detail" class="detail" aria-labelledby="detail-heading">
+            <h3 id="detail-heading" data-i18n="detailHeading">選んだ演算</h3>
+            <div id="detail-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ルールで読む -->
+      <section id="panel-rules" class="panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
+        <h2 data-i18n="tabRules">ルールで読む</h2>
+        <p class="lead" data-i18n="rulesLead">場面を選ぶと、AとBに意味が付きます。</p>
+        <fieldset class="seg scenes">
+          <legend data-i18n="sceneLegend">場面</legend>
+          <div id="scene-buttons" class="seg-buttons scene-buttons">
+            <button type="button" aria-pressed="true" data-scene="permit" data-i18n="scene.permit.label">許可のルール</button>
+            <button type="button" aria-pressed="false" data-scene="detect" data-i18n="scene.detect.label">検知のルール</button>
+            <button type="button" aria-pressed="false" data-scene="implication" data-i18n="scene.implication.label">「ならば」の読み違い</button>
+            <button type="button" aria-pressed="false" data-scene="recovery" data-i18n="scene.recovery.label">復旧の入口と多要素認証</button>
+            <button type="button" aria-pressed="false" data-scene="free" data-i18n="scene.free.label">自由に選ぶ</button>
+          </div>
+        </fieldset>
+        <p id="scene-meaning" class="meaning"></p>
+        <p id="scene-desc" class="scene-desc"></p>
+        <p id="scene-link" class="scene-link" hidden><a href="https://ipusiron.github.io/account-domino-mapper/" target="_blank" rel="noopener noreferrer" data-i18n="scene.recovery.link">Account Domino Mapper</a></p>
+        <div class="selects">
+          <label class="select-field"><span data-i18n="beforeLabel">変更前</span><select id="before"></select></label>
+          <span class="select-arrow" aria-hidden="true">→</span>
+          <label class="select-field"><span data-i18n="afterLabel">変更後</span><select id="after"></select></label>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <p id="say" class="say"></p>
+        <div class="rules-layout">
+          <div class="rules-figure-col">
+            <p class="seg-note" data-i18n="rulesFigureNote">○の印が変更前、●の印が変更後です。</p>
+            <div id="rules-figure" class="figure-box"></div>
+            <p id="arrow-note" class="seg-note"></p>
+          </div>
+          <div class="rules-table-col">
+            <h3 data-i18n="casesHeading">4つの場合</h3>
+            <table id="cases-table" class="cases-table">
+              <thead>
+                <tr><th scope="col">A</th><th scope="col">B</th><th scope="col" id="col-before"></th><th scope="col" id="col-after"></th><th scope="col" data-i18n="colChange">変化</th></tr>
+              </thead>
+              <tbody id="cases-body"></tbody>
+            </table>
+            <p id="scene-note" class="scene-note" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 座学 -->
+      <section id="panel-reference" class="panel" role="tabpanel" aria-labelledby="tab-reference" hidden>
+        <h2 data-i18n="tabReference">座学</h2>
+        <p class="lead" data-i18n="refLead">16の演算の数え方と図の読み方から、証明の型と暗号の安全性の証明までを、カードにまとめました。</p>
+        <div class="study-grid">
+          <article class="study-card">
+            <h3><span class="no">1</span><span data-i18n="card1Title">16個はどこから来るか</span></h3>
+            <p data-i18n="card1Body"></p>
+            <table>
+              <thead><tr><th scope="col" data-i18n="card1Head1"></th><th scope="col" data-i18n="card1Head2"></th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>4/4</td><td>1</td></tr>
+                <tr><td>3/4</td><td>4</td></tr>
+                <tr><td>2/4</td><td>6</td></tr>
+                <tr><td>1/4</td><td>4</td></tr>
+                <tr><td>0/4</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">2</span><span data-i18n="card2Title">図の読み方</span></h3>
+            <p data-i18n="card2Body1"></p>
+            <p data-i18n="card2Body2"></p>
+            <table>
+              <thead><tr><th scope="col" data-i18n="card2Head1"></th><th scope="col" data-i18n="card2Head2"></th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="card2Row1a"></td><td data-i18n="card2Row1b"></td></tr>
+                <tr><td data-i18n="card2Row2a"></td><td data-i18n="card2Row2b"></td></tr>
+                <tr><td data-i18n="card2Row3a"></td><td data-i18n="card2Row3b"></td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">3</span><span data-i18n="card3Title">2つのANDとOR</span></h3>
+            <p data-i18n="card3Body"></p>
+            <table>
+              <thead><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">X∧Y</th><th scope="col">X∨Y</th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>A</td><td>B</td><td>AND</td><td>OR</td></tr>
+                <tr><td>A→B</td><td>B→A</td><td>XNOR</td><td data-i18n="label.true"></td></tr>
+                <tr><td>B</td><td>OR</td><td>B</td><td>OR</td></tr>
+                <tr><td>A</td><td>¬A</td><td data-i18n="label.false"></td><td data-i18n="label.true"></td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">4</span><span data-i18n="card4Title">「AならばB」</span></h3>
+            <p data-i18n="card4Body1"></p>
+            <p data-i18n="card4Body2"></p>
+            <table>
+              <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A→B</th><th scope="col">B→A</th><th scope="col">¬B→¬A</th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+                <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+                <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+                <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">5</span><span data-i18n="card5Title">否定と双対</span></h3>
+            <p data-i18n="card5Body1"></p>
+            <p data-i18n="card5Body2"></p>
+            <table>
+              <thead><tr><th scope="col" data-i18n="card5Head1"></th><th scope="col" data-i18n="card5Head2"></th><th scope="col" data-i18n="card5Head3"></th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>AND</td><td>NAND</td><td>OR</td></tr>
+                <tr><td>OR</td><td>NOR</td><td>AND</td></tr>
+                <tr><td>XOR</td><td>XNOR</td><td>XNOR</td></tr>
+                <tr><td>A→B</td><td>A∧¬B</td><td>¬A∧B</td></tr>
+                <tr><td>A</td><td>¬A</td><td>A</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">6</span><span data-i18n="card6Title">暗号の部品に求める性質</span></h3>
+            <p data-i18n="card6Body1"></p>
+            <p data-i18n="card6Body2"></p>
+            <table class="stack-table">
+              <thead><tr><th scope="col" data-i18n="card6Head1"></th><th scope="col" data-i18n="card6Head2"></th><th scope="col" data-i18n="card6Head3"></th><th scope="col" data-i18n="card6Head4"></th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>AND</td><td>AB</td><td>2</td><td data-i18n="no"></td></tr>
+                <tr><td>OR</td><td>A⊕B⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
+                <tr><td>NAND</td><td>1⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
+                <tr><td>XOR</td><td>A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
+                <tr><td>XNOR</td><td>1⊕A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
+                <tr><td>A</td><td>A</td><td>1</td><td data-i18n="yes"></td></tr>
+              </tbody>
+            </table>
+            <p data-i18n="card6Body3"></p>
+            <p class="card-link"><a href="https://ipusiron.github.io/otp-animation/" target="_blank" rel="noopener noreferrer" data-i18n="card6Link">OTP Animation</a></p>
+          </article>
+          <article class="study-card">
+            <h3><span class="no">7</span><span data-i18n="card7Title">NANDだけで全部作れる</span></h3>
+            <p data-i18n="card7Body"></p>
+            <table>
+              <thead><tr><th scope="col" data-i18n="card7Head1"></th><th scope="col" data-i18n="card7Head2"></th></tr></thead>
+              <tbody class="mono-cells">
+                <tr><td>¬A</td><td>A NAND A</td></tr>
+                <tr><td>A∧B</td><td>(A NAND B) NAND (A NAND B)</td></tr>
+                <tr><td>A∨B</td><td>(A NAND A) NAND (B NAND B)</td></tr>
+              </tbody>
+            </table>
+            <p class="card-link"><a href="https://ipusiron.github.io/perceptron-otp-visualizer/" target="_blank" rel="noopener noreferrer" data-i18n="card7Link">Perceptron OTP Visualizer</a></p>
+          </article>
+          <article class="study-card wide-card">
+            <h3><span class="no">8</span><span data-i18n="card8Title">証明の3つの型</span></h3>
+            <p data-i18n="card8Body1"></p>
+            <table class="stack-table">
+              <thead><tr><th scope="col" data-i18n="card8Head1"></th><th scope="col" data-i18n="card8Head2"></th><th scope="col" data-i18n="card8Head3"></th><th scope="col" data-i18n="card8Head4"></th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="card8Row1a"></td><td class="mono">A</td><td class="mono">B</td><td class="mono">A→B</td></tr>
+                <tr><td data-i18n="card8Row2a"></td><td class="mono">¬B</td><td class="mono">¬A</td><td data-i18n="card8Row2d"></td></tr>
+                <tr><td data-i18n="card8Row3a"></td><td data-i18n="card8Row3b"></td><td data-i18n="card8Row3c"></td><td data-i18n="card8Row3d"></td></tr>
+              </tbody>
+            </table>
+            <p data-i18n="card8Body2"></p>
+            <p data-i18n="card8Body3"></p>
+            <p class="card-action"><button id="card8-go" type="button" data-i18n="card8Button">「図で見る」でA→BとA∧¬Bを選ぶ</button></p>
+          </article>
+          <article class="study-card wide-card">
+            <h3><span class="no">9</span><span data-i18n="card9Title">暗号の安全性の証明は対偶で書く</span></h3>
+            <p data-i18n="card9Body1"></p>
+            <p data-i18n="card9Body2"></p>
+            <table class="stack-table">
+              <thead><tr><th scope="col" data-i18n="card9Head1"></th><th scope="col" data-i18n="card9Head2"></th></tr></thead>
+              <tbody>
+                <tr><td class="mono">A</td><td data-i18n="card9Row1"></td></tr>
+                <tr><td class="mono">B</td><td data-i18n="card9Row2"></td></tr>
+                <tr><td class="mono">¬B</td><td data-i18n="card9Row3"></td></tr>
+                <tr><td class="mono">¬A</td><td data-i18n="card9Row4"></td></tr>
+              </tbody>
+            </table>
+            <p data-i18n="card9Body3"></p>
+          </article>
+          <article class="study-card wide-card">
+            <h3><span class="no">10</span><span data-i18n="card10Title">「任意」と「存在」</span></h3>
+            <p data-i18n="card10Body0"></p>
+            <p data-i18n="card10Body1"></p>
+            <p data-i18n="card10Body2"></p>
+            <table class="stack-table">
+              <thead><tr><th scope="col" data-i18n="card10Head1"></th><th scope="col" data-i18n="card10Head2"></th><th scope="col" data-i18n="card10Head3"></th></tr></thead>
+              <tbody>
+                <tr><td class="mono nowrap">∀∃</td><td data-i18n="card10Row1b"></td><td data-i18n="card10Row1c"></td></tr>
+                <tr><td class="mono nowrap">∃∀</td><td data-i18n="card10Row2b"></td><td data-i18n="card10Row2c"></td></tr>
+                <tr><td class="mono nowrap">¬∀ = ∃¬</td><td data-i18n="card10Row3b"></td><td data-i18n="card10Row3c"></td></tr>
+                <tr><td class="mono nowrap">¬∃ = ∀¬</td><td data-i18n="card10Row4b"></td><td data-i18n="card10Row4c"></td></tr>
+              </tbody>
+            </table>
+            <p data-i18n="card10Body3"></p>
+            <p data-i18n="card10Body4"></p>
+          </article>
+          <article class="study-card wide-card">
+            <h3><span class="no">11</span><span data-i18n="card11Title">帰着の例：素因数分解からRSA問題へ</span></h3>
+            <p data-i18n="card11Body1"></p>
+            <div id="reduction-figure" class="reduction-box"></div>
+            <p class="source-line" data-i18n="card11Source"></p>
+            <ol class="steps">
+              <li data-i18n="card11Step1"></li>
+              <li data-i18n="card11Step2"></li>
+              <li data-i18n="card11Step3"></li>
+              <li data-i18n="card11Step4"></li>
+            </ol>
+            <p data-i18n="card11Body2"></p>
+            <table class="stack-table">
+              <thead><tr><th scope="col" data-i18n="card11Head1"></th><th scope="col" data-i18n="card11Head2"></th></tr></thead>
+              <tbody>
+                <tr><td data-i18n="card11Row1a"></td><td data-i18n="card11Row1b"></td></tr>
+                <tr><td data-i18n="card11Row2a"></td><td data-i18n="card11Row2b"></td></tr>
+              </tbody>
+            </table>
+            <p data-i18n="card11Body3"></p>
+            <p data-i18n="card11Body4"></p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="footer-note" data-i18n="introNote">計算はすべてこのページの中で行い、外部へ送りません。</p>
+    <p class="github"><a href="https://github.com/ipusiron/sixteen-gate-lattice" target="_blank" rel="noopener noreferrer" data-i18n="githubLink">GitHub（ipusiron/sixteen-gate-lattice）</a></p>
+  </footer>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="help-frame">
+      <div class="help-head">
+        <h2 id="help-title" data-i18n="helpTitle">ヘルプ</h2>
+        <button id="help-close" type="button" data-i18n="helpClose">閉じる</button>
+      </div>
+      <div class="help-body">
+        <h3 data-i18n="introFeaturesHeading">このツールでできること</h3>
+        <ul class="help-features">
+          <li><span data-i18n="helpFeature1">演算を選んで、緩い演算と厳しい演算を見る</span>
+            <button class="help-go" type="button" data-go="diagram"></button></li>
+          <li><span data-i18n="helpFeature2">ルールの書き換えが緩くしたか厳しくしたかを判定する</span>
+            <button class="help-go" type="button" data-go="rules"></button></li>
+          <li><span data-i18n="helpFeature3">16個の数え方、証明の型、暗号の安全性の証明を読む</span>
+            <button class="help-go" type="button" data-go="reference"></button></li>
+        </ul>
+        <h3 data-i18n="helpReadHeading">図の読み方</h3>
+        <ul class="help-list">
+          <li data-i18n="helpRead1"></li>
+          <li data-i18n="helpRead2"></li>
+          <li data-i18n="helpRead3"></li>
+          <li data-i18n="helpRead4"></li>
+          <li data-i18n="helpRead5"></li>
+          <li data-i18n="helpRead6"></li>
+        </ul>
+        <h3 data-i18n="sourcesHeading">出典</h3>
+        <ul class="sources">
+          <li data-i18n="source1"></li>
+          <li data-i18n="source2"></li>
+          <li data-i18n="source3"></li>
+          <li data-i18n="source4"></li>
+          <li data-i18n="source5"></li>
+        </ul>
+        <h3 data-i18n="relatedHeading">関連ツール</h3>
+        <ul class="sources">
+          <li><a href="https://ipusiron.github.io/otp-animation/" target="_blank" rel="noopener noreferrer" data-i18n="related1">OTP Animation</a></li>
+          <li><a href="https://ipusiron.github.io/perceptron-otp-visualizer/" target="_blank" rel="noopener noreferrer" data-i18n="related2">Perceptron OTP Visualizer</a></li>
+          <li><a href="https://ipusiron.github.io/account-domino-mapper/" target="_blank" rel="noopener noreferrer" data-i18n="related3">Account Domino Mapper</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
