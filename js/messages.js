@@ -528,7 +528,7 @@
     cardChemTitle: '光で読み出す分子のANDゲート',
     cardChemBody1: '1993年、A. P. de Silvaらは、2種類のイオンがそろったときだけ強い蛍光を出す分子をNatureで報告しました。'
       + '入力は2種類のイオンがあるかないか、出力は光るかどうかで、真理値表はANDと同じです。',
-    cardChemBody2: '分子の反応を論理演算として読むこうした研究は、分子の論理ゲートと呼ばれる分野になっています。ANDのほかの演算にあたる分子も研究されています。',
+    cardChemBody2: '分子の反応を論理演算として読むこうした研究は、分子の論理ゲートと呼ばれる分野になっています。',
     cardChemBody3: 'イオンの濃さや光の強さは連続した量なので、ある値（しきい値）より上か下かで真と偽に分けて読みます。'
       + '図では、この分子はANDと同じ下から2段目（1/4）の演算で、2つの入力がそろう1つの場合だけ真になる厳しい条件です。',
     cardMedTitle: '2つの検査の組み合わせ方',
@@ -1190,8 +1190,7 @@
     cardChemBody1: 'In 1993, A. P. '
       + 'de Silva and colleagues reported in Nature a molecule that gives off strong fluorescence only when two kinds of ions are both present. '
       + 'The inputs are whether each kind of ion is there, the output is whether it glows, and the truth table is that of AND.',
-    cardChemBody2: 'Research that reads molecular reactions as logic operations like this has become a field called molecular logic gates. '
-      + 'Molecules that act as operations other than AND are studied as well.',
+    cardChemBody2: 'Research that reads molecular reactions as logic operations like this has become a field called molecular logic gates.',
     cardChemBody3: 'The concentration of ions and the brightness of light are continuous, '
       + 'so they are read as true or false by whether they are above or below a set value (a threshold). '
       + 'In the diagram, the molecule is AND in the second row from the bottom (1/4): a strict condition, '
