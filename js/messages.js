@@ -195,7 +195,8 @@
     'notes.implication.2': 'たとえばA→Bを確かめたいのに、多要素認証を済ませた接続を集めて「すべて社外からだった」と確かめても、それはB→Aです。'
       + 'A→Bを確かめるには、社外からの接続を集めて、そのすべてが多要素認証を済ませているかを見ます。',
     'notes.implication.3': '発展：監査では、A→Bが破れる場合、つまりA∧¬B（社外からで、多要素認証を済ませていない接続）の件数を数えると確かめられます。'
-      + '0件ならA→Bは記録の上で成り立っており、1件でもあれば、その記録が反例です。図では、A∧¬BはA→Bを180度回した位置にあります。',
+      + '0件ならA→Bは記録の上で成り立っており、1件でもあれば、その記録が反例です。A∧¬BはA→Bの否定（A→Bが偽になる、AがTでBがFの場合だけが真）で、'
+      + '図ではA→Bのちょうど反対側（図を180度回すと重なる位置）にあります。',
     'notes.recovery.1': 'パスワードの再設定を、メールの確認かSMSの確認のどちらかで受け付ける（OR）と、攻撃者は破りやすいほうの入口を選べます。アカウント全体の強さは、一番弱い入口の強さで決まります。',
     'notes.recovery.2': 'たとえば、攻撃者が携帯電話会社をだまして電話番号を自分のSIMカードに移す（SIMスワップ）と、SMSで届く確認のコードを受け取れます。'
       + 'SMSの確認だけで再設定できるなら、パスワードがどれだけ強くても、そこから乗っ取られます。',
@@ -320,7 +321,8 @@
       + '対偶による証明なら、「nが奇数ならn²も奇数」を示せば足ります。n＝2k＋1とおくと、n²＝(2k＋1)²\u200b＝4k²＋4k＋1\u200b＝2(2k²＋2k)＋1なので奇数です。',
     card8Body3: '対偶による証明は、¬Aという決まった結論を目指します。背理法では、導く矛盾は何でもかまいません。'
       + '¬Bから¬Aを導けば、仮定したAと矛盾するので、対偶による証明は背理法の特別な形として書き直せます。'
-      + '背理法の行のA∧¬BはA→Bの否定で、図ではA→Bを180度回した位置にあります。',
+      + '背理法の行のA∧¬BはA→Bの否定で（A→Bが偽になる、AがTでBがFの場合だけが真）、'
+      + '図ではA→Bのちょうど反対側（図を180度回すと重なる位置。カード6）にあります。',
     card8Button: '「図で見る」でA→BとA∧¬Bを選ぶ',
     card9Title: '暗号の安全性の証明は対偶で書く',
     card9Body1: 'これはカード8の「対偶による証明」の型です。例として、RSA仮定に基づく暗号の安全性の証明を取り上げます。'
@@ -492,7 +494,8 @@
       + 'おおまかに言うと、このまとまりは、ラクトースがあって、グルコース（ブドウ糖）がないときに強く働きます。',
     cardBioBody2: 'ラクトースがないときは、抑える役のたんぱく質（リプレッサー）が遺伝子の読み出しを止めるので、ほとんど作られません。グルコースがあるときは、ラクトースがあっても働きは弱くなります。'
       + 'A＝ラクトースがある、B＝グルコースがあるとすると、強く働く条件はおおまかにA∧¬Bです。',
-    cardBioBody3: '図では、A∧¬Bは下から2段目（1/4）にあり、A→Bを180度回した位置です（カード8の背理法の行と同じ演算）。'
+    cardBioBody3: '図では、A∧¬Bは下から2段目（1/4）にあります。A∧¬BはA→Bの否定なので、'
+      + '図ではA→Bのちょうど反対側（図を180度回すと重なる位置。カード6）にあります（カード8の背理法の行と同じ演算）。'
       + '遺伝子どうしが互いのスイッチを入れたり切ったりする様子を、真偽の組み合わせで表す考え方をブール・ネットワークと呼びます。実際の細胞では量が連続して変わるので、真偽で表すのはおおまかな見取り図です。',
     cardChemTitle: '光で読み出す分子のANDゲート',
     cardChemBody1: '1993年、A. P. de Silvaらは、2種類のイオンがそろったときだけ強い蛍光を出す分子をNatureで報告しました。'
@@ -751,7 +754,8 @@
     'notes.implication.3': 'Going further: an audit can check A→B by counting the cases that break it, that is, '
       + 'A∧¬B (connections from outside without multi-factor authentication). '
       + 'If there are none, A→B holds in the records; if there is even one, that record is a counterexample. '
-      + 'In the diagram, A∧¬B is where A→B lands when the diagram is turned 180 degrees.',
+      + 'A∧¬B is the negation of A→B (true only when A is T and B is F, the one case where A→B is false); '
+      + 'in the diagram it sits directly opposite A→B, where A→B lands when the diagram is turned 180 degrees.',
     'notes.recovery.1': 'If a password reset is accepted after either an email check or an SMS check (OR), '
       + 'an attacker can pick whichever way in is easier to break. '
       + 'The account as a whole is only as strong as its weakest way in.',
@@ -892,7 +896,8 @@
       + 'By contrapositive, it is enough to show "if n is odd, n² is odd". Put n = 2k + 1; then n² = (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, which is odd.',
     card8Body3: 'A proof by contrapositive aims at a fixed conclusion, ¬A. A proof by contradiction may derive any contradiction. '
       + 'Deriving ¬A from ¬B contradicts the assumed A, so a proof by contrapositive can be rewritten as a special case of a proof by contradiction. '
-      + 'A∧¬B in the row of proof by contradiction is the negation of A→B: in the diagram it is where A→B lands when turned 180 degrees.',
+      + 'A∧¬B in the row of proof by contradiction is the negation of A→B (true only when A is T and B is F, the one case where A→B is false). '
+      + 'In the diagram it sits directly opposite A→B, where A→B lands when the diagram is turned 180 degrees (card 6).',
     card8Button: 'Select A→B and A∧¬B in Diagram',
     card9Title: 'Security proofs of ciphers use the contrapositive',
     card9Body1: 'This is the type "proof by contrapositive" of card 8. As an example, take the security proof of a cipher based on the RSA assumption. '
@@ -1109,7 +1114,8 @@
       + 'With glucose present, activity stays weak even if lactose is there. '
       + 'With A = lactose is present and B = glucose is present, the condition for strong activity is roughly A∧¬B.',
     cardBioBody3: 'In the diagram, A∧¬B is in the second row from the bottom (1/4), '
-      + 'where A→B lands when the diagram is turned 180 degrees (the same operation as in the row for proof by contradiction on card 8). '
+      + 'and since it is the negation of A→B, it sits directly opposite A→B, where A→B lands when the diagram is turned 180 degrees '
+      + '(card 6; the same operation as in the row for proof by contradiction on card 8). '
       + 'Describing genes that switch one another on and off with combinations of true and false is called a Boolean network. '
       + 'In real cells the amounts change continuously, so true and false give only a rough sketch.',
     cardChemTitle: 'A molecular AND gate read out by light',
