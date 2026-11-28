@@ -36,7 +36,7 @@
   }
   const split = (s) => (JAPANESE.test(s) ? I18n.phrases(s) : s.split(/(?<=\s)/));
 
-  // タブ1とタブ2の選んだ状態は別々に持つ（URL に持つのはタブだけ）
+  // タブ1とタブ2の選んだ状態は別々に持つ（URL に持つのは、タブと、タブ1で選んだ演算だけ）
   const state = {
     tab: 'diagram',
     sel: ['and'],
@@ -118,7 +118,7 @@
       $('panel-' + tab).hidden = !on;
     }
     if (focus) $('tab-' + name).focus();
-    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+    writeUrl();
     fitFigures();
   }
   for (const tab of TABS) {
@@ -130,6 +130,22 @@
       event.preventDefault();
       selectTab(TABS[(to + TABS.length) % TABS.length], true);
     });
+  }
+  // ?sel=implies,anotb のように、選んだ演算を順に2つまで持つ（1つ目が①、2つ目が②）。知らない名前は捨てる
+  function selFromSearch(search) {
+    const raw = new URLSearchParams(search).get('sel');
+    if (raw === null) return null;
+    const ids = [];
+    for (const id of raw.split(',')) if (Core.IDS.includes(id) && !ids.includes(id) && ids.length < 2) ids.push(id);
+    return ids;
+  }
+  function writeUrl() {
+    const params = new URLSearchParams(location.search);
+    if (state.sel.length) params.set('sel', state.sel.join(','));
+    else params.delete('sel');
+    const query = params.toString().replace(/%2C/g, ',');
+    const url = (query ? '?' + query : location.pathname) + '#' + state.tab;
+    if (location.search + location.hash !== (query ? '?' + query : '') + '#' + state.tab) history.replaceState(null, '', url);
   }
   const tabFromHash = () => {
     const h = location.hash.replace('#', '');
@@ -209,6 +225,7 @@
   $('crypto').addEventListener('click', () => { state.crypto = !state.crypto; renderDiagram(); });
 
   function renderDiagram() {
+    writeUrl();
     const sel = state.sel;
     const one = sel.length === 1 ? sel[0] : null;
     const two = sel.length === 2;
@@ -257,8 +274,8 @@
       : two ? t('selLineTwo', { x: labelOf(sel[0]), y: labelOf(sel[1]) }) : t('selLineNone');
     const count = $('count-line');
     if (state.crypto) {
-      const low = Core.IDS.filter((id) => Core.degree(id) <= 1).length;
-      count.replaceChildren(words(t('cryptoCount', { low, high: Core.IDS.length - low })));
+      const bal = Core.IDS.filter((id) => Core.balanced(id));
+      count.replaceChildren(words(t('cryptoCount', { bal: bal.length, both: bal.filter((id) => Core.degree(id) > 1).length })));
     } else if (one) {
       count.replaceChildren(words(t('countLine', Object.assign({ label: labelOf(one) }, Core.countRelations(one)))));
     } else if (two) {
@@ -461,6 +478,7 @@
   I18n.init(document);
   syncIntro();
   state.tab = tabFromHash();
+  state.sel = selFromSearch(location.search) || state.sel;
   selectTab(state.tab);
   renderAll();
   wideQuery.addEventListener('change', () => fitFigures(true));

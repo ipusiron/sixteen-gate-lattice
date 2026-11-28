@@ -284,7 +284,7 @@ def test_diagram(browser, url, name, width, height):
     check(all("linear" in classes[i] for i in ("a", "b", "xnor", "xor", "notb", "nota")), (name, "balanced row is linear"))
     check(page.is_visible("#figure .balance-band"), (name, "band"))
     check(classes["and"] == "quadratic picked", (name, "picked frame stays", classes["and"]))
-    check(page.text_content("#count-line") == "1次以下8個、ABの項を含む8個", (name, "crypto count"))
+    check(page.text_content("#count-line") == "半々に出る演算6個（帯の段）、そのうちA×Bが要る演算0個", (name, "crypto count"))
     check(page.get_attribute("#crypto", "aria-checked") == "true", (name, "switch on"))
     page.click("#crypto")
     check(page.is_hidden("#figure .balance-band"), (name, "band off"))
@@ -332,6 +332,7 @@ def test_rules(browser, url, name, width, height):
     page.click("#card8-go")
     check(page.evaluate("location.hash") == "#diagram", (name, "card 8 goes to the diagram"))
     check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["implies", "anotb"], (name, "card 8"))
+    check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 8 writes the selection to the URL"))
     tabs = page.evaluate("document.querySelector('.tabs').getBoundingClientRect().top")
     check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 8 button", tabs))
     # The reduction of card 11: text of 12 px or more, inside the card
@@ -341,6 +342,16 @@ def test_rules(browser, url, name, width, height):
     inside = page.evaluate("""() => { const c = document.querySelector('#reduction-figure').closest('.study-card').getBoundingClientRect();
       const r = document.querySelector('#reduction-figure svg').getBoundingClientRect(); return r.left >= c.left && r.right <= c.right; }""")
     check(inside, (name, "reduction inside the card"))
+    assert_clean(page, errors, name)
+    context.close()
+    # ?sel= opens with the two operations selected in that order; unknown names are dropped
+    context, page, errors = open_page(browser, url, width, height, "ja", "light", "&sel=anotb,xyz,implies#diagram")
+    picked = page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)")
+    check(sorted(picked) == ["anotb", "implies"], (name, "sel picked", picked))
+    check(page.text_content("#figure .node[data-id=anotb] .corner-left") == "①", (name, "sel order 1"))
+    check(page.text_content("#figure .node[data-id=implies] .corner-left") == "②", (name, "sel order 2"))
+    page.click("#reset")
+    check("sel=" not in page.evaluate("location.search") and page.evaluate("location.hash") == "#diagram", (name, "reset clears sel"))
     assert_clean(page, errors, name)
     context.close()
 

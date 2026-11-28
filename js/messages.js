@@ -22,7 +22,7 @@
     introFeature1: '図で見る：演算を選ぶと、それより緩い演算と厳しい演算に色が付く',
     introFeature2: 'ルールで読む：許可や検知の条件を書き換えたとき、厳しくなったかを判定する',
     introFeature3: '座学：16個の数え方、「ならば」の読み方、証明の型、暗号の安全性の証明',
-    introTF: '「T（True）＝1＝真」「F（False）＝0＝偽」と​します。',
+    introTF: '「T（True）＝1＝真」「F（False）＝0＝偽」と\u200bします。',
     noscript: 'このツールを使うには、JavaScriptを有効にしてください。',
     tabsLabel: 'ツールのタブ',
     tabDiagram: '図で見る',
@@ -81,13 +81,15 @@
     legendNone: '色なし＝比べられない演算',
     legendPicked: '太枠と①②＝選んだ2つの演算',
     legendDiamond: '◆＝両方を満たす演算と、どちらかを満たす演算',
-    legendLinear: '灰色の斜線＝1次以下（XORと否定だけで書ける）',
-    legendQuadratic: '紫＝ABの項を含む（ANDが要る）',
+    legendLinear: '灰色の斜線＝XORと否定だけで作れる演算（1次以下）',
+    legendQuadratic: '紫＝式にA×B（AかつB）が要る演算。XORと否定だけでは作れない',
     legendBalance: '帯＝つり合い（真になる場合が2/4の段）',
-    cryptoCount: '1次以下{low}個、ABの項を含む{high}個',
-    cryptoNote: 'XORと否定だけで書ける演算と、ANDが要る演算を、色で分けます。つり合いの段は、すべて1次以下です。くわしくは座学のカード6にあります。',
+    cryptoCount: '半々に出る演算{bal}個（帯の段）、そのうちA×Bが要る演算{both}個',
+    cryptoNote: '暗号の部品には、出力が半々に出て、しかもA×Bが要る演算が向いています。2入力の演算には、その両方を満たすものがありません。'
+      + 'そのため、3入力の多数決のように入力を増やした演算を使います。くわしくは座学のカード6にあります。',
+    cryptoHint: '暗号の部品（Sボックスなど）に使える演算はどれか、色分けで確かめられます。',
     resetButton: '選び直す',
-    cryptoSwitch: '暗号の部品の目で色分け',
+    cryptoSwitch: '暗号の部品に使えるか色分け',
     switchOn: 'オン',
     switchOff: 'オフ',
     detailHeading: '選んだ演算',
@@ -110,7 +112,7 @@
     relMeet: '、両方を満たす演算',
     relJoin: '、どちらかを満たす演算',
     relLinear: '、1次以下',
-    relQuadratic: '、ABの項を含む',
+    relQuadratic: '、A×Bが要る',
 
     // ===== タブ2：ルールで読む =====
     rulesLead: '場面を選ぶと、AとBに意味が付きます。変更前と変更後の演算を選ぶと、ルールが緩くなったか厳しくなったかを判定します。',
@@ -178,8 +180,9 @@
     // ===== タブ3：座学 =====
     refLead: '16の演算の数え方と図の読み方から、証明の型と暗号の安全性の証明までを、カードにまとめました。',
     card1Title: '16個はどこから来るか',
-    card1Body: 'AとBの真偽の組み合わせ（場合）は、TT・TF・FT・FFの4つです。演算は、この4つの場合それぞれで真か偽かを決めたものなので、'
-      + '決め方は2×2×2×2＝16通り\u200bあります。真になる場合の数で分けると、下の表のとおりです。',
+    card1Body: 'AとBの真偽の組み合わせ（場合）は、TT・TF・FT・FFの4つです。演算は、この4つの場合それぞれで、答えを真にするか偽にするかを決めたものです。'
+      + 'TTで真か偽かの2通り、TFで2通り、FTで2通り、FFで2通りを選べるので、組み合わせは全部で2×2×2×2＝16通り\u200bになります。'
+      + '真になる場合の数で分けると、下の表のとおりです。',
     card1Head1: '真になる場合の数',
     card1Head2: '演算の数',
     card2Title: '図の読み方',
@@ -211,9 +214,10 @@
     card6Title: '暗号の部品に求める性質',
     card6Body1: 'このカードでは、T（真）を1、F（偽）を0と書きます。暗号の部品（Sボックスなど）には、出力に0と1が半々に出ること（つり合い）と、'
       + 'XORだけの1次式で書けないこと（非線形）が求められます。',
-    card6Body2: 'XOR（⊕）とAND（かけ算）で書いた式を代数標準形と呼びます。ABの項を含めば2次、含まなければ1次以下です。'
+    card6Body2: 'XOR（⊕）とAND（かけ算）で書いた式を代数標準形と呼びます。A×BはAとBのかけ算で、AかつB（AND）と同じです。'
+      + '式にA×Bの項があれば2次、なければ1次以下です。'
       + '2入力では、つり合いの6個（真になる場合が2/4の段）はすべて1次以下なので、2つを両立する演算はありません。',
-    card6Body3: '3入力なら、多数決（3つのうち2つ以上が1なら1）が両立します。代数標準形はAB⊕BC⊕CAの2次で、8つの場合のうち4つで1になります。',
+    card6Body3: '3入力なら、多数決（3つのうち2つ以上が1なら1）が両立します。代数標準形はA×B⊕B×C⊕C×Aの2次で、8つの場合のうち4つで1になります。',
     card6Head1: '演算',
     card6Head2: '代数標準形',
     card6Head3: '次数',
@@ -239,7 +243,7 @@
     card8Row3c: '矛盾',
     card8Row3d: 'A∧¬Bが常に偽になる',
     card8Body2: 'この例は、直接証明では書きにくい形です。n²が偶数であることから、nについて言えることを引き出しにくいからです。'
-      + '対偶による証明なら、「nが奇数ならn²も奇数」を示せば足ります。n＝2k＋1とおくと、n²＝2(2k²＋2k)＋1なので奇数です。',
+      + '対偶による証明なら、「nが奇数ならn²も奇数」を示せば足ります。n＝2k＋1とおくと、n²＝(2k＋1)²\u200b＝4k²＋4k＋1\u200b＝2(2k²＋2k)＋1なので奇数です。',
     card8Body3: '対偶による証明は、¬Aという決まった結論を目指します。背理法では、導く矛盾は何でもかまいません。'
       + '¬Bから¬Aを導けば、仮定したAと矛盾するので、対偶による証明は背理法の特別な形として書き直せます。'
       + '背理法の行のA∧¬BはA→Bの否定で、図ではA→Bを180度回した位置にあります。',
@@ -322,7 +326,7 @@
     helpFeature2: 'ルールの書き換えが緩くしたか厳しくしたかを判定する',
     helpFeature3: '16個の数え方、証明の型、暗号の安全性の証明を読む',
     helpReadHeading: '図の読み方',
-    helpRead1: '「T（True）＝1＝真」「F（False）＝0＝偽」と​します。真理値表とベン図の場合は、TT・TF・FT・FF（AとBの順）の順に並べています。',
+    helpRead1: '「T（True）＝1＝真」「F（False）＝0＝偽」と\u200bします。真理値表とベン図の場合は、TT・TF・FT・FF（AとBの順）の順に並べています。',
     helpRead2: 'ベン図：左の円がA、右の円がBです。枠の中で円の外は、AもBも偽の場合です。塗った所で、その演算が真になります。',
     helpRead3: '上の段ほど、真になる場合が多い（緩い）演算です。線は、真になる場合が1つだけ違う2つを結びます。',
     helpRead4: '線をたどって上へ行ける演算は、選んだ演算より緩い演算です。下へ行ける演算は、厳しい演算です。',
@@ -330,6 +334,8 @@
       + '1つ目の演算に①、2つ目の演算に②の印が付き、2つの両方を満たす演算と、どちらかを満たす演算に◆が付きます。'
       + '選んだ演算をもう一度押すと外します。キーボードでは、Tabで移って、EnterかSpaceで選びます。',
     helpRead6: '幅の狭い画面では、図の印にベン図を出しません。選んだ演算のベン図は、図の下の欄に出ます。',
+    helpRead7: '紫と灰色の斜線：16個の演算は、どれも1・A・B・A×BをXORでつないだ式で書けます（例：OR＝A⊕B⊕A×B、AND＝A×B、XOR＝A⊕B）。'
+      + 'A×Bのない演算は連立1次方程式で解けてしまうので、暗号の部品には使えません。',
     sourcesHeading: '出典',
     source1: 'IPUSIRON『暗号技術のすべて』翔泳社、2017年（図4.24・図4.25、P302〜303）',
     source2: 'Donald E. Knuth『The Art of Computer Programming』Vol. 4A、7.1.1節（2変数の16の論理演算の名前と記号）',
@@ -414,14 +420,15 @@
     legendNone: 'No color = not comparable',
     legendPicked: 'Thick frame with (1) and (2) = the two selected operations',
     legendDiamond: '◆ = the operation that satisfies both and the one that satisfies either',
-    legendLinear: 'Gray hatching = degree 1 or less (XOR and negation are enough)',
-    legendQuadratic: 'Purple = has the AB term (needs AND)',
+    legendLinear: 'Gray hatching = XOR and negation are enough (degree 1 or less)',
+    legendQuadratic: 'Purple = the formula needs A×B (A and B); XOR and negation are not enough',
     legendBalance: 'Band = balanced (the row that is true in 2 of 4 cases)',
-    cryptoCount: '{low} of degree 1 or less, {high} with the AB term',
-    cryptoNote: 'The colors separate the operations that XOR and negation can write from those that need AND. '
-      + 'Every balanced operation is of degree 1 or less. Card 6 in Reference explains more.',
+    cryptoCount: '{bal} balanced operations (the band), {both} of them need A×B',
+    cryptoNote: 'Cipher components need operations that are balanced and also need A×B. No two-input operation has both. '
+      + 'Ciphers therefore use operations with more inputs, such as the three-input majority. Card 6 in Reference explains more.',
+    cryptoHint: 'The colors show which operations could serve in a cipher component such as an S-box.',
     resetButton: 'Clear',
-    cryptoSwitch: 'Color by what ciphers need',
+    cryptoSwitch: 'Color by use in ciphers',
     switchOn: 'On',
     switchOff: 'Off',
     detailHeading: 'Selected operation',
@@ -445,7 +452,7 @@
     relMeet: ', satisfies both',
     relJoin: ', satisfies either',
     relLinear: ', degree 1 or less',
-    relQuadratic: ', has the AB term',
+    relQuadratic: ', needs A×B',
 
     rulesLead: 'Choose a situation to give A and B a meaning. Choose the operation before and after a change, '
       + 'and the tool tells you whether the rule became looser or stricter.',
@@ -514,8 +521,10 @@
 
     refLead: 'Cards on how to count the 16 operations and read the diagram, up to the types of proof and the security proofs of ciphers.',
     card1Title: 'Where the 16 come from',
-    card1Body: 'The truth values of A and B make four combinations (cases): TT, TF, FT and FF. An operation decides true or false in each of the four cases, '
-      + 'so there are 2×2×2×2 = 16 ways to decide. Sorted by how many cases are true, they are as in the table below.',
+    card1Body: 'The truth values of A and B make four combinations (cases): TT, TF, FT and FF. '
+      + 'An operation decides whether the answer is true or false in each of the four cases. '
+      + 'There are 2 choices for TT, 2 for TF, 2 for FT and 2 for FF, so there are 2×2×2×2 = 16 combinations in all. '
+      + 'Sorted by how many cases are true, they are as in the table below.',
     card1Head1: 'Cases that are true',
     card1Head2: 'Operations',
     card2Title: 'Reading the diagram',
@@ -549,11 +558,12 @@
     card6Title: 'What ciphers need from their parts',
     card6Body1: 'On this card T (true) is written 1 and F (false) 0. A part of a cipher, such as an S-box, should output 0 and 1 equally often (balanced), '
       + 'and should not be a first-degree expression of XOR alone (nonlinear).',
-    card6Body2: 'An expression written with XOR (⊕) and AND (multiplication) is called the algebraic normal form. With the term AB it is of degree 2; '
+    card6Body2: 'An expression written with XOR (⊕) and AND (multiplication) is called the algebraic normal form. A×B is A times B, which is the same as A and B (AND). '
+      + 'With the term A×B it is of degree 2; '
       + 'without it, of degree 1 or less. With two inputs, all six balanced operations (the row that is true in 2 of 4 cases) are of degree 1 or less, '
       + 'so no operation has both properties.',
     card6Body3: 'With three inputs, the majority function (1 when at least two of the three are 1) has both. '
-      + 'Its algebraic normal form AB⊕BC⊕CA is of degree 2, and it is 1 in four of the eight cases.',
+      + 'Its algebraic normal form A×B⊕B×C⊕C×A is of degree 2, and it is 1 in four of the eight cases.',
     card6Head1: 'Operation',
     card6Head2: 'Algebraic normal form',
     card6Head3: 'Degree',
@@ -580,7 +590,7 @@
     card8Row3c: 'A contradiction',
     card8Row3d: 'A∧¬B is always false',
     card8Body2: 'This example is hard to write as a direct proof, because knowing that n² is even does not easily tell you about n. '
-      + 'By contrapositive, it is enough to show "if n is odd, n² is odd". Put n = 2k + 1; then n² = 2(2k² + 2k) + 1, which is odd.',
+      + 'By contrapositive, it is enough to show "if n is odd, n² is odd". Put n = 2k + 1; then n² = (2k + 1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, which is odd.',
     card8Body3: 'A proof by contrapositive aims at a fixed conclusion, ¬A. A proof by contradiction may derive any contradiction. '
       + 'Deriving ¬A from ¬B contradicts the assumed A, so a proof by contrapositive can be rewritten as a special case of a proof by contradiction. '
       + 'A∧¬B in the row of proof by contradiction is the negation of A→B: in the diagram it is where A→B lands when turned 180 degrees.',
@@ -676,6 +686,8 @@
       + 'The first operation gets (1) and the second gets (2), and ◆ marks the operation that satisfies both and the one that satisfies either. '
       + 'Pressing a selected operation again removes it. With a keyboard, move with Tab and select with Enter or Space.',
     helpRead6: 'On a narrow screen the marks in the diagram have no Venn diagram. The Venn diagram of the selected operation is shown below the diagram.',
+    helpRead7: 'Purple and gray hatching: each of the 16 operations can be written as an XOR of 1, A, B and A×B (for example, OR = A⊕B⊕A×B, AND = A×B, XOR = A⊕B). '
+      + 'Operations without A×B can be solved as a system of linear equations, so they do not suit cipher components.',
     sourcesHeading: 'Sources',
     source1: 'IPUSIRON, Ango Gijutsu no Subete, Shoeisha, 2017 (Figures 4.24 and 4.25, pp. 302–303; Japanese-language book)',
     source2: 'Donald E. Knuth, The Art of Computer Programming, Vol. 4A, Section 7.1.1 (names and notation of the 16 two-variable operations)',

@@ -98,8 +98,8 @@ test('例の値：このツールならではの使い方の値を、計算部�
   assert.ok(ja.includes(`緩い演算${b.looser}個、厳しい演算${b.stricter}個、比べられない演算${b.incomparable}個`));
   assert.ok(en.includes(`there are ${b.looser} looser, ${b.stricter} stricter and ${b.incomparable} not comparable operations`));
   const low = C.IDS.filter((id) => C.degree(id) <= 1).length;
-  assert.ok(ja.includes(`1次以下が${low}個、ABの項を含むのが${16 - low}個`));
-  assert.ok(en.includes(`${low} operations are of degree 1 or less and ${16 - low} have the term AB`));
+  assert.ok(ja.includes(`1次以下が${low}個、A×Bの項を含むのが${16 - low}個`));
+  assert.ok(en.includes(`${low} operations are of degree 1 or less and ${16 - low} have the term A×B`));
   assert.ok(C.ORDER[2].every((id) => C.degree(id) <= 1) && C.ORDER[2].length === 6);
   assert.equal(C.rotated('implies'), 'anotb');
   // 機能と技術的な説明の数

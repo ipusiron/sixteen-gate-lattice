@@ -84,7 +84,7 @@ test('値を差し込む文：差し込んだ形を読む', () => {
   assert.equal(M.t('opName', { label: 'A→B', name: M.ja['name.implies'] }, 'ja'), 'A→B（含意）');
   assert.equal(M.t('opName', { label: 'A→B', name: M.en['name.implies'] }, 'en'), 'A→B (implication)');
   assert.equal(M.t('meaningLine', { a: '社内からの接続', b: '多要素認証を済ませた' }, 'ja'), 'A＝社内からの接続　B＝多要素認証を済ませた');
-  assert.equal(M.t('cryptoCount', { low: 8, high: 8 }, 'ja'), '1次以下8個、ABの項を含む8個');
+  assert.equal(M.t('cryptoCount', { bal: 6, both: 0 }, 'ja'), '半々に出る演算6個（帯の段）、そのうちA×Bが要る演算0個');
   assert.equal(M.t('helpGo', { tab: '図で見る' }, 'ja'), '「図で見る」タブを開く');
   assert.equal(M.t('rulesFigureAria', { before: 'AND', after: 'OR' }, 'ja'), '変更前のANDから変更後のORへの図');
 });

@@ -48,7 +48,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - One selection: the operations looser than the selected one (always true when it is true) are blue with a thick top edge, the stricter ones orange with a thick bottom edge, with the line "○ looser, ○ stricter, ○ not comparable"
 - Details: the name of the operation, the notation (∧, ∨, ¬, →, ↔, ⊕), other names, a large Venn diagram and the truth table (in the order TT, TF, FT, FF)
 - Two selections: the operation that satisfies both and the one that satisfies either get a ◆, with the truth tables side by side. When one contains the other, a sentence gives the reason
-- Color by what ciphers need: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term AB get different colors, and the balanced row (true in 2 of 4 cases) gets a band
+- Color by use in ciphers: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term A×B (A and B) get different colors, and the balanced row (true in 2 of 4 cases) gets a band
 - Rules: in five situations (access rule, detection rule, misreading "if ... then", recovery and multi-factor authentication, free choice), choose the operation before and after a change, and the tool answers looser, stricter, neither or the same. The diagram shows the path along the lines with an arrow (an arc for neither), and the table marks the cases that now match and those that no longer do
 - Reference: 11 cards (where the 16 come from, reading the diagram, AND and OR of two operations, "if A then B", negation and duality, what ciphers need from their parts, NAND alone builds everything, three types of proof, security proofs of ciphers use the contrapositive, "for every" and "there exists", an example of a reduction)
 - Keyboard: Tab moves through the marks row by row, and Enter or Space selects. Pressing does not make the page jump
@@ -68,7 +68,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Catch "if A then B" mistaken for "if B then A" in statements about records: rewriting A→B as B→A is "neither", with one case that now matches and one that no longer does. An auditor can show with one row of the table that the two similar statements claim different things.
 - Find the result of keeping two policies together, or either of them: the operation that satisfies both A→B and B→A is `XNOR` (equivalence), and the one that satisfies either is `Always true`. When you combine two rules, the ◆ in the diagram shows which operation you get.
 - Show in numbers how many rewrites cannot be compared: select B, and there are 3 looser, 3 stricter and 9 not comparable operations. In training, the numbers show that many rewrites of a rule cannot be called simply stricter or looser.
-- Check every two-input part against what ciphers need: turn the coloring on, and 8 operations are of degree 1 or less and 8 have the term AB; all six balanced operations are of degree 1 or less. In a cryptography class, the band shows that with two inputs no operation is both balanced and nonlinear.
+- Check every two-input part against what ciphers need: turn the coloring on, and 8 operations are of degree 1 or less and 8 have the term A×B; all six balanced operations are of degree 1 or less. In a cryptography class, the band shows that with two inputs no operation is both balanced and nonlinear.
 - Explain the contrapositive and proof by contradiction by positions in a proof class: A→B and its contrapositive ¬B→¬A are the same mark, and A∧¬B, which proof by contradiction shows to be false, is where A→B lands when the diagram is turned 180 degrees.
 
 ### Other uses
@@ -90,7 +90,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - An operation x is stricter than an operation y when every case that makes x true also makes y true (inclusion of the sets of true cases). Under this order the 16 operations form a lattice (a Boolean lattice), and the diagram is its Hasse diagram. The lines join pairs that differ in exactly one case: the 32 edges of a four-dimensional cube.
 - The order within each row has the fewest crossings of lines (22). In this order every operation's negation is where the operation lands when the diagram is turned 180 degrees.
 - The result of a change counts the cases that are false before and true after (now match) and the reverse (no longer match). Only the first means looser, only the second stricter, both neither, and none the same.
-- The algebraic normal form takes T = 1 and F = 0 and finds the coefficients of the constant, A, B and AB with XOR. With the coefficient of AB equal to 1 the degree is 2.
+- The algebraic normal form takes T = 1 and F = 0 and finds the coefficients of the constant, A, B and A×B with XOR. With the coefficient of A×B equal to 1 the degree is 2.
 - The diagrams are SVG elements built with DOM functions, and colored with CSS classes. From 900 px wide the marks carry a Venn diagram (about 92 × 84 px, names at 15 px); on narrow screens they show only the name (44 px or more, names at 12 px).
 
 ## 🔒 Security

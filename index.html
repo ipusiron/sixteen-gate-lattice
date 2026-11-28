@@ -84,12 +84,13 @@
             <p id="legend-note" class="seg-note"></p>
             <div class="figure-actions">
               <button id="reset" type="button" data-i18n="resetButton">選び直す</button>
-              <button id="crypto" class="switch" type="button" role="switch" aria-checked="false">
+              <button id="crypto" class="switch" type="button" role="switch" aria-checked="false" aria-describedby="crypto-hint">
                 <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-                <span class="switch-label" data-i18n="cryptoSwitch">暗号の部品の目で色分け</span>
+                <span class="switch-label" data-i18n="cryptoSwitch">暗号の部品に使えるか色分け</span>
                 <span id="crypto-state" class="switch-state" aria-hidden="true">オフ</span>
               </button>
             </div>
+            <p id="crypto-hint" class="seg-note" data-i18n="cryptoHint">暗号の部品（Sボックスなど）に使える演算はどれか、色分けで確かめられます。</p>
           </div>
           <aside id="detail" class="detail" aria-labelledby="detail-heading">
             <h3 id="detail-heading" data-i18n="detailHeading">選んだ演算</h3>
@@ -348,6 +349,7 @@
           <li data-i18n="helpRead4"></li>
           <li data-i18n="helpRead5"></li>
           <li data-i18n="helpRead6"></li>
+          <li data-i18n="helpRead7"></li>
         </ul>
         <h3 data-i18n="sourcesHeading">出典</h3>
         <ul class="sources">

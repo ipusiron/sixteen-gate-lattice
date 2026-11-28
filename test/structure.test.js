@@ -37,7 +37,7 @@ test('タブ3つ（diagram・rules・reference）と、それぞれのパネル�
     'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'intro-more', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
-  assert.match(html, /<button id="crypto" class="switch" type="button" role="switch" aria-checked="false">/);
+  assert.match(html, /<button id="crypto" class="switch" type="button" role="switch" aria-checked="false" aria-describedby="crypto-hint">/);
   assert.equal((html.match(/data-scene="/g) || []).length, 5);
 });
 
