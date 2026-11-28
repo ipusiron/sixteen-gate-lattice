@@ -91,7 +91,7 @@ Sixteen Gate Latticeは、2つの条件AとBから作れる16の論理演算（A
 - 共有：図のすぐ上の「共有」ボタンで、選んだ演算を順に持つリンク（`?sel=…#diagram`、表示の言語は含めない）を、端末の共有の画面かクリップボードで渡す。どちらも使えないときは、リンクを読み取り専用の欄に出す
 - 暗号の部品に使えるか色分け：代数標準形が1次以下の8個と、A×B（AかつB）の項を含む8個を塗り分け、つり合い（真になる場合が2/4）の段に帯を付ける
 - ルールで読む：5つの場面（許可のルール・検知のルール・「ならば」の読み違い・復旧の入口と多要素認証・自由に選ぶ）で、変更前と変更後の演算を選ぶと、緩くなった・厳しくなった・どちらでもない・同じの4つで判定する。図には線をたどる道と矢印（どちらでもないときは弧）、表には当てはまるようになった場合と外れた場合を出す
-- 座学：カード11枚（16個はどこから来るか・図の読み方・2つのANDとOR・「AならばB」・否定と双対・暗号の部品に求める性質・NANDだけで全部作れる・証明の3つの型・暗号の安全性の証明は対偶で書く・「任意」と「存在」・帰着の例）
+- 座学：カード20枚（16個はどこから来るか・図の読み方・2つのANDとOR・「AならばB」・否定と双対・暗号の部品に求める性質・NANDだけで全部作れる・証明の3つの型・暗号の安全性の証明は対偶で書く・「任意」と「存在」・帰着の例・論理学の法則・日常の「または」と法令の言葉・回路の基本の部品と半加算器・パリティとワンタイムパッド・ベン図とSQL・検知のルールの緩さ・ラクトースオペロン・分子のANDゲート・2つの検査の組み合わせ方）
 - キーボード：図の印はTabで段の順に移り、EnterかSpaceで選ぶ。押しても画面は飛ばない
 - 日英の画面、明暗の切り替え、幅320pxから使える画面
 
@@ -148,6 +148,7 @@ Sixteen Gate Latticeは、2つの条件AとBから作れる16の論理演算（A
 - Jonathan Katz、Yehuda Lindell『Introduction to Modern Cryptography』第3版、CRC Press、2020年（帰着による安全性の証明、RSA仮定）
 - O. Reingold、L. Trevisan、S. Vadhan「Notions of Reducibility between Cryptographic Primitives」TCC 2004（帰着の分類）
 - D. Boneh、R. Venkatesan「Breaking RSA May Not Be Equivalent to Factoring」EUROCRYPT 1998
+- A. P. de Silva、H. Q. N. Gunaratne、C. P. McCoy「A molecular photoionic AND gate based on fluorescent signalling」Nature 364、42〜44、1993年（分子のANDゲート）
 - 関連ツール：[OTP Animation](https://ipusiron.github.io/otp-animation/)・[Perceptron OTP Visualizer](https://ipusiron.github.io/perceptron-otp-visualizer/)・[Account Domino Mapper](https://ipusiron.github.io/account-domino-mapper/)
 
 ## 🧪 テスト

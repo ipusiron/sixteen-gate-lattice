@@ -330,6 +330,103 @@
       + 'RSA問題を解く方法が見つかっても、それで秘密鍵dが求まるかはわかりません。暗号の安全性を素因数分解の難しさに帰着できる方式には、Rabin暗号があります。',
     card11Body4: 'カード9の形に当てはめると、A＝「RSA問題が難しい」、B＝「素因数分解が難しい」で、ここで示したのはA→Bです。'
       + '素因数分解はBの側にあるので、「素因数分解が難しいならRSA問題も難しい」とは逆の主張です。',
+    cardLogicTitle: 'トートロジー、ド・モルガン、推移',
+    cardLogicBody1: 'どんな場合でも真になる式をトートロジー（恒真式）、どんな場合でも偽になる式を矛盾と呼びます。'
+      + '「明日は雨が降るか、降らないか」（A∨¬A）はAが真でも偽でも真なのでトートロジーで、「雨が降り、しかも降らない」（A∧¬A）は矛盾です。'
+      + '図では、トートロジーが一番上の常に真（4/4）、矛盾が一番下の常に偽（0/4）です。常に真はどの演算よりも緩く、常に偽はどの演算よりも厳しい演算です。',
+    cardLogicBody2: 'ド・モルガンの法則は、「かつ」と「または」を否定したときの関係です。¬(A∧B)＝¬A∨¬B、¬(A∨B)＝¬A∧¬Bが成り立ちます。'
+      + '「社内からの接続で、しかも多要素認証を済ませた」ではない接続は、「社外からの接続か、多要素認証を済ませていない接続」です。'
+      + '図では、ANDを180度回した位置にNAND（¬A∨¬B）が、ORを180度回した位置にNOR（¬A∧¬B）があります（カード5）。',
+    cardLogicBody3: 'A→BとB→Cが成り立てば、A→Cも成り立ちます（推移）。「管理者ならば社員である」と「社員ならば入館証を持つ」から、「管理者ならば入館証を持つ」が言えます。図で線を上へ続けてたどるのも同じ形です。'
+      + 'ANDからAへ、AからORへと上へたどれるので、ANDが真ならORも必ず真です。',
+    cardLawTitle: '日常の「または」と法令の言葉',
+    cardLawBody1: '日常の「または」には2つの意味があります。「身分証には運転免許証またはパスポートを使えます」では、両方を持ってきてもかまいません（OR）。'
+      + '「ランチにはスープまたはサラダが付きます」では、ふつうはどちらか一方だけです（XOR）。',
+    cardLawBody2: '図では、XORはORのすぐ下の段にあり、線でつながっています。両方が真の場合（TT）を外すぶんだけ、XORのほうが厳しい演算です。'
+      + 'どちらの意味かを取り違えると、ルールが思っていたより緩くなったり厳しくなったりします。',
+    cardLawBody3: '日本の法令では、選ぶ意味の「又は」「若しくは」と、並べる意味の「及び」「並びに」を使い分けます。'
+      + '選ぶ語を重ねるときは大きい区切りに「又は」、小さい区切りに「若しくは」を使い、並べる語を重ねるときは小さい区切りに「及び」、大きい区切りに「並びに」を使います。'
+      + 'たとえば「A若しくはB又はC」は「(AかB)か、C」、「A及びB並びにC」は「(AとB)と、C」と読みます。',
+    cardLawBody4: '法令の「又は」は、両方に当てはまる場合も含むORとして読みます。図では、「又は」「若しくは」がOR、「及び」「並びに」がANDです。',
+    cardLawHead1: '語',
+    cardLawHead2: '意味',
+    cardLawHead3: '区切り',
+    cardLawRow1a: '又は',
+    cardLawRow2a: '若しくは',
+    cardLawRow3a: '及び',
+    cardLawRow4a: '並びに',
+    cardLawChoose: '選ぶ（OR）',
+    cardLawJoin: '並べる（AND）',
+    cardLawLarge: '大きい区切り',
+    cardLawSmall: '小さい区切り',
+    cardCircuitTitle: '回路ではNANDとNORが基本の部品',
+    cardCircuitBody1: '集積回路で広く使われるCMOSでは、NANDのゲートはトランジスター4個で作れます。ANDは、NANDのあとに否定（トランジスター2個）を付けて作るので6個になります。NORも4個で作れます。'
+      + 'そのため回路では、ANDやORよりもNANDやNORが基本の部品になります。カード7のとおり、NANDだけでどの演算も作れることも、この使い方を支えています。',
+    cardCircuitBody2: '1桁の2進数を足す半加算器は、和がXOR、桁上がりがANDです。1＋1＝10（2進数）では、和の桁が1⊕1＝0、桁上がりが1∧1＝1になります。半加算器は、NAND5個でも組めます。',
+    cardCircuitBody3: '「図で見る」でXORとANDを選ぶと、両方を満たす演算は常に偽です。和と桁上がりが同時に1になることはない、ということが図から読めます。'
+      + 'どちらかを満たす演算はORなので、和か桁上がりのどちらかが1になるのは、AかBの少なくとも一方が1のときです。',
+    cardCircuitHead3: '和（XOR）',
+    cardCircuitHead4: '桁上がり（AND）',
+    cardCommTitle: 'パリティとワンタイムパッドのXOR',
+    cardCommBody1: '偶数パリティは、データのビットをすべてXORした値を、もう1ビット付け足す方法です。データ1011なら1⊕0⊕1⊕1＝1なので、1を付けて10111を送ります。これで1の個数は必ず偶数になります。',
+    cardCommBody2: '受け取った側も全ビットをXORし、結果が1なら、どこかで誤りが起きたとわかります。1ビットの誤りは必ず見つかりますが、2ビットが同時に反転すると結果は0に戻るので、見つけられません。'
+      + 'たとえば10111が10100に化けても、1の個数は2個で偶数のままです。',
+    cardCommBody3: 'XORには、同じ値をもう一度XORすると元に戻る性質があります（A⊕K⊕K＝A）。'
+      + 'ワンタイムパッドでは、平文1010と鍵0110のXORで暗号文1100を作り、暗号文に同じ鍵0110をXORすると平文1010に戻ります。暗号化と復号が同じ演算です。',
+    cardCommBody4: '図では、XORは真ん中の段（2/4）にあり、出力が半々に出ます。鍵のビットが0と1を半々の確率でとるなら、暗号文のビットも平文によらず半々になります。'
+      + 'ただしXORは1次式なので、カード6のとおり、それだけでは暗号の部品として足りません。ワンタイムパッドは、鍵を一度しか使わないことで安全性を保っています。',
+    cardSetTitle: 'ベン図の塗り方とSQLのWHERE',
+    cardSetBody1: 'ベン図は、Aだけ・Bだけ・両方・どちらでもない、の4つの領域に分かれます。各領域を塗るか塗らないかで2×2×2×2＝16通りになり、16の演算にそのまま対応します。'
+      + '「図で見る」で演算を選ぶと、詳しい欄にそのベン図が出ます。',
+    cardSetBody2: '下の表では、A＝Pythonを書ける人、B＝SQLを書ける人とします。',
+    cardSetBody3: 'SQLのWHEREに条件をANDで足すと、返る行は減るか変わりません（厳しくなる）。ORで足すと、増えるか変わりません（緩くなる）。'
+      + '図でいえば、ANDで足すと線を下へ、ORで足すと線を上へたどる動きです。',
+    cardSetBody4: 'ただしSQLには値がないことを表すNULLがあり、比較の結果は真・偽・不明の3つです（3値論理）。WHEREは結果が真の行だけを返します。'
+      + 'そのため、xがNULLの行は、WHERE x = 1 OR NOT (x = 1)でも返りません。真偽2値のこのツールでは常に真になる式ですが、SQLでは結果が違います。',
+    cardSetHead1: '集合の演算',
+    cardSetHead2: '論理の演算',
+    cardSetHead3: '当てはまる人',
+    cardSetRow1a: '積（A∩B）',
+    cardSetRow1c: 'PythonもSQLも書ける人',
+    cardSetRow2a: '和（A∪B）',
+    cardSetRow2c: '少なくとも一方を書ける人',
+    cardSetRow3a: '差（A−B）',
+    cardSetRow3c: 'Pythonは書けるがSQLは書けない人',
+    cardSetRow4a: '対称差',
+    cardSetRow4c: '一方だけを書ける人',
+    cardSecTitle: '検知のルールの緩さと、見逃し・誤検知',
+    cardSecBody1: '検知のルールでは、攻撃を見逃すこと（見逃し）と、攻撃でないものに警告を出すこと（誤検知）の両方を減らしたいのですが、ふつうは一方を減らすと他方が増えます。'
+      + 'ここでは、A＝深夜のログイン、B＝初めての端末とします。',
+    cardSecBody2: 'ルールを緩くする（ANDからORへ、図の上の段へ）と、どちらか一方の兆候でも警告するので見逃しは減ります。その代わり、深夜にいつもの端末で作業しただけの人にも警告が出て、誤検知が増えます。'
+      + '厳しくする（ORからANDへ、図の下の段へ）と誤検知は減りますが、昼間に初めての端末から入った攻撃者を見逃します。',
+    cardSecBody3: '「ルールで読む」タブの「検知のルール」で変更前と変更後を選ぶと、この増減を判定と表で確かめられます。'
+      + '判定が「どちらでもない」の書き換えでは、新しく警告する場合と警告しなくなる場合が同時に生じるので、見逃しと誤検知の両方を見直す必要があります。',
+    cardBioTitle: '遺伝子のスイッチ：ラクトースオペロン',
+    cardBioBody1: '大腸菌は、ラクトース（乳糖）を分解するための遺伝子を、ひとまとまり（ラクトースオペロン）で持っています。'
+      + 'おおまかに言うと、このまとまりは、ラクトースがあって、グルコース（ブドウ糖）がないときに強く働きます。',
+    cardBioBody2: 'ラクトースがないときは、抑える役のたんぱく質（リプレッサー）が遺伝子の読み出しを止めるので、ほとんど作られません。グルコースがあるときは、ラクトースがあっても働きは弱くなります。'
+      + 'A＝ラクトースがある、B＝グルコースがあるとすると、強く働く条件はおおまかにA∧¬Bです。',
+    cardBioBody3: '図では、A∧¬Bは下から2段目（1/4）にあり、A→Bを180度回した位置です（カード8の背理法の行と同じ演算）。'
+      + '遺伝子どうしが互いのスイッチを入れたり切ったりする様子を、真偽の組み合わせで表す考え方をブール・ネットワークと呼びます。実際の細胞では量が連続して変わるので、真偽で表すのはおおまかな見取り図です。',
+    cardChemTitle: '光で読み出す分子のANDゲート',
+    cardChemBody1: '1993年、A. P. de Silvaらは、2種類のイオンがそろったときだけ強い蛍光を出す分子をNatureで報告しました。'
+      + '入力は2種類のイオンがあるかないか、出力は光るかどうかで、真理値表はANDと同じです。',
+    cardChemBody2: '分子の反応を論理演算として読むこうした研究は、分子の論理ゲートと呼ばれる分野になっています。ANDのほかの演算にあたる分子も研究されています。',
+    cardChemBody3: 'イオンの濃さや光の強さは連続した量なので、ある値（しきい値）より上か下かで真と偽に分けて読みます。'
+      + '図では、この分子はANDと同じ下から2段目（1/4）の演算で、2つの入力がそろう1つの場合だけ真になる厳しい条件です。',
+    cardMedTitle: '2つの検査の組み合わせ方',
+    cardMedBody1: '検査の性能は、病気の人を陽性と判定する割合（感度）と、病気でない人を陰性と判定する割合（特異度）で表します。'
+      + '2つの検査を組み合わせるときは、両方が陽性なら陽性とする方法（AND、直列）と、どちらかが陽性なら陽性とする方法（OR、並列）があります。',
+    cardMedBody2: '例として、検査1を感度90％・特異度90％、検査2を感度80％・特異度95％とし、2つの検査の誤りは互いに独立とします。'
+      + 'ANDの感度は0.9×0.8、ORの特異度は0.9×0.95で求まり、残りは「両方とも誤る」割合を1から引いて求めます。',
+    cardMedBody3: '図では、ANDは厳しい側（1/4）、ORは緩い側（3/4）です。厳しくすると偽陽性が減って見逃し（偽陰性）が増え、緩くすると逆になります。カード17の検知のルールと同じ関係です。',
+    cardMedHead1: '判定のしかた',
+    cardMedHead2: '感度',
+    cardMedHead3: '特異度',
+    cardMedRow1: '検査1だけ',
+    cardMedRow2: '検査2だけ',
+    cardMedRow3: 'AND（両方とも陽性）',
+    cardMedRow4: 'OR（どちらかが陽性）',
     yes: '○',
     no: '×',
 
@@ -340,7 +437,7 @@
     introFeaturesHeading: 'このツールでできること',
     helpFeature1: '演算を選んで、緩い演算と厳しい演算を見る',
     helpFeature2: 'ルールの書き換えが緩くしたか厳しくしたかを判定する',
-    helpFeature3: '16個の数え方、証明の型、暗号の安全性の証明を読む',
+    helpFeature3: '16個の数え方、証明の型、暗号の安全性の証明から、回路・通信・医学などでの使われ方までを読む',
     helpReadHeading: '図の読み方',
     helpRead1: '「T（True）＝1＝真」「F（False）＝0＝偽」と\u200bします。真理値表とベン図の場合は、TT・TF・FT・FF（AとBの順）の順に並べています。',
     helpRead2: 'ベン図：左の円がA、右の円がBです。枠の中で円の外は、AもBも偽の場合です。塗った所で、その演算が真になります。',
@@ -358,6 +455,8 @@
     source3: 'Jonathan Katz、Yehuda Lindell『Introduction to Modern Cryptography』第3版、CRC Press、2020年（帰着による安全性の証明、RSA仮定）',
     source4: 'O. Reingold、L. Trevisan、S. Vadhan「Notions of Reducibility between Cryptographic Primitives」TCC 2004（帰着の分類）',
     source5: 'D. Boneh、R. Venkatesan「Breaking RSA May Not Be Equivalent to Factoring」EUROCRYPT 1998',
+    source6: 'A. P. de Silva、H. Q. N. Gunaratne、'
+      + 'C. P. McCoy「A molecular photoionic AND gate based on fluorescent signalling」Nature 364、42〜44、1993年',
     relatedHeading: '関連ツール',
     related1: 'OTP Animation（XORで暗号化するワンタイムパッドの動き）',
     related2: 'Perceptron OTP Visualizer（ニューロン1つで作れるNANDと、作れないXOR）',
@@ -698,6 +797,142 @@
       + 'Even a way to solve the RSA problem is not known to give the secret key d. The Rabin cipher is a scheme whose security reduces to the hardness of factoring.',
     card11Body4: 'In the form of card 9, A = "the RSA problem is hard" and B = "factoring is hard", and what was shown is A→B. '
       + 'Factoring is on the side of B, so this is the opposite of "if factoring is hard, the RSA problem is hard too".',
+    cardLogicTitle: 'Tautology, De Morgan and chaining',
+    cardLogicBody1: 'A formula that is true in every case is a tautology, and one that is false in every case is a contradiction. '
+      + '"Tomorrow it will rain or it will not" (A∨¬A) is true whether A is true or false, '
+      + 'so it is a tautology; "it rains and it does not" (A∧¬A) is a contradiction. '
+      + 'In the diagram, the tautology is Always true at the top (4/4) and the contradiction is Always false at the bottom (0/4). '
+      + 'Always true is looser than every operation, and Always false is stricter than every operation.',
+    cardLogicBody2: 'De Morgan\'s laws relate "and" and "or" under negation: ¬(A∧B) = ¬A∨¬B and ¬(A∨B) = ¬A∧¬B. '
+      + 'A connection that is not "from inside the office and with multi-factor authentication" is "from outside the office, '
+      + 'or without multi-factor authentication". '
+      + 'In the diagram, NAND (¬A∨¬B) sits where AND lands when the diagram is turned 180 degrees, '
+      + 'and NOR (¬A∧¬B) sits where OR lands (card 5).',
+    cardLogicBody3: 'If A→B and B→C hold, then A→C holds too (chaining). '
+      + 'From "an administrator is an employee" and "an employee has an entry badge" follows "an administrator has an entry badge". '
+      + 'Following lines upward in the diagram has the same shape: you can go up from AND to A and from A to OR, '
+      + 'so whenever AND is true, OR is true as well.',
+    cardLawTitle: 'Everyday "or" and the words of law',
+    cardLawBody1: 'The everyday "or" has two meanings. '
+      + 'In "you can show a driver\'s license or a passport as ID", bringing both is fine (OR). '
+      + 'In "lunch comes with soup or salad", you usually get only one of them (XOR).',
+    cardLawBody2: 'In the diagram, XOR is in the row just below OR, joined to it by a line. '
+      + 'XOR leaves out the case where both are true (TT), so it is the stricter one. '
+      + 'Mixing up the two meanings makes a rule looser or stricter than intended.',
+    cardLawBody3: 'Japanese statutes distinguish two words for choosing, matawa and moshikuwa, and two for joining, oyobi and narabini. '
+      + 'When choices are nested, matawa marks the larger grouping and moshikuwa the smaller; when items are joined in layers, '
+      + 'oyobi marks the smaller grouping and narabini the larger. '
+      + 'So "A moshikuwa B matawa C" reads "(A or B) or C", and "A oyobi B narabini C" reads "(A and B) and C".',
+    cardLawBody4: 'Matawa in a statute is read as OR, which includes the case where both apply. '
+      + 'In the diagram, matawa and moshikuwa are OR, and oyobi and narabini are AND.',
+    cardLawHead1: 'Word',
+    cardLawHead2: 'Meaning',
+    cardLawHead3: 'Grouping',
+    cardLawRow1a: 'matawa',
+    cardLawRow2a: 'moshikuwa',
+    cardLawRow3a: 'oyobi',
+    cardLawRow4a: 'narabini',
+    cardLawChoose: 'choose (OR)',
+    cardLawJoin: 'join (AND)',
+    cardLawLarge: 'larger',
+    cardLawSmall: 'smaller',
+    cardCircuitTitle: 'In circuits, NAND and NOR are the basic parts',
+    cardCircuitBody1: 'In CMOS, the technology most integrated circuits use, a NAND gate takes four transistors. '
+      + 'AND is a NAND followed by a NOT (two more transistors), so it takes six. NOR also takes four. '
+      + 'This is why NAND and NOR, rather than AND and OR, are the basic parts of circuits. '
+      + 'That NAND alone can build every operation (card 7) supports this as well.',
+    cardCircuitBody2: 'A half adder, which adds two one-digit binary numbers, gives the sum by XOR and the carry by AND. '
+      + 'For 1 + 1 = 10 (binary), the sum digit is 1⊕1 = 0 and the carry is 1∧1 = 1. '
+      + 'A half adder can also be built from five NANDs.',
+    cardCircuitBody3: 'Select XOR and AND in the Diagram tab: the operation that satisfies both is Always false. '
+      + 'The diagram shows that the sum and the carry are never 1 at the same time. '
+      + 'The one that satisfies either is OR, so the sum or the carry is 1 exactly when at least one of A and B is 1.',
+    cardCircuitHead3: 'Sum (XOR)',
+    cardCircuitHead4: 'Carry (AND)',
+    cardCommTitle: 'XOR in parity and the one-time pad',
+    cardCommBody1: 'Even parity appends one more bit: the XOR of all the data bits. '
+      + 'For the data 1011, 1⊕0⊕1⊕1 = 1, so 10111 is sent. The number of 1s is then always even.',
+    cardCommBody2: 'The receiver also XORs all the bits; a result of 1 means an error happened somewhere. '
+      + 'A one-bit error is always found, but when two bits flip at once the result goes back to 0, so the error is missed. '
+      + 'If 10111 turns into 10100, for example, the number of 1s is two, still even.',
+    cardCommBody3: 'XORing the same value twice gives back the original (A⊕K⊕K = A). '
+      + 'In a one-time pad, the plaintext 1010 XOR the key 0110 gives the ciphertext 1100, '
+      + 'and XORing the ciphertext with the same key 0110 gives back 1010. '
+      + 'Encryption and decryption are the same operation.',
+    cardCommBody4: 'In the diagram, XOR is in the middle row (2/4), so its output is balanced. '
+      + 'If each key bit is 0 or 1 with equal probability, each ciphertext bit is too, whatever the plaintext. '
+      + 'XOR is of degree 1, though, so as card 6 explains, it is not enough on its own as a cipher component. '
+      + 'The one-time pad stays secure by never using a key twice.',
+    cardSetTitle: 'Shading Venn diagrams and SQL WHERE',
+    cardSetBody1: 'A Venn diagram has four regions: A only, B only, both, and neither. '
+      + 'Shading each region or not gives 2×2×2×2 = 16 ways, one for each of the 16 operations. '
+      + 'Select an operation in the Diagram tab to see its Venn diagram in the details.',
+    cardSetBody2: 'In the table below, A = people who can write Python and B = people who can write SQL.',
+    cardSetBody3: 'Adding a condition to an SQL WHERE clause with AND returns fewer rows or the same (stricter); adding one with OR returns more or the same (looser). '
+      + 'In the diagram, AND moves down along the lines and OR moves up.',
+    cardSetBody4: 'SQL, however, has NULL for a missing value, and a comparison can be true, false or unknown (three-valued logic). '
+      + 'WHERE returns only the rows where the result is true. '
+      + 'So a row where x is NULL is not returned even by WHERE x = 1 OR NOT (x = 1). '
+      + 'In this tool, with only true and false, that formula is always true, but SQL gives a different result.',
+    cardSetHead1: 'Set operation',
+    cardSetHead2: 'Logic operation',
+    cardSetHead3: 'Who is in it',
+    cardSetRow1a: 'Intersection (A∩B)',
+    cardSetRow1c: 'People who can write both',
+    cardSetRow2a: 'Union (A∪B)',
+    cardSetRow2c: 'People who can write at least one',
+    cardSetRow3a: 'Difference (A−B)',
+    cardSetRow3c: 'People who can write Python but not SQL',
+    cardSetRow4a: 'Symmetric difference',
+    cardSetRow4c: 'People who can write exactly one',
+    cardSecTitle: 'How loose a detection rule is: misses and false alarms',
+    cardSecBody1: 'A detection rule should miss few attacks (misses) and raise few alerts on harmless events (false alarms), '
+      + 'but reducing one usually increases the other. '
+      + 'Here, A = a login late at night and B = a login from a new device.',
+    cardSecBody2: 'Loosening the rule (from AND to OR, up the diagram) raises an alert on either sign alone, so there are fewer misses. '
+      + 'In exchange, someone who just works late on their usual device also gets an alert, and false alarms increase. '
+      + 'Tightening it (from OR to AND, '
+      + 'down the diagram) reduces false alarms but misses an attacker who logs in from a new device in the daytime.',
+    cardSecBody3: 'Choose the rule before and after a change under "Detection rule" in the Rules tab to see these changes in the result and the table. '
+      + 'A change judged "neither" both adds and removes cases that raise an alert, so both misses and false alarms need another look.',
+    cardBioTitle: 'A gene switch: the lac operon',
+    cardBioBody1: 'The bacterium E. '
+      + 'coli keeps the genes for breaking down lactose (milk sugar) together in one unit, the lac operon. '
+      + 'Roughly speaking, this unit is strongly active when lactose is present and glucose is absent.',
+    cardBioBody2: 'Without lactose, a protein that holds it back (the repressor) stops the genes from being read, so almost nothing is made. '
+      + 'With glucose present, activity stays weak even if lactose is there. '
+      + 'With A = lactose is present and B = glucose is present, the condition for strong activity is roughly A∧¬B.',
+    cardBioBody3: 'In the diagram, A∧¬B is in the second row from the bottom (1/4), '
+      + 'where A→B lands when the diagram is turned 180 degrees (the same operation as in the row for proof by contradiction on card 8). '
+      + 'Describing genes that switch one another on and off with combinations of true and false is called a Boolean network. '
+      + 'In real cells the amounts change continuously, so true and false give only a rough sketch.',
+    cardChemTitle: 'A molecular AND gate read out by light',
+    cardChemBody1: 'In 1993, A. P. '
+      + 'de Silva and colleagues reported in Nature a molecule that gives off strong fluorescence only when two kinds of ions are both present. '
+      + 'The inputs are whether each kind of ion is there, the output is whether it glows, and the truth table is that of AND.',
+    cardChemBody2: 'Research that reads molecular reactions as logic operations like this has become a field called molecular logic gates. '
+      + 'Molecules that act as operations other than AND are studied as well.',
+    cardChemBody3: 'The concentration of ions and the brightness of light are continuous, '
+      + 'so they are read as true or false by whether they are above or below a set value (a threshold). '
+      + 'In the diagram, the molecule is AND in the second row from the bottom (1/4): a strict condition, '
+      + 'true only in the one case where both inputs are present.',
+    cardMedTitle: 'Combining two medical tests',
+    cardMedBody1: 'A test is described by the share of sick people it calls positive (sensitivity) and the share of healthy people it calls negative (specificity). '
+      + 'Two tests can be combined by calling the result positive only when both are positive (AND, '
+      + 'in series) or when either is positive (OR, in parallel).',
+    cardMedBody2: 'As an example, let test 1 have sensitivity 90% and specificity 90%, and test 2 sensitivity 80% and specificity 95%, '
+      + 'with errors of the two tests independent of each other. '
+      + 'The sensitivity of AND is 0.9×0.8 and the specificity of OR is 0.9×0.95; the other two are 1 minus the share where both tests are wrong.',
+    cardMedBody3: 'In the diagram, AND is on the strict side (1/4) and OR on the loose side (3/4). '
+      + 'Stricter means fewer false positives and more misses (false negatives); looser means the opposite. '
+      + 'It is the same relation as for the detection rule on card 17.',
+    cardMedHead1: 'Rule',
+    cardMedHead2: 'Sensitivity',
+    cardMedHead3: 'Specificity',
+    cardMedRow1: 'Test 1 alone',
+    cardMedRow2: 'Test 2 alone',
+    cardMedRow3: 'AND (both positive)',
+    cardMedRow4: 'OR (either positive)',
     yes: 'Yes',
     no: 'No',
 
@@ -707,7 +942,7 @@
     introFeaturesHeading: 'What this tool does',
     helpFeature1: 'Select an operation and see the looser and stricter ones',
     helpFeature2: 'Tell whether a rewritten rule became looser or stricter',
-    helpFeature3: 'Read how to count the 16, the types of proof, and security proofs of ciphers',
+    helpFeature3: 'Read how to count the 16, the types of proof and security proofs of ciphers, up to their uses in circuits, communication, medicine and more',
     helpReadHeading: 'Reading the diagram',
     helpRead1: 'T is true (1) and F is false (0). Truth tables and Venn diagrams list the cases in the order TT, TF, FT, FF (A first, then B).',
     helpRead2: 'Venn diagram: the left circle is A and the right circle is B. Inside the frame but outside both circles, A and B are both false. '
@@ -726,6 +961,8 @@
     source3: 'Jonathan Katz and Yehuda Lindell, Introduction to Modern Cryptography, 3rd ed., CRC Press, 2020 (security proofs by reduction, the RSA assumption)',
     source4: 'O. Reingold, L. Trevisan and S. Vadhan, "Notions of Reducibility between Cryptographic Primitives", TCC 2004 (kinds of reduction)',
     source5: 'D. Boneh and R. Venkatesan, "Breaking RSA May Not Be Equivalent to Factoring", EUROCRYPT 1998',
+    source6: 'A. P. de Silva, H. Q. N. Gunaratne and C. P. '
+      + 'McCoy, "A molecular photoionic AND gate based on fluorescent signalling", Nature 364, 42–44, 1993',
     relatedHeading: 'Related tools',
     related1: 'OTP Animation (a one-time pad encrypting with XOR)',
     related2: 'Perceptron OTP Visualizer (one neuron can make NAND but not XOR)',

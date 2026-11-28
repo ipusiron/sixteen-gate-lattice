@@ -51,7 +51,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Share: the Share button just above the diagram passes a link that keeps the selected operations in order (`?sel=…#diagram`, without the display language) through the share sheet of the device or the clipboard. When neither works, the link appears in a read-only box
 - Color by use in ciphers: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term A×B (A and B) get different colors, and the balanced row (true in 2 of 4 cases) gets a band
 - Rules: in five situations (access rule, detection rule, misreading "if ... then", recovery and multi-factor authentication, free choice), choose the operation before and after a change, and the tool answers looser, stricter, neither or the same. The diagram shows the path along the lines with an arrow (an arc for neither), and the table marks the cases that now match and those that no longer do
-- Reference: 11 cards (where the 16 come from, reading the diagram, AND and OR of two operations, "if A then B", negation and duality, what ciphers need from their parts, NAND alone builds everything, three types of proof, security proofs of ciphers use the contrapositive, "for every" and "there exists", an example of a reduction)
+- Reference: 20 cards (where the 16 come from, reading the diagram, AND and OR of two operations, "if A then B", negation and duality, what ciphers need from their parts, NAND alone builds everything, three types of proof, security proofs of ciphers use the contrapositive, "for every" and "there exists", an example of a reduction, laws of logic, everyday "or" and the words of law, the basic parts of circuits and the half adder, parity and the one-time pad, Venn diagrams and SQL, how loose a detection rule is, the lac operon, a molecular AND gate, combining two medical tests)
 - Keyboard: Tab moves through the marks row by row, and Enter or Space selects. Pressing does not make the page jump
 - Japanese and English screens, light and dark, usable from 320 px wide
 
@@ -108,6 +108,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Jonathan Katz and Yehuda Lindell, Introduction to Modern Cryptography, 3rd ed., CRC Press, 2020 (security proofs by reduction, the RSA assumption)
 - O. Reingold, L. Trevisan and S. Vadhan, "Notions of Reducibility between Cryptographic Primitives", TCC 2004 (kinds of reduction)
 - D. Boneh and R. Venkatesan, "Breaking RSA May Not Be Equivalent to Factoring", EUROCRYPT 1998
+- A. P. de Silva, H. Q. N. Gunaratne and C. P. McCoy, "A molecular photoionic AND gate based on fluorescent signalling", Nature 364, 42–44, 1993 (a molecular AND gate)
 - Related tools: [OTP Animation](https://ipusiron.github.io/otp-animation/), [Perceptron OTP Visualizer](https://ipusiron.github.io/perceptron-otp-visualizer/), [Account Domino Mapper](https://ipusiron.github.io/account-domino-mapper/)
 
 ## 🧪 Tests

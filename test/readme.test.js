@@ -107,8 +107,8 @@ test('例の値：このツールならではの使い方の値を、計算部�
   assert.ok(ja.includes('線32本') && en.includes('32 lines'));
   assert.ok(ja.includes('（22カ所）') && en.includes('(22)'));
   assert.ok(ja.includes('段の個数1/4/6/4/1') && en.includes('rows of 1/4/6/4/1'));
-  assert.ok(ja.includes('カード11枚') && en.includes('11 cards'));
-  assert.equal((html.match(/class="study-card/g) || []).length, 11);
+  assert.ok(ja.includes('カード20枚') && en.includes('20 cards'));
+  assert.equal((html.match(/class="study-card/g) || []).length, 20);
 });
 
 // PNG の幅と高さ（IHDR）

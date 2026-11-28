@@ -132,7 +132,7 @@ def overflow(page):
 def visible_text(page, prose_only=False):
     # prose_only: without the names of books, tools and formulas (links, the list of sources and table cells in a fixed-width font)
     return page.evaluate("""(prose) => { const clone = document.body.cloneNode(true);
-      for (const el of clone.querySelectorAll('[hidden], noscript' + (prose ? ', a, .sources, .mono, .mono-cells, .tab-en, h1, svg' : ''))) el.remove();
+      for (const el of clone.querySelectorAll('[hidden], noscript' + (prose ? ', a, .sources, .source-line, .mono, .mono-cells, .tab-en, h1, svg' : ''))) el.remove();
       return clone.textContent; }""", prose_only)
 
 

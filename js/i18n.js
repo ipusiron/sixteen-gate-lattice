@@ -17,7 +17,8 @@
   const ZWSP = String.fromCharCode(0x200b);
   const PARTICLES = 'のでをにがはとかもへや';
   const TAIL_WORDS = ['から', 'まで', 'より', 'ずつ', 'ように', 'ため', 'とき', 'ごと', 'なら', 'ならば'];
-  const WHOLE_WORDS = ['Sボックス', 'RSA問題', 'RSA仮定', 'Rabin暗号', 'A・B', 'ド・モルガン', 'つり合い', '多要素認証', '「T（True）＝1＝真」', '「F（False）＝0＝偽」と', '2×2×2×2＝16通り'];
+  const WHOLE_WORDS = ['Sボックス', 'RSA問題', 'RSA仮定', 'Rabin暗号', 'A・B', 'ド・モルガン', 'つり合い', '多要素認証', '「T（True）＝1＝真」',
+    '「F（False）＝0＝偽」と', '2×2×2×2＝16通り', 'ブドウ糖', 'ブール・ネットワーク'];
   const NO_CUT_AFTER = ['ある', 'この', 'その', 'どの', 'あの']; // 次の名詞とつながる語のあとでは区切らない
   const NO_LINE_START ='、。，．・：；？！＝ー）」』】〕ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ〜';
   const scriptOf = (ch) => (/[゠-ヿ]/.test(ch) ? 'katakana' : /[㐀-䶿一-鿿]/.test(ch) ? 'kanji'
