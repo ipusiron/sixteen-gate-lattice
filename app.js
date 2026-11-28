@@ -497,7 +497,7 @@
 
   // 一番下の「解説」：選んでいる場面の段落を順に出す（notes.<場面>.1, .2, …）
   function renderNotes(id) {
-    const parts = [E('h3', null, words(t('notesTitle', { scene: t(`scene.${id}.label`).replace(/​/g, '') })))];
+    const parts = [E('h3', null, words(t('notesTitle', { scene: t(`scene.${id}.label`).replace(/​/g, '') }))), words(t('notesLead'), 'p')];
     for (let i = 1; Messages.has(`notes.${id}.${i}`); i++) parts.push(words(t(`notes.${id}.${i}`), 'p'));
     $('notes-body').replaceChildren(...parts);
   }

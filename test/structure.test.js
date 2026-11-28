@@ -114,7 +114,7 @@ test('水の流れのカードは電子回路のカードの直後。文中の�
   const refs = [['cardWaterBody2', 'cardPadTitle'], ['cardWaterBody4', 'card7Title'], ['cardWaterBody4', 'cardChemTitle'],
     ['cardPadBody4', 'card6Title'], ['cardCommBody4', 'card6Title'], ['cardCircuitBody1', 'card7Title'], ['cryptoNote', 'card6Title'],
     ['card9Body1', 'card8Title'], ['card9Body3', 'card10Title'], ['card10Body3', 'card9Title'], ['card10Body6', 'card11Title'],
-    ['card11Body2', 'card10Title'], ['card11Body4', 'card9Title'], ['cardBioBody3', 'card8Title'], ['cardMedBody3', 'cardSecTitle'],
+    ['card11Body2', 'card10Title'], ['card10Body3', 'card11Title'], ['cardBioBody3', 'card8Title'], ['cardMedBody3', 'cardSecTitle'],
     ['cardLogicBody2', 'card5Title']];
   for (const [key, target] of refs) {
     const n = cardNo(target);

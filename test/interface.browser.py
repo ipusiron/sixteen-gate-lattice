@@ -340,7 +340,7 @@ def test_rules(browser, url, name, width, height):
     notes = lambda: page.text_content("#notes-body")
     permit_notes = notes()
     check(permit_notes.startswith("許可のルールについて") and "ゼロトラスト" in permit_notes, (name, "notes permit", permit_notes[:30]))
-    check(page.evaluate("document.querySelectorAll('#notes-body p').length") == 3, (name, "notes permit paragraphs"))
+    check(page.evaluate("document.querySelectorAll('#notes-body p').length") == 4, (name, "notes permit paragraphs"))
     page.click("[data-scene=detect]")
     check(page.text_content("#say").startswith("警告を出す場合が減りました。"), (name, "detect"))
     check(notes() != permit_notes and "相関ルール" in notes(), (name, "notes follow the situation"))
