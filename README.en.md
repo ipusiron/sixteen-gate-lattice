@@ -28,7 +28,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 ![The Diagram tab with two operations selected](assets/en/screenshot.png)
 
-> *A→B and A∧¬B selected in the Diagram tab: the operation that satisfies both (Always false) gets a ▼ and the one that satisfies either (Always true) a ▲, and the details show two Venn diagrams and the truth tables. Clear and Share sit just above the diagram on the right*
+> *The Diagram tab seen from the top of the page, with A→B and A∧¬B selected: the operation that satisfies either (Always true) gets a ▲, and the details show two Venn diagrams and a truth table with ▼ Both and ▲ Either columns. Clear and Share sit just above the diagram on the right*
 
 ![The access rule in the Rules tab](assets/en/screenshot-rules.png)
 
