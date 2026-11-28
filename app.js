@@ -209,8 +209,8 @@
     box.replaceChildren();
     D.buildPadlocks(box, {
       width, split, ariaLabel: t('cardPadFigure'),
-      titles: { and: 'AND', or: 'OR', not: 'NOT', nand: 'NAND/NOR' },
-      captions: { and: t('pad.and'), or: t('pad.or'), not: t('pad.not'), nand: t('pad.nand') },
+      titles: { and: 'AND', or: 'OR', not: 'NOT', nand: 'NAND', nor: 'NOR' },
+      captions: { and: t('pad.and'), or: t('pad.or'), not: t('pad.not'), nand: t('pad.nand'), nor: t('pad.nor') },
     });
   }
   function fitFigures(force) {

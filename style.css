@@ -396,13 +396,16 @@ th { background: var(--bg); font-size: .875rem; }
 .reduction .box-title { font-weight: 700; }
 /* 論理南京錠の線画：扉の縁・錠の本体・ツル・掛け金。拡大しても線の太さは変えない */
 .pad-art * { vector-effect: non-scaling-stroke; }
-.padlocks .pad-edge { stroke: var(--ink); stroke-width: 2.2; }
+.padlocks .pad-door { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.padlocks .pad-post { fill: var(--linear); stroke: var(--ink); stroke-width: 1.6; }
 .padlocks .pad-body, .padlocks .pad-plate { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
-.padlocks .pad-shackle { fill: none; stroke: var(--ink); stroke-width: 4; }
+.padlocks .pad-guide, .padlocks .pad-keeper { fill: var(--muted); stroke: var(--ink); stroke-width: 1.2; }
+.padlocks .pad-shackle { fill: none; stroke: var(--ink); stroke-width: 3.4; }
+.padlocks .pad-chain { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 5 3; }
+.padlocks .pad-spring { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .padlocks .pad-staple { fill: none; stroke: var(--ink); stroke-width: 2.4; }
-.padlocks .pad-guide { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-.padlocks .pad-line { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .padlocks .pad-hole { fill: var(--ink); }
+.padlocks .pad-bolthole { fill: var(--ink); }
 .reduction .io { font-weight: 700; fill: var(--accent); font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .reduction .flow { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .reduction .flow-head { fill: var(--ink); }

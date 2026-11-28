@@ -479,19 +479,22 @@
       + '判定が「どちらでもない」の書き換えでは、新しく警告する場合と警告しなくなる場合が同時に生じるので、見逃しと誤検知の両方を見直す必要があります。',
     cardPadTitle: '論理南京錠：南京錠のつなぎ方で作る論理演算',
     cardPadBody1: '論理南京錠は、南京錠と掛け金のつなぎ方で論理演算を作る考え方です。南京錠1つを入力とみて、開いているときを真（T）、閉じているときを偽（F）とし、扉が開くかどうかを出力とみます。',
-    cardPadBody2: '2つの南京錠を別々の掛け金に掛けると（直列）、両方を開けないと扉は開かないのでANDです。'
-      + '2つの南京錠を輪のようにつなぎ（デイジーチェーン）、その輪で扉を留めると、どちらか1つを開ければ輪が外れて扉が開くのでORです。'
+    cardPadBody2: '扉と柱に鎖を2本巻き、それぞれの鎖の両端を南京錠で留めると（直列）、両方を開けないと扉は開かないのでANDです。'
+      + '1本の鎖の輪の途中に南京錠を2つはさみ（デイジーチェーン）、その輪で扉を留めると、どちらか1つを開ければ輪が切れて扉が開くのでORです。'
       + '共用の門では、使う人がそれぞれ自分の南京錠を輪に足して、自分の鍵だけで開けられるようにする使い方があります。',
     cardPadBody3: 'セキュリティの目で見ると、ORでつないだ扉では、攻撃者はいちばん破りやすい南京錠を選べるので、全体の強さはいちばん弱い錠で決まります。ANDなら、全部を破る必要があります。'
       + '「ルールで読む」タブの「復旧の入口と多要素認証」の場面で、ORの入口のうち弱いほうが攻撃者に選ばれるのと同じ形です。',
     cardPadBody4: '鍵の複製を配ってANDとORを組み合わせると、「3人のうち2人がそろえば開く」扉も作れます。式は(A∧B)∨(B∧C)∨(C∧A)で、カード15にある3入力の多数決と同じです。'
       + '決まった人数がそろったときだけ秘密を取り出せる秘密分散（しきい値法）の考え方につながります。',
-    cardPadBody5: '一方、NOT（南京錠を開けると扉が閉まる）は、ふつうの南京錠と掛け金だけでは作りにくく、工夫が要ります。下の図の縦の線は扉の縁です。',
-    cardPadFigure: '論理南京錠の図。ANDは掛け金2本に南京錠を1つずつ、ORは2つの南京錠のツルをからめた輪。NOTとNAND・NORは考案中の形のスケッチ',
-    'pad.and': '2つの南京錠を別々の掛け金に掛ける。両方を開けないと扉は開かない',
-    'pad.or': '2つの南京錠のツルをからめて輪にし、扉の縁に掛ける。どちらか1つを開ければ輪が外れる',
-    'pad.not': '考案中の形のスケッチ',
-    'pad.nand': '考案中の形のスケッチ',
+    cardPadBody5: 'NOT・NAND・NORは、ばねで閂を押し出す仕掛けを足せば作れる形の一つとして示しました。実物で確かめた形ではありません。'
+      + 'NANDとNORは、それだけでどの演算も組み立てられる演算です（カード11）。下の図の左が扉、右が柱です。',
+    cardPadFigure: 'AND・OR・NOT・NAND・NORの5つの論理南京錠の図。左が扉、右が柱。ANDは鎖2本をそれぞれ南京錠で留め、ORは1本の鎖の輪に南京錠を2つはさむ。'
+      + 'NOT・NAND・NORは、ばねが押し出す閂を南京錠で引いた位置に留める',
+    'pad.and': '鎖2本で扉と柱を巻き、それぞれを南京錠で留める。両方を開けると扉が開く',
+    'pad.or': '1本の鎖の輪に南京錠を2つはさむ。どちらかを開ければ輪が切れて扉が開く',
+    'pad.not': 'ばねが閂を押し出す。南京錠を掛けている間は扉が開き、外すと閂が柱に入る',
+    'pad.nand': '同じ閂を南京錠2つで留める。両方を外したときだけ閂が出て扉が閉まる',
+    'pad.nor': '同じ閂を、南京錠2つをはさんだ鎖の輪で留める。どちらかを開けると閂が出る',
     cardBioTitle: '遺伝子のスイッチ：ラクトースオペロン',
     cardBioBody1: '大腸菌は、ラクトース（乳糖）を分解するための遺伝子を、ひとまとまり（ラクトースオペロン）で持っています。'
       + 'おおまかに言うと、このまとまりは、ラクトースがあって、グルコース（ブドウ糖）がないときに強く働きます。',
@@ -1091,9 +1094,10 @@
     cardPadTitle: 'Logic padlocks: logic operations from how padlocks are joined',
     cardPadBody1: 'Logic padlocks build logic operations from the way padlocks and hasps are joined. '
       + 'Each padlock is an input, true (T) when open and false (F) when closed, and the output is whether the door opens.',
-    cardPadBody2: 'Two padlocks on separate hasps (in series) make AND: the door opens only when both are open. '
-      + 'Two padlocks linked into a ring (a daisy chain) that holds the door shut make OR: opening either one frees the ring and the door opens. '
-      + 'On a shared gate, each user can add their own padlock to the ring and open the gate with their own key alone.',
+    cardPadBody2: 'Two chains wrapped around the door and the post, each with its ends held by a padlock (in series), '
+      + 'make AND: the door opens only when both are open. '
+      + 'Two padlocks placed in one loop of chain (a daisy chain) that holds the door shut make OR: opening either one breaks the loop and the door opens. '
+      + 'On a shared gate, each user can add their own padlock to the loop and open the gate with their own key alone.',
     cardPadBody3: 'From a security point of view, on a door joined with OR the attacker can pick the padlock that is easiest to break, '
       + 'so the whole is only as strong as the weakest lock. With AND, every lock has to be broken. '
       + 'It is the same shape as the recovery situation in the Rules tab, '
@@ -1102,16 +1106,19 @@
       + 'The formula is (A∧B)∨(B∧C)∨(C∧A), the same as the three-input majority on card 15. '
       + 'This leads to the idea of secret sharing (threshold schemes), '
       + 'where a secret can be recovered only when enough people come together.',
-    cardPadBody5: 'NOT (opening the padlock shuts the door), on the other hand, '
-      + 'is hard to make with ordinary padlocks and hasps alone and needs some ingenuity. '
-      + 'In the figure below, the vertical line is the edge of the door.',
-    cardPadFigure: 'Logic padlocks: AND with one padlock on each of two hasps, OR with the shackles of two padlocks linked into a ring, '
-      + 'and sketches of designs for NOT and NAND/NOR still being worked out',
-    'pad.and': 'Two padlocks on separate hasps. The door opens only when both are open',
-    'pad.or': 'The shackles of two padlocks linked into a ring across the door edge. '
-      + 'Opening either one frees the ring',
-    'pad.not': 'A sketch of a design still being worked out',
-    'pad.nand': 'A sketch of a design still being worked out',
+    cardPadBody5: 'NOT, NAND and NOR are shown as one possible form, made by adding a spring that pushes a bolt out. '
+      + 'They have not been tried with real locks. '
+      + 'NAND and NOR are each enough on their own to build every operation (card 11). '
+      + 'In the figure below, the door is on the left and the post on the right.',
+    cardPadFigure: 'Five logic padlocks, AND, OR, NOT, NAND and NOR, with the door on the left and the post on the right. '
+      + 'AND holds two chains with a padlock each, OR has two padlocks in one loop of chain, and NOT, '
+      + 'NAND and NOR hold back a spring-loaded bolt with padlocks',
+    'pad.and': 'Two chains wrap the door and the post, each held by a padlock. The door opens when both are open',
+    'pad.or': 'Two padlocks sit in one loop of chain. Opening either breaks the loop and the door opens',
+    'pad.not': 'A spring pushes the bolt out. '
+      + 'While the padlock is on, the door opens; removing it sends the bolt into the post',
+    'pad.nand': 'The same bolt held back by two padlocks. Only removing both lets the bolt out and shuts the door',
+    'pad.nor': 'The same bolt held back by a loop of chain with two padlocks. Opening either lets the bolt out',
     cardBioTitle: 'A gene switch: the lac operon',
     cardBioBody1: 'The bacterium E. '
       + 'coli keeps the genes for breaking down lactose (milk sugar) together in one unit, the lac operon. '

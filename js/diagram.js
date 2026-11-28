@@ -351,84 +351,95 @@
     return svg;
   }
 
-  // ===== 座学の論理南京錠のカード：AND・OR と、考案中の NOT・NAND/NOR のスケッチを線画で並べる =====
-  // 各図は幅200・高さ130の座標で描き、枠の幅に合わせて拡大する。縦の線は扉の縁。広い幅は2×2、狭い幅は縦に積む
-  function padlock(g, cx, top, w, h, angle, reach) {
-    const k = S('g', angle ? { transform: `rotate(${angle} ${cx} ${top + h / 2})` } : {}, g);
-    const r = w * 0.28, up = h * (reach || 0.45);
+  // ===== 座学の論理南京錠のカード：AND・OR・NOT・NAND・NOR を、共通の部品（扉・すき間・柱・南京錠・鎖・閂）で描く =====
+  // 各図は幅220・高さ140の座標で描き、枠の幅に合わせて拡大する。左が扉（右端だけ見える）、右が柱。
+  // 広い幅は3列（上段 AND・OR・NOT、下段 NAND・NOR）、中くらいは2列、狭い幅は縦に積む
+  function padlock(g, cx, top, w, h, reach) {
+    const r = w * 0.3, up = h * (reach || 0.5);
     const arc = `A${round(r)} ${round(r)} 0 0 1 ${round(cx + r)} ${round(top - up)}`;
-    S('path', { d: `M${round(cx - r)} ${top} V${round(top - up)} ${arc} V${top}`, class: 'pad-shackle' }, k);
-    S('rect', { x: round(cx - w / 2), y: top, width: w, height: h, rx: 3, class: 'pad-body' }, k);
-    keyhole(k, cx, top + h * 0.4, h);
-    return k;
-  }
-  function keyhole(g, cx, cy, h) {
+    S('path', { d: `M${round(cx - r)} ${top} V${round(top - up)} ${arc} V${top}`, class: 'pad-shackle' }, g);
+    S('rect', { x: round(cx - w / 2), y: top, width: w, height: h, rx: 2.5, class: 'pad-body' }, g);
+    const cy = top + h * 0.4;
     S('circle', { cx: round(cx), cy: round(cy), r: round(h * 0.12), class: 'pad-hole' }, g);
     const foot = round(cy + h * 0.34);
     S('polygon', { points: `${round(cx - h * 0.09)},${foot} ${round(cx + h * 0.09)},${foot} ${round(cx)},${round(cy)}`, class: 'pad-hole' }, g);
   }
-  function screw(g, cx, cy, r) {
-    S('circle', { cx, cy, r, class: 'pad-plate' }, g);
-    S('path', { d: `M${cx - r * 0.6} ${cy} H${cx + r * 0.6} M${cx} ${cy - r * 0.6} V${cy + r * 0.6}`, class: 'pad-line' }, g);
+  // 扉（右端が x=92）・すき間・柱（x=112〜132）
+  function doorAndPost(g) {
+    S('rect', { x: 6, y: 8, width: 86, height: 124, class: 'pad-door' }, g);
+    S('rect', { x: 112, y: 2, width: 20, height: 136, class: 'pad-post' }, g);
   }
-  const edge = (g, x) => S('line', { x1: x, y1: 2, x2: x, y2: 128, class: 'pad-edge' }, g);
+  // 扉と柱をまたいで巻いた鎖の輪（角の丸い長方形の破線）
+  const chainLoop = (g, x, y, w, h) => S('rect', { x, y, width: w, height: h, rx: 7, class: 'pad-chain' }, g);
+  // ばねに押される閂。ばねは扉の左の留め具から閂の左端へ。閂は受け金（扉）を通り、柱の受けへ向かう
+  function bolt(g, y) {
+    S('rect', { x: 10, y: y - 9, width: 6, height: 18, class: 'pad-plate' }, g);
+    const pts = [[16, y]];
+    for (let i = 1; i <= 6; i++) pts.push([16 + i * 3, y + (i % 2 ? -6 : 6)]);
+    pts.push([36, y]);
+    S('polyline', { points: pts.map((p) => p.join(',')).join(' '), class: 'pad-spring' }, g);
+    S('rect', { x: 36, y: y - 4, width: 52, height: 8, rx: 2, class: 'pad-plate' }, g);
+    S('rect', { x: 80, y: y - 7, width: 6, height: 14, class: 'pad-guide' }, g);
+    S('rect', { x: 112, y: y - 6, width: 8, height: 12, class: 'pad-keeper' }, g);
+    // 閂が飛び出す向き（南京錠を外したとき）
+    S('line', { x1: 92, y1: y - 14, x2: 103, y2: y - 14, class: 'flow' }, g);
+    head(g, [110, y - 14], [92, y - 14], 7, 'flow-head');
+  }
+  const hole = (g, cx, y) => S('circle', { cx, cy: y, r: 2.2, class: 'pad-bolthole' }, g);
   const PADLOCK_ART = {
-    // 扉の縁をまたぐ掛け金が2本。それぞれの受け金に南京錠を1つずつ掛ける
+    // 鎖2本を上下に巻き、それぞれの両端を南京錠で留める（閂の代わり）
     and(g) {
-      edge(g, 100);
-      for (const y of [30, 84]) {
-        S('rect', { x: 62, y: y - 6, width: 46, height: 12, rx: 3, class: 'pad-plate' }, g);
-        screw(g, 71, y, 3.5);
-        S('path', { d: `M108 ${y + 4} V${y - 10} A5 5 0 0 1 118 ${y - 10} V${y + 4}`, class: 'pad-staple' }, g);
-        padlock(g, 113, y + 10, 24, 20, 0, 0.55);
+      doorAndPost(g);
+      for (const y of [34, 92]) {
+        chainLoop(g, 70, y - 8, 90, 16);
+        padlock(g, 160, y + 2, 22, 18, 0.65);
       }
     },
-    // 2つの南京錠のツルがからみ合って輪になり、扉の縁に掛かる
+    // 1本の鎖の輪に南京錠を2つはさむ（鎖—A—鎖—B—鎖で1周）
     or(g) {
-      edge(g, 100);
-      padlock(g, 80, 70, 34, 30, 20, 1.0);
-      padlock(g, 120, 66, 34, 30, -20, 1.0);
+      doorAndPost(g);
+      chainLoop(g, 70, 34, 104, 74);
+      padlock(g, 174, 46, 20, 17, 0.55);
+      padlock(g, 174, 84, 20, 17, 0.55);
     },
-    // 縁の左に、ねじ2本で留めた錠の本体。そこから出た棒が縁をまたいで2つの受け金を通り、先にツルの輪がある
+    // 南京錠のツルが閂の穴を通り、受け金の手前で閂を引いた位置に留める
     not(g) {
-      edge(g, 128);
-      for (const cy of [40, 92]) {
-        S('ellipse', { cx: 50, cy, rx: 10, ry: 12, class: 'pad-plate' }, g);
-        screw(g, 50, cy + (cy < 60 ? -2 : 2), 5);
-      }
-      S('rect', { x: 18, y: 48, width: 62, height: 36, rx: 2, class: 'pad-body' }, g);
-      keyhole(g, 34, 60, 30);
-      S('rect', { x: 80, y: 62, width: 70, height: 7, class: 'pad-plate' }, g);
-      for (const x of [118, 138]) S('path', { d: `M${x - 4} 48 Q${x + 8} 65.5 ${x - 4} 83`, class: 'pad-guide' }, g);
-      S('path', { d: 'M148 58 H162 A12 12 0 0 1 162 82 H148', class: 'pad-shackle' }, g);
+      doorAndPost(g);
+      bolt(g, 64);
+      hole(g, 66, 64);
+      padlock(g, 66, 76, 20, 17, 0.75);
     },
-    // 縁をはさんで1本の棒。棒は縁の受け金を通り、左右に南京錠が1つずつ掛かる
     nand(g) {
-      edge(g, 100);
-      S('rect', { x: 22, y: 40, width: 156, height: 7, rx: 3, class: 'pad-plate' }, g);
-      for (const x of [92, 100, 108]) S('path', { d: `M${x - 3} 30 Q${x + 5} 43.5 ${x - 3} 57`, class: 'pad-guide' }, g);
-      for (const cx of [52, 148]) {
-        padlock(g, cx, 58, 34, 28, 0, 0.75);
-        screw(g, cx - 23, 76, 4);
-        screw(g, cx + 23, 76, 4);
-      }
+      doorAndPost(g);
+      bolt(g, 64);
+      for (const cx of [46, 70]) { hole(g, cx, 64); padlock(g, cx, 76, 18, 16, 0.8); }
+    },
+    // 閂の穴と扉の受け金を通した鎖の輪に、南京錠を2つはさむ
+    nor(g) {
+      doorAndPost(g);
+      bolt(g, 50);
+      hole(g, 66, 50);
+      S('path', { d: 'M60 128 V120 A6 6 0 0 1 72 120 V128', class: 'pad-staple' }, g);
+      chainLoop(g, 50, 46, 32, 78);
+      padlock(g, 50, 82, 16, 14, 0.5);
+      padlock(g, 82, 82, 16, 14, 0.5);
     },
   };
   function buildPadlocks(container, opts) {
-    const W = Math.max(226, Math.min(640, Math.floor(opts.width)));
-    const fs = 13, lh = 18, gapX = 16, cols = W >= 440 ? 2 : 1;
+    const W = Math.max(226, Math.min(780, Math.floor(opts.width)));
+    const fs = 13, lh = 18, gapX = 16, cols = W >= 640 ? 3 : W >= 440 ? 2 : 1;
     const P = (W - (cols - 1) * gapX) / cols;
-    const s = Math.min(1.4, P / 200);
+    const s = Math.min(1.3, P / 220);
     const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction padlocks', role: 'img', 'aria-label': opts.ariaLabel }, container);
     let y = 0, rowH = 0;
-    ['and', 'or', 'not', 'nand'].forEach((kind, i) => {
+    ['and', 'or', 'not', 'nand', 'nor'].forEach((kind, i) => {
       const col = i % cols;
       if (col === 0 && i) { y += rowH + 16; rowH = 0; }
       const x0 = col * (P + gapX);
       text(svg, round(x0 + P / 2), y + 14, opts.titles[kind], { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
-      const art = S('g', { transform: `translate(${round(x0 + (P - 200 * s) / 2)} ${y + 24}) scale(${round(s * 100) / 100})`, class: 'pad-art' }, svg);
+      const art = S('g', { transform: `translate(${round(x0 + (P - 220 * s) / 2)} ${y + 24}) scale(${round(s * 100) / 100})`, class: 'pad-art' }, svg);
       PADLOCK_ART[kind](art);
-      const capTop = y + 24 + 130 * s + 18;
+      const capTop = y + 24 + 140 * s + 18;
       const lines = wrap(opts.captions[kind], P - 8, fs, opts.split);
       lines.forEach((l, j) => text(svg, round(x0 + P / 2), round(capTop + j * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-text' }));
       rowH = Math.max(rowH, capTop - y + (lines.length - 1) * lh + 6);

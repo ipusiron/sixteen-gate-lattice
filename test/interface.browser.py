@@ -383,13 +383,13 @@ def test_rules(browser, url, name, width, height):
     fits = page.evaluate("""() => { const t = document.getElementById('names-table'), c = t.closest('.study-card');
       return t.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1; }""")
     check(fits, (name, "names table inside the card"))
-    # The logic padlocks of card 19: four drawings, 2x2 when wide and stacked when narrow, inside the card, text of 12 px or more
+    # The logic padlocks of card 19: five drawings, three columns when wide and stacked when narrow, inside the card, text of 12 px or more
     pads = page.evaluate("""() => { const c = document.querySelector('#padlock-figure').closest('.study-card').getBoundingClientRect();
       const svg = document.querySelector('#padlock-figure svg'); if (!svg) return null; const r = svg.getBoundingClientRect();
       const arts = [...svg.querySelectorAll('.pad-art')].map(g => g.getAttribute('transform').split(' ')[0]);
       return { n: arts.length, cols: new Set(arts).size, inside: r.left >= c.left && r.right <= c.right,
         fs: Math.min(...[...svg.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize))) }; }""")
-    check(pads and pads["n"] == 4 and pads["inside"] and pads["fs"] >= 12 and pads["cols"] == (2 if width >= 600 else 1), (name, "padlocks", pads))
+    check(pads and pads["n"] == 5 and pads["inside"] and pads["fs"] >= 12 and pads["cols"] == (3 if width >= 1000 else 1), (name, "padlocks", pads))
     inside = page.evaluate("""() => { const c = document.querySelector('#reduction-figure').closest('.study-card').getBoundingClientRect();
       const r = document.querySelector('#reduction-figure svg').getBoundingClientRect(); return r.left >= c.left && r.right <= c.right; }""")
     check(inside, (name, "reduction inside the card"))

@@ -55,7 +55,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
   - The 16 operations and the diagram: where the 16 come from, reading the diagram, names of the 16 operations (a table of notation by field), AND and OR of two operations, "if A then B", negation and duality
   - Logic and proof: tautology, De Morgan and chaining, three types of proof, "for every" and "there exists", everyday "or" and the words of law
   - Circuits, communication and data: NAND alone builds everything, NAND and NOR as the basic parts of circuits, XOR in parity and the one-time pad, shading Venn diagrams and SQL WHERE
-  - Cryptography and security: what ciphers need from their parts, security proofs of ciphers use the contrapositive, an example of a reduction, how loose a detection rule is, logic padlocks (AND and OR from how padlocks are joined)
+  - Cryptography and security: what ciphers need from their parts, security proofs of ciphers use the contrapositive, an example of a reduction, how loose a detection rule is, logic padlocks (AND and OR from chains and padlocks, NOT, NAND and NOR from a spring-loaded bolt)
   - Life sciences and medicine: a gene switch (the lac operon), a molecular AND gate read out by light, combining two medical tests
 - Keyboard: Tab moves through the marks row by row, and Enter or Space selects. Pressing does not make the page jump
 - Japanese and English screens, light and dark, usable from 320 px wide
