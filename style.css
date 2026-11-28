@@ -366,6 +366,24 @@ th { background: var(--bg); font-size: .875rem; }
 .study-card table { font-size: .8125rem; background: var(--paper); margin: 0 0 .6rem; }
 .card-link, .card-action { margin: .3rem 0 0; font-size: .875rem; }
 .source-line { font-size: .8125rem; color: var(--muted); }
+/* 16個の演算の名前の表：書き方は分野ごとに1行ずつ縦に並べる（表を横にはみ出させない） */
+.names-table td { vertical-align: top; }
+.names-table .nt { display: block; white-space: nowrap; }
+.names-table .nt-k { display: inline-block; min-width: 3.4em; margin-right: .3em; color: var(--muted); font-size: .75rem; }
+:root[lang="en"] .names-table .nt-k { min-width: 4.6em; }
+.names-table .nt-v code { font-size: .875em; }
+.over { text-decoration: overline; }
+/* 名前の表は列が多いので、幅900px未満では行ごとの縦の並びにする（ほかの表は600px未満から） */
+@media (max-width: 899px) {
+  .names-table thead { display: none; }
+  .names-table, .names-table tbody, .names-table tr, .names-table td { display: block; width: 100%; }
+  .names-table tr { border: 1px solid var(--line); border-bottom: 0; }
+  .names-table tr:last-child { border-bottom: 1px solid var(--line); }
+  .names-table td { border: 0; border-top: 1px dashed var(--line); }
+  .names-table tr td:first-child { border-top: 0; font-weight: 700; background: var(--bg); }
+  .names-table td[data-label]::before { content: attr(data-label) "："; display: block; font-size: .75rem; color: var(--muted); font-weight: 400; }
+  :root[lang="en"] .names-table td[data-label]::before { content: attr(data-label) ": "; }
+}
 .steps { margin: 0 0 .6rem; padding-left: 1.5rem; font-size: .9375rem; }
 .reduction-box { margin: .4rem 0 .4rem; }
 .reduction-box svg { display: block; margin-inline: auto; }

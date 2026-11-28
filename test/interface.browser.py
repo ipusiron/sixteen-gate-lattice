@@ -12,7 +12,7 @@ and gives the counts; a second press compares two (◆ on the AND and OR of the 
 operation removes it; the keyboard (Tab, Enter, Space) selects without scrolling the page; the switch colors the operations by degree;
 the Share button passes a link with sel and without lang (the clipboard, or a selected read-only box when that fails) and its
 status does not move the buttons; the rules tab gives the four results with the arrow along the lines or the arc; the reference cards sit in five fields
-(only the first open; a press, Enter or Space opens and closes one, and the figures inside are drawn when it opens); the card 7 button
+(only the first open; a press, Enter or Space opens and closes one, and the figures inside are drawn when it opens); the card 8 button
 selects A→B and A∧¬B in the diagram. The page also opens from file://. Screenshots of each tab (Japanese, light, 1280 and 390 wide) are written to --output
 (default: a new folder in the system temporary directory). Nothing is written inside the repository.
 """
@@ -361,16 +361,16 @@ def test_rules(browser, url, name, width, height):
     # The selection of the diagram tab is kept apart
     page.click("#tab-diagram")
     check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["and"], (name, "tab 1 kept"))
-    # The card 7 button
+    # The card 8 button
     page.click("#tab-reference")
     page.click("#genre-b > summary")
     page.click("#card8-go")
-    check(page.evaluate("location.hash") == "#diagram", (name, "card 7 goes to the diagram"))
-    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["implies", "anotb"], (name, "card 7"))
-    check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 7 writes the selection to the URL"))
+    check(page.evaluate("location.hash") == "#diagram", (name, "card 8 goes to the diagram"))
+    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["implies", "anotb"], (name, "card 8"))
+    check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 8 writes the selection to the URL"))
     tabs = page.evaluate("document.querySelector('.tabs').getBoundingClientRect().top")
-    check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 7 button", tabs))
-    # The reduction of card 16: drawn when its field is opened by a press, text of 12 px or more, inside the card
+    check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 8 button", tabs))
+    # The reduction of card 17: drawn when its field is opened by a press, text of 12 px or more, inside the card
     page.click("#tab-reference")
     check(not page.evaluate("document.getElementById('genre-d').open"), (name, "field D closed"))
     page.click("#genre-d > summary")
@@ -378,7 +378,12 @@ def test_rules(browser, url, name, width, height):
     check(page.evaluate("document.getElementById('genre-d').open"), (name, "field D opens"))
     sizes = page.evaluate("[...document.querySelectorAll('#reduction-figure text')].map(t => parseFloat(getComputedStyle(t).fontSize))")
     check(sizes and min(sizes) >= 12, (name, "reduction text size"))
-    # The logic padlocks of card 18: four drawings, 2x2 when wide and stacked when narrow, inside the card, text of 12 px or more
+    # The table of names (card 3): no sideways scroll inside the card
+    page.click("#genre-a > summary") if not page.evaluate("document.getElementById('genre-a').open") else None
+    fits = page.evaluate("""() => { const t = document.getElementById('names-table'), c = t.closest('.study-card');
+      return t.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1; }""")
+    check(fits, (name, "names table inside the card"))
+    # The logic padlocks of card 19: four drawings, 2x2 when wide and stacked when narrow, inside the card, text of 12 px or more
     pads = page.evaluate("""() => { const c = document.querySelector('#padlock-figure').closest('.study-card').getBoundingClientRect();
       const svg = document.querySelector('#padlock-figure svg'); if (!svg) return null; const r = svg.getBoundingClientRect();
       const arts = [...svg.querySelectorAll('.pad-art')].map(g => g.getAttribute('transform').split(' ')[0]);

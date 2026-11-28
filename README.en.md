@@ -38,9 +38,9 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 > *The Rules tab: rewriting A→B as B→A is "neither", and the arrow joins the two with an arc outside the marks*
 
-![Card 16 in the Reference tab](assets/en/screenshot4.png)
+![Card 17 in the Reference tab](assets/en/screenshot4.png)
 
-> *Card 16 in the Reference tab: an algorithm R for the RSA problem built with a factoring algorithm F as a part*
+> *Card 17 in the Reference tab: an algorithm R for the RSA problem built with a factoring algorithm F as a part*
 
 ## ✨ Features
 
@@ -51,8 +51,8 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Share: the Share button just above the diagram passes a link that keeps the selected operations in order (`?sel=…#diagram`, without the display language) through the share sheet of the device or the clipboard. When neither works, the link appears in a read-only box
 - Color by use in ciphers: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term A×B (A and B) get different colors, and the balanced row (true in 2 of 4 cases) gets a band
 - Rules: in five situations (access rule, detection rule, misreading "if ... then", recovery and multi-factor authentication, free choice), choose the operation before and after a change, and the tool answers looser, stricter, neither or the same. The diagram shows the path along the lines with an arrow (an arc for neither), and the table marks the cases that now match and those that no longer do. "Notes" at the bottom (closed at first) explains the security side of the selected situation
-- Reference: 21 cards in five fields, each opened by pressing its heading (only "The 16 operations and the diagram" is open at first)
-  - The 16 operations and the diagram: where the 16 come from, reading the diagram, AND and OR of two operations, "if A then B", negation and duality
+- Reference: 22 cards in five fields, each opened by pressing its heading (only "The 16 operations and the diagram" is open at first)
+  - The 16 operations and the diagram: where the 16 come from, reading the diagram, names of the 16 operations (a table of notation by field), AND and OR of two operations, "if A then B", negation and duality
   - Logic and proof: tautology, De Morgan and chaining, three types of proof, "for every" and "there exists", everyday "or" and the words of law
   - Circuits, communication and data: NAND alone builds everything, NAND and NOR as the basic parts of circuits, XOR in parity and the one-time pad, shading Venn diagrams and SQL WHERE
   - Cryptography and security: what ciphers need from their parts, security proofs of ciphers use the contrapositive, an example of a reduction, how loose a detection rule is, logic padlocks (AND and OR from how padlocks are joined)
@@ -64,7 +64,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 1. In the Diagram tab, press an operation. The looser operations turn blue, the stricter ones orange, and the details show its name and truth table. Press another one to compare the two. A third press starts again from that operation.
 2. In the Rules tab, choose a situation, then the operation before and after the change. The result appears with a sentence that fits the situation. Open "Notes" at the bottom to read about security in that situation.
-3. In the Reference tab, press the heading of a field to open it and read the cards. The button on card 7 selects A→B and A∧¬B in the Diagram tab.
+3. In the Reference tab, press the heading of a field to open it and read the cards. The button on card 8 selects A→B and A∧¬B in the Diagram tab.
 
 ## 🎯 Use cases
 
@@ -82,7 +82,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - In a class on logic circuits or programming, press the 16 operations one by one to check their truth tables and Venn diagrams.
 - When the condition of a detection rule changes from AND to OR, discuss with the sentences of the situation which way false alarms and missed attacks move.
 - Learn, together with the related tool Account Domino Mapper, that when recovery routes are joined by OR the weakest route decides the strength.
-- If you are reading a security proof of a cipher for the first time, check the order of "for every" and "there exists" and what a reduction shows and does not show, with cards 8, 15 and 16.
+- If you are reading a security proof of a cipher for the first time, check the order of "for every" and "there exists" and what a reduction shows and does not show, with cards 9, 16 and 17.
 
 ### Limits
 
@@ -108,7 +108,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 ## 🔗 References
 
-- IPUSIRON, Ango Gijutsu no Subete, Shoeisha, 2017 (Figures 4.24 and 4.25, pp. 302–303, the basis of the diagram on card 16; Japanese-language book)
+- IPUSIRON, Ango Gijutsu no Subete, Shoeisha, 2017 (Figures 4.24 and 4.25, pp. 302–303, the basis of the diagram on card 17; Japanese-language book)
 - Donald E. Knuth, The Art of Computer Programming, Vol. 4A, Section 7.1.1 (names and notation of the 16 two-variable operations)
 - Jonathan Katz and Yehuda Lindell, Introduction to Modern Cryptography, 3rd ed., CRC Press, 2020 (security proofs by reduction, the RSA assumption)
 - O. Reingold, L. Trevisan and S. Vadhan, "Notions of Reducibility between Cryptographic Primitives", TCC 2004 (kinds of reduction)
@@ -151,12 +151,12 @@ sixteen-gate-lattice/          # Root of the repository
 |   |-- screenshot.png         # The Diagram tab right after opening
 |   |-- screenshot2.png        # Two operations selected
 |   |-- screenshot3.png        # The Rules tab
-|   |-- screenshot4.png        # Card 16 in the Reference tab
+|   |-- screenshot4.png        # Card 17 in the Reference tab
 |   `-- en/                    # English screens
 |       |-- screenshot.png     # Right after opening (English)
 |       |-- screenshot2.png    # Two operations selected (English)
 |       |-- screenshot3.png    # The Rules tab (English)
-|       `-- screenshot4.png    # Card 16 (English)
+|       `-- screenshot4.png    # Card 17 (English)
 `-- test/                      # Automated tests
     |-- core.test.js           # Truth tables, rows, lines, containment, AND and OR, results, paths, degrees
     |-- i18n.test.js           # Dictionary keys, avoided words, filled-in sentences, language choice

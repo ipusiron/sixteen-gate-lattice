@@ -178,8 +178,137 @@
                 </tbody>
               </table>
             </article>
+              <article class="study-card wide-card">
+                <h3><span class="no">3</span><span data-i18n="cardNamesTitle"></span></h3>
+                <p data-i18n="cardNamesBody1"></p>
+                <p data-i18n="cardNamesBody2"></p>
+                <table id="names-table" class="stack-table names-table">
+                  <thead><tr>
+                    <th scope="col" data-i18n="cardNamesHead1"></th>
+                    <th scope="col" data-i18n="cardNamesHead2"></th>
+                    <th scope="col" data-i18n="cardNamesHead3"></th>
+                    <th scope="col" data-i18n="cardNamesHead4"></th>
+                    <th scope="col" data-i18n="cardNamesHead5"></th>
+                    <th scope="col" data-i18n="cardNamesHead6"></th>
+                  </tr></thead>
+                  <tbody>
+                    <tr data-op="true"><td data-i18n="label.true"></td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">⊤</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">1</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">1</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.true"></td><td data-i18n="daily.true"></td><td class="mono">TTTT</td></tr>
+                    <tr data-op="or"><td class="mono nowrap">OR</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A∨B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A + B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a || b</code> / <code class="nowrap">a | b</code></span></span>
+                      </td>
+                      <td data-i18n="gate.or"></td><td data-i18n="name.or"></td><td data-i18n="daily.or"></td><td class="mono">TTTF</td></tr>
+                    <tr data-op="converse"><td class="mono nowrap">B→A</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A←B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A + <span class="over">B</span></span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a || !b</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.converse"></td><td data-i18n="daily.converse"></td><td class="mono">TTFT</td></tr>
+                    <tr data-op="implies"><td class="mono nowrap">A→B</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A→B (A⇒B, A⊃B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">A</span> + B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!a || b</code></span></span>
+                      </td>
+                      <td data-i18n="gate.implies"></td><td data-i18n="name.implies"></td><td data-i18n="daily.implies"></td><td class="mono">TFTT</td></tr>
+                    <tr data-op="nand"><td class="mono nowrap">NAND</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A↑B (A⊼B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">A·B</span></span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!(a &amp;&amp; b)</code> / <code class="nowrap">~(a &amp; b)</code></span></span>
+                      </td>
+                      <td data-i18n="gate.nand"></td><td data-i18n="name.nand"></td><td data-i18n="daily.nand"></td><td class="mono">FTTT</td></tr>
+                    <tr data-op="a"><td class="mono nowrap">A</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.a"></td><td data-i18n="daily.a"></td><td class="mono">TTFF</td></tr>
+                    <tr data-op="b"><td class="mono nowrap">B</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">b</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.b"></td><td data-i18n="daily.b"></td><td class="mono">TFTF</td></tr>
+                    <tr data-op="xnor"><td class="mono nowrap">XNOR</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A↔B (A⇔B, A≡B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A⊙B, <span class="over">A⊕B</span></span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a == b</code> / <code class="nowrap">~(a ^ b)</code></span></span>
+                      </td>
+                      <td data-i18n="gate.xnor"></td><td data-i18n="name.xnor"></td><td data-i18n="daily.xnor"></td><td class="mono">TFFT</td></tr>
+                    <tr data-op="xor"><td class="mono nowrap">XOR</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A⊕B (A⊻B, A≢B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A⊕B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a != b</code> / <code class="nowrap">a ^ b</code></span></span>
+                      </td>
+                      <td data-i18n="gate.xor"></td><td data-i18n="name.xor"></td><td data-i18n="daily.xor"></td><td class="mono">FTTF</td></tr>
+                    <tr data-op="notb"><td class="mono nowrap">¬B</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">¬B (~B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">B</span> (B′)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!b</code> / <code class="nowrap">~b</code></span></span>
+                      </td>
+                      <td data-i18n="gate.notb"></td><td data-i18n="name.notb"></td><td data-i18n="daily.notb"></td><td class="mono">FTFT</td></tr>
+                    <tr data-op="nota"><td class="mono nowrap">¬A</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">¬A (~A)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">A</span> (A′)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!a</code> / <code class="nowrap">~a</code></span></span>
+                      </td>
+                      <td data-i18n="gate.nota"></td><td data-i18n="name.nota"></td><td data-i18n="daily.nota"></td><td class="mono">FFTT</td></tr>
+                    <tr data-op="and"><td class="mono nowrap">AND</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A∧B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A·B (AB)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a &amp;&amp; b</code> / <code class="nowrap">a &amp; b</code></span></span>
+                      </td>
+                      <td data-i18n="gate.and"></td><td data-i18n="name.and"></td><td data-i18n="daily.and"></td><td class="mono">TFFF</td></tr>
+                    <tr data-op="anotb"><td class="mono nowrap">A∧¬B</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A∧¬B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">A·<span class="over">B</span></span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">a &amp;&amp; !b</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.anotb"></td><td data-i18n="daily.anotb"></td><td class="mono">FTFF</td></tr>
+                    <tr data-op="notab"><td class="mono nowrap">¬A∧B</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">¬A∧B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">A</span>·B</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!a &amp;&amp; b</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.notab"></td><td data-i18n="daily.notab"></td><td class="mono">FFTF</td></tr>
+                    <tr data-op="nor"><td class="mono nowrap">NOR</td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">A↓B (A⊽B)</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v"><span class="over">A+B</span></span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">!(a || b)</code> / <code class="nowrap">~(a | b)</code></span></span>
+                      </td>
+                      <td data-i18n="gate.nor"></td><td data-i18n="name.nor"></td><td data-i18n="daily.nor"></td><td class="mono">FFFT</td></tr>
+                    <tr data-op="false"><td data-i18n="label.false"></td>
+                      <td class="notations">
+                        <span class="nt"><span class="nt-k" data-i18n="nt.logic"></span><span class="nt-v">⊥</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.circuit"></span><span class="nt-v">0</span></span>
+                        <span class="nt"><span class="nt-k" data-i18n="nt.c"></span><span class="nt-v"><code class="nowrap">0</code></span></span>
+                      </td>
+                      <td>―</td><td data-i18n="name.false"></td><td data-i18n="daily.false"></td><td class="mono">FFFF</td></tr>
+                  </tbody>
+                </table>
+              </article>
             <article class="study-card">
-              <h3><span class="no">3</span><span data-i18n="card3Title">2つのANDとOR</span></h3>
+              <h3><span class="no">4</span><span data-i18n="card3Title">2つのANDとOR</span></h3>
               <p data-i18n="card3Body"></p>
               <table>
                 <thead><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">X∧Y</th><th scope="col">X∨Y</th></tr></thead>
@@ -192,7 +321,7 @@
               </table>
             </article>
             <article class="study-card">
-              <h3><span class="no">4</span><span data-i18n="card4Title">「AならばB」</span></h3>
+              <h3><span class="no">5</span><span data-i18n="card4Title">「AならばB」</span></h3>
               <p data-i18n="card4Body1"></p>
               <p data-i18n="card4Body2"></p>
               <table>
@@ -206,7 +335,7 @@
               </table>
             </article>
             <article class="study-card">
-              <h3><span class="no">5</span><span data-i18n="card5Title">否定と双対</span></h3>
+              <h3><span class="no">6</span><span data-i18n="card5Title">否定と双対</span></h3>
               <p data-i18n="card5Body1"></p>
               <p data-i18n="card5Body2"></p>
               <table>
@@ -226,13 +355,13 @@
           <summary class="genre-summary"><span data-i18n="genreB"></span></summary>
           <div class="study-grid">
             <article class="study-card wide-card">
-              <h3><span class="no">6</span><span data-i18n="cardLogicTitle"></span></h3>
+              <h3><span class="no">7</span><span data-i18n="cardLogicTitle"></span></h3>
               <p data-i18n="cardLogicBody1"></p>
               <p data-i18n="cardLogicBody2"></p>
               <p data-i18n="cardLogicBody3"></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">7</span><span data-i18n="card8Title">証明の3つの型</span></h3>
+              <h3><span class="no">8</span><span data-i18n="card8Title">証明の3つの型</span></h3>
               <p data-i18n="card8Body1"></p>
               <table class="stack-table">
                 <thead><tr><th scope="col" data-i18n="card8Head1"></th><th scope="col" data-i18n="card8Head2"></th><th scope="col" data-i18n="card8Head3"></th><th scope="col" data-i18n="card8Head4"></th></tr></thead>
@@ -247,7 +376,7 @@
               <p class="card-action"><button id="card8-go" type="button" data-i18n="card8Button">「図で見る」でA→BとA∧¬Bを選ぶ</button></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">8</span><span data-i18n="card10Title">「任意」と「存在」</span></h3>
+              <h3><span class="no">9</span><span data-i18n="card10Title">「任意」と「存在」</span></h3>
               <p data-i18n="card10Body0"></p>
               <p data-i18n="card10Body1"></p>
               <p data-i18n="card10Body2"></p>
@@ -267,7 +396,7 @@
               <p data-i18n="card10Body6"></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">9</span><span data-i18n="cardLawTitle"></span></h3>
+              <h3><span class="no">10</span><span data-i18n="cardLawTitle"></span></h3>
               <p data-i18n="cardLawBody1"></p>
               <p data-i18n="cardLawBody2"></p>
               <p data-i18n="cardLawBody3"></p>
@@ -288,7 +417,7 @@
           <summary class="genre-summary"><span data-i18n="genreC"></span></summary>
           <div class="study-grid">
             <article class="study-card">
-              <h3><span class="no">10</span><span data-i18n="card7Title">NANDだけで全部作れる</span></h3>
+              <h3><span class="no">11</span><span data-i18n="card7Title">NANDだけで全部作れる</span></h3>
               <p data-i18n="card7Body"></p>
               <table>
                 <thead><tr><th scope="col" data-i18n="card7Head1"></th><th scope="col" data-i18n="card7Head2"></th></tr></thead>
@@ -306,7 +435,7 @@
               </ul>
             </article>
             <article class="study-card">
-              <h3><span class="no">11</span><span data-i18n="cardCircuitTitle"></span></h3>
+              <h3><span class="no">12</span><span data-i18n="cardCircuitTitle"></span></h3>
               <p data-i18n="cardCircuitBody1"></p>
               <p data-i18n="cardCircuitBody2"></p>
               <table>
@@ -321,14 +450,14 @@
               <p data-i18n="cardCircuitBody3"></p>
             </article>
             <article class="study-card">
-              <h3><span class="no">12</span><span data-i18n="cardCommTitle"></span></h3>
+              <h3><span class="no">13</span><span data-i18n="cardCommTitle"></span></h3>
               <p data-i18n="cardCommBody1"></p>
               <p data-i18n="cardCommBody2"></p>
               <p data-i18n="cardCommBody3"></p>
               <p data-i18n="cardCommBody4"></p>
             </article>
             <article class="study-card">
-              <h3><span class="no">13</span><span data-i18n="cardSetTitle"></span></h3>
+              <h3><span class="no">14</span><span data-i18n="cardSetTitle"></span></h3>
               <p data-i18n="cardSetBody1"></p>
               <p data-i18n="cardSetBody2"></p>
               <table class="stack-table">
@@ -349,7 +478,7 @@
           <summary class="genre-summary"><span data-i18n="genreD"></span></summary>
           <div class="study-grid">
             <article class="study-card wide-card">
-              <h3><span class="no">14</span><span data-i18n="card6Title">暗号の部品に求める性質</span></h3>
+              <h3><span class="no">15</span><span data-i18n="card6Title">暗号の部品に求める性質</span></h3>
               <p data-i18n="card6Body1"></p>
               <p data-i18n="card6Body2"></p>
               <table class="stack-table">
@@ -367,7 +496,7 @@
               <p class="card-link"><a href="https://ipusiron.github.io/otp-animation/" target="_blank" rel="noopener noreferrer" data-i18n="card6Link">OTP Animation</a></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">15</span><span data-i18n="card9Title">暗号の安全性の証明は対偶で書く</span></h3>
+              <h3><span class="no">16</span><span data-i18n="card9Title">暗号の安全性の証明は対偶で書く</span></h3>
               <p data-i18n="card9Body1"></p>
               <p data-i18n="card9Body2"></p>
               <table class="stack-table">
@@ -382,7 +511,7 @@
               <p data-i18n="card9Body3"></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">16</span><span data-i18n="card11Title">帰着の例：素因数分解からRSA問題へ</span></h3>
+              <h3><span class="no">17</span><span data-i18n="card11Title">帰着の例：素因数分解からRSA問題へ</span></h3>
               <p data-i18n="card11Body1"></p>
               <div id="reduction-figure" class="reduction-box"></div>
               <p class="source-line" data-i18n="card11Source"></p>
@@ -404,13 +533,13 @@
               <p data-i18n="card11Body4"></p>
             </article>
             <article class="study-card wide-card">
-              <h3><span class="no">17</span><span data-i18n="cardSecTitle"></span></h3>
+              <h3><span class="no">18</span><span data-i18n="cardSecTitle"></span></h3>
               <p data-i18n="cardSecBody1"></p>
               <p data-i18n="cardSecBody2"></p>
               <p data-i18n="cardSecBody3"></p>
             </article>
               <article class="study-card wide-card">
-                <h3><span class="no">18</span><span data-i18n="cardPadTitle"></span></h3>
+                <h3><span class="no">19</span><span data-i18n="cardPadTitle"></span></h3>
                 <p data-i18n="cardPadBody1"></p>
                 <p data-i18n="cardPadBody2"></p>
                 <p data-i18n="cardPadBody3"></p>
@@ -424,20 +553,20 @@
           <summary class="genre-summary"><span data-i18n="genreE"></span></summary>
           <div class="study-grid">
             <article class="study-card">
-              <h3><span class="no">19</span><span data-i18n="cardBioTitle"></span></h3>
+              <h3><span class="no">20</span><span data-i18n="cardBioTitle"></span></h3>
               <p data-i18n="cardBioBody1"></p>
               <p data-i18n="cardBioBody2"></p>
               <p data-i18n="cardBioBody3"></p>
             </article>
             <article class="study-card">
-              <h3><span class="no">20</span><span data-i18n="cardChemTitle"></span></h3>
+              <h3><span class="no">21</span><span data-i18n="cardChemTitle"></span></h3>
               <p data-i18n="cardChemBody1"></p>
               <p data-i18n="cardChemBody2"></p>
               <p data-i18n="cardChemBody3"></p>
               <p class="source-line" data-i18n="source6"></p>
             </article>
             <article class="study-card">
-              <h3><span class="no">21</span><span data-i18n="cardMedTitle"></span></h3>
+              <h3><span class="no">22</span><span data-i18n="cardMedTitle"></span></h3>
               <p data-i18n="cardMedBody1"></p>
               <p data-i18n="cardMedBody2"></p>
               <table class="stack-table">
