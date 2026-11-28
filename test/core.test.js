@@ -190,7 +190,7 @@ test('線をたどる道：比べられる組は、隣の段へ1本ずつ進む�
 
 test('場面：5つの場面の初めの判定と、種類と判定の16文のキー', () => {
   const verdicts = Object.fromEntries(C.SCENES.map((s) => [s.id, C.compare(s.before, s.after).verdict]));
-  assert.deepEqual(verdicts, { permit: 'looser', detect: 'looser', implication: 'neither', recovery: 'stricter', free: 'looser' });
+  assert.deepEqual(verdicts, { permit: 'stricter', detect: 'stricter', implication: 'neither', recovery: 'stricter', free: 'stricter' });
   const keys = C.KINDS.flatMap((k) => C.VERDICTS.map((v) => C.sentenceKey(k, v)));
   assert.equal(new Set(keys).size, 16);
   assert.equal(C.sentenceKey('detect', 'looser'), 'say.detect.looser');
@@ -236,4 +236,20 @@ test('NAND だけで作る：¬A・A∧B・A∨B', () => {
   assert.equal(C.byBits(nand(A, A)), 'nota');
   assert.equal(C.byBits(nand(nand(A, B), nand(A, B))), 'and');
   assert.equal(C.byBits(nand(nand(A, A), nand(B, B))), 'or');
+});
+
+test('共有するリンク：lang を除き、選んだ演算を順に sel へ入れ、#diagram を開く。ファイルで開いたときは公開版のアドレス', () => {
+  const base = 'https://example.org/sixteen-gate-lattice/index.html';
+  assert.equal(C.shareUrl(base + '?lang=en&sel=and#reference', ['implies', 'anotb']), base + '?sel=implies,anotb#diagram');
+  assert.equal(C.shareUrl(base + '?sel=or&lang=ja#rules', ['b']), base + '?sel=b#diagram');
+  assert.equal(C.shareUrl(base + '?lang=ja#diagram', []), base + '#diagram');
+  const pub = 'https://ipusiron.github.io/sixteen-gate-lattice/';
+  const local = C.shareUrl('file:///work/index.html?lang=en', ['xor'], pub);
+  assert.equal(local, pub + '?sel=xor#diagram');
+  assert.equal(C.shareUrl(base + '?lang=en', ['a'], pub), base + '?sel=a#diagram'); // http(s) で開いているときはそのアドレス
+  assert.equal(C.shareUrl('file:///work/index.html', ['xor']), 'file:///work/index.html?sel=xor#diagram'); // 公開版のアドレスがないとき
+  for (const url of [local, C.shareUrl(base + '?lang=en', ['and', 'or'])]) {
+    assert.doesNotMatch(url, /lang=/);
+    assert.match(url, /[?&]sel=/);
+  }
 });

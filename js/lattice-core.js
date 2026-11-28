@@ -154,11 +154,11 @@
 
   // 場面：種類（許可・検知・復旧・自由）と、初めの変更前・変更後
   const SCENES = Object.freeze([
-    Object.freeze({ id: 'permit', kind: 'permit', before: 'and', after: 'or' }),
-    Object.freeze({ id: 'detect', kind: 'detect', before: 'and', after: 'or' }),
+    Object.freeze({ id: 'permit', kind: 'permit', before: 'or', after: 'and' }),
+    Object.freeze({ id: 'detect', kind: 'detect', before: 'or', after: 'and' }),
     Object.freeze({ id: 'implication', kind: 'free', before: 'implies', after: 'converse' }),
     Object.freeze({ id: 'recovery', kind: 'recovery', before: 'or', after: 'and' }),
-    Object.freeze({ id: 'free', kind: 'free', before: 'and', after: 'or' }),
+    Object.freeze({ id: 'free', kind: 'free', before: 'or', after: 'and' }),
   ]);
   const KINDS = Object.freeze(['permit', 'detect', 'recovery', 'free']);
   const VERDICTS = Object.freeze(['looser', 'stricter', 'neither', 'same']);
@@ -188,9 +188,22 @@
     return op(id).rank === 2;
   }
 
+  // 共有するリンク：今のURLから lang を除き、選んだ演算を順に sel へ入れ、「図で見る」タブ（#diagram）を開く形にする
+  // ファイルを直接開いているとき（file:// など）は、手元のパスでなく公開版のアドレス publicUrl を使う
+  function shareUrl(href, sel, publicUrl) {
+    const from = new URL(href);
+    const url = /^https?:$/.test(from.protocol) || !publicUrl ? from : new URL(publicUrl);
+    if (url !== from) url.search = from.search;
+    url.searchParams.delete('lang');
+    if (sel && sel.length) url.searchParams.set('sel', sel.join(','));
+    else url.searchParams.delete('sel');
+    url.hash = 'diagram';
+    return url.href.replace(/%2C/g, ',');
+  }
+
   return Object.freeze({
     CASES, CASE_LABELS, OPS, IDS, RANKS, ORDER, NOTATION, LABELS, EN_NAMES, SCENES, KINDS, VERDICTS,
     op, byBits, position, topDown, within, relation, countRelations, edges, meet, join, negation, dual, rotated,
-    compare, path, sentenceKey, anf, anfText, degree, balanced,
+    compare, path, sentenceKey, anf, anfText, degree, balanced, shareUrl,
   });
 }));
