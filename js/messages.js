@@ -22,7 +22,7 @@
     introFeature1: '図で見る：演算を選ぶと、それより緩い演算と厳しい演算に色が付く',
     introFeature2: 'ルールで読む：許可や検知の条件を書き換えたとき、厳しくなったかを判定する',
     introFeature3: '座学：16個の数え方、「ならば」の読み方、証明の型、暗号の安全性の証明',
-    introTF: 'T（True）＝1＝真、F（False）＝0＝偽と書きます。',
+    introTF: '「T（True）＝1＝真」「F（False）＝0＝偽」と​します。',
     noscript: 'このツールを使うには、JavaScriptを有効にしてください。',
     tabsLabel: 'ツールのタブ',
     tabDiagram: '図で見る',
@@ -322,11 +322,12 @@
     helpFeature2: 'ルールの書き換えが緩くしたか厳しくしたかを判定する',
     helpFeature3: '16個の数え方、証明の型、暗号の安全性の証明を読む',
     helpReadHeading: '図の読み方',
-    helpRead1: 'T（True）＝1＝真、F（False）＝0＝偽です。真理値表とベン図の場合は、TT・TF・FT・FF（AとBの順）の順に並べています。',
+    helpRead1: '「T（True）＝1＝真」「F（False）＝0＝偽」と​します。真理値表とベン図の場合は、TT・TF・FT・FF（AとBの順）の順に並べています。',
     helpRead2: 'ベン図：左の円がA、右の円がBです。枠の中で円の外は、AもBも偽の場合です。塗った所で、その演算が真になります。',
     helpRead3: '上の段ほど、真になる場合が多い（緩い）演算です。線は、真になる場合が1つだけ違う2つを結びます。',
     helpRead4: '線をたどって上へ行ける演算は、選んだ演算より緩い演算です。下へ行ける演算は、厳しい演算です。',
     helpRead5: '押し方：1回押すと1つ目、別の演算を押すと2つ目を選びます。3つ目を押すと、それを1つ目にして選び直します。'
+      + '1つ目の演算に①、2つ目の演算に②の印が付き、2つの両方を満たす演算と、どちらかを満たす演算に◆が付きます。'
       + '選んだ演算をもう一度押すと外します。キーボードでは、Tabで移って、EnterかSpaceで選びます。',
     helpRead6: '幅の狭い画面では、図の印にベン図を出しません。選んだ演算のベン図は、図の下の欄に出ます。',
     sourcesHeading: '出典',
@@ -672,6 +673,7 @@
     helpRead3: 'The higher the row, the more cases are true (the looser the operation). A line joins two operations that differ in exactly one case.',
     helpRead4: 'Operations reached by following lines up are looser than the selected one. Those reached by following lines down are stricter.',
     helpRead5: 'Selecting: the first press selects one operation, and pressing another selects a second. A third press starts again from that operation. '
+      + 'The first operation gets (1) and the second gets (2), and ◆ marks the operation that satisfies both and the one that satisfies either. '
       + 'Pressing a selected operation again removes it. With a keyboard, move with Tab and select with Enter or Space.',
     helpRead6: 'On a narrow screen the marks in the diagram have no Venn diagram. The Venn diagram of the selected operation is shown below the diagram.',
     sourcesHeading: 'Sources',
