@@ -14,10 +14,12 @@ category_ja:
   - コンピューターサイエンス
   - 現代暗号
   - 可視化
+  - 物理的セキュリティ
 category_en:
   - Computer Science
   - Modern Cryptography
   - Visualization
+  - Physical Security
 
 difficulty: 2
 

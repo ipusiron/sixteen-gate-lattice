@@ -32,8 +32,8 @@ test('YAML：HTMLコメントの中に置き、id・slug・URL・hub の値、�
   assert.equal(value('demo_url'), 'https://ipusiron.github.io/sixteen-gate-lattice/');
   assert.equal(value('hub'), 'true');
   assert.equal(value('difficulty'), '2');
-  assert.deepEqual(list('category_ja'), ['コンピューターサイエンス', '現代暗号', '可視化']);
-  assert.deepEqual(list('category_en'), ['Computer Science', 'Modern Cryptography', 'Visualization']);
+  assert.deepEqual(list('category_ja'), ['コンピューターサイエンス', '現代暗号', '可視化', '物理的セキュリティ']);
+  assert.deepEqual(list('category_en'), ['Computer Science', 'Modern Cryptography', 'Visualization', 'Physical Security']);
   assert.ok(list('tags').includes('hasse-diagram'));
   assert.ok(list('tags').length >= 5);
   for (const key of ['subtitle_ja', 'subtitle_en', 'description_ja', 'description_en']) assert.ok(value(key), key);
