@@ -453,12 +453,18 @@
     cardWaterBody4: '制御の入力がどちらもないときだけ決まった出口に流れるようにするとNORになり、NORだけでどの演算も組めます（カード11）。'
       + '電気が使いにくい場所や、電磁波・高温に強いことが求められる場所で検討されました。'
       + '微小な流路（マイクロ流体）の中で論理ゲートを作る研究もあり、化学のカード（カード22）の分子の論理ゲートと近い考え方です。',
-    cardWaterFigure: '水の流れで作る論理演算の図。左は弁2つを直列につないだANDと並列につないだOR、右は主流が制御の噴流で出口を切り替える流体素子のNOR',
+    cardWaterFigure: '水の流れで作る論理演算の図。上は弁2つを直列につないだANDと並列につないだOR。下は流体素子のNORで、制御がないと主流が出力の出口へ流れ、Aの制御が当たると排出の出口へ移る様子を並べて比べる',
     'water.and': 'AND（直列）',
     'water.or': 'OR（並列）',
     'water.out': '出力',
     'water.cap1': '弁を直列にするとAND、並列にするとOR。弁が開いている＝T、出口に水が出る＝T',
-    'water.cap2': 'AかBの制御が当たると主流が反対側へ移り、出力の出口から出なくなる＝NOR',
+    'water.cap2': '制御がないと主流は出力へ。AかBの制御が当たると主流は排出の出口へ移り、出力から出なくなる＝NOR',
+    'water.vent': '排出',
+    'water.off': '制御なし（A＝F、B＝F）',
+    'water.on': 'Aの制御あり（A＝T）',
+    'water.outT': '出力＝T',
+    'water.outF': '出力＝F',
+    'water.sum': 'AとBがどちらもFのときだけ出力＝T（NOR）',
     cardCommTitle: 'パリティとワンタイムパッドのXOR',
     cardCommBody1: '偶数パリティは、データのビットをすべてXORした値を、もう1ビット付け足す方法です。データ1011なら1⊕0⊕1⊕1＝1なので、1を付けて10111を送ります。これで1の個数は必ず偶数になります。',
     cardCommBody2: '受け取った側も全ビットをXORし、結果が1なら、どこかで誤りが起きたとわかります。1ビットの誤りは必ず見つかりますが、2ビットが同時に反転すると結果は0に戻るので、見つけられません。'
@@ -1080,13 +1086,20 @@
       + 'or where resistance to electromagnetic waves or high temperature is needed. '
       + 'Logic gates are also built in tiny channels (microfluidics), '
       + 'an idea close to the molecular logic gates on the chemistry card (card 22).',
-    cardWaterFigure: 'Logic with flowing water: on the left, AND with two valves in series and OR with two valves in parallel; on the right, '
-      + 'a fluidic NOR in which control jets switch the main jet between outlets',
+    cardWaterFigure: 'Logic with flowing water: above, AND with two valves in series and OR with two valves in parallel; below, '
+      + 'a fluidic NOR side by side, with the main jet flowing to the output without control and moving to the exhaust when A blows',
     'water.and': 'AND (series)',
     'water.or': 'OR (parallel)',
     'water.out': 'Output',
     'water.cap1': 'Valves in series give AND; in parallel, OR. An open valve is T, and water at the outlet is T',
-    'water.cap2': 'A control jet from A or B moves the main jet to the other side, so nothing comes out of the output: NOR',
+    'water.cap2': 'Without control the main jet goes to the output. '
+      + 'A control jet from A or B moves it to the exhaust, so nothing comes out of the output: NOR',
+    'water.vent': 'Exhaust',
+    'water.off': 'No control (A = F, B = F)',
+    'water.on': 'Control from A (A = T)',
+    'water.outT': 'Output = T',
+    'water.outF': 'Output = F',
+    'water.sum': 'Output = T only when A and B are both F (NOR)',
     cardCommTitle: 'XOR in parity and the one-time pad',
     cardCommBody1: 'Even parity appends one more bit: the XOR of all the data bits. '
       + 'For the data 1011, 1⊕0⊕1⊕1 = 1, so 10111 is sent. The number of 1s is then always even.',

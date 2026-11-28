@@ -177,7 +177,7 @@ def test_layout(browser, url, width, height, language, theme, name):
             water = page.evaluate("""() => { const svg = document.querySelector('#water-figure svg'); if (!svg) return null;
               const c = svg.closest('.study-card').getBoundingClientRect(), r = svg.getBoundingClientRect();
               return { n: svg.querySelectorAll('.pad-art').length, inside: r.left >= c.left - 1 && r.right <= c.right + 1 }; }""")
-            check(water and water["n"] == 2 and water["inside"], (name, "water figure", water))
+            check(water and water["n"] == 3 and water["inside"], (name, "water figure", water))
             check(page.evaluate("!!document.querySelector('#reduction-figure svg') && !!document.querySelector('#quant-figure svg')"),
                   (name, "figures drawn when the fields open"))
         check(overflow(page) <= 0, (name, tab, "sideways scroll", overflow(page)))

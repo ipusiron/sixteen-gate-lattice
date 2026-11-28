@@ -412,8 +412,7 @@ th { background: var(--bg); font-size: .875rem; }
 .water .water-head { fill: var(--accent); }
 .water .water-wall { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .water .water-flow { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
-.water .water-ctrl { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 3; }
-.water .water-ctrl-head { fill: var(--muted); }
+.water .water-ctrl-on { stroke: var(--accent); stroke-width: 2.5; }
 .reduction .io { font-weight: 700; fill: var(--accent); font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .reduction .flow { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .reduction .flow-head { fill: var(--ink); }

@@ -451,7 +451,7 @@
   }
 
   // ===== 座学の水の流れのカード：弁の直列（AND）と並列（OR）、流体素子の NOR =====
-  // 左の図は幅220・高さ150、右の図は幅220・高さ170の座標で描いて拡大する。広い幅は2列、狭い幅は縦に積む
+  // 弁の図は幅220の座標で描いて拡大する。流体素子は2つの状態を広い幅で左右に、狭い幅で縦に並べる
   function valve(g, x, y, name, below) {
     S('polygon', { points: `${x - 9},${y - 8} ${x - 9},${y + 8} ${x},${y} ${x + 9},${y - 8} ${x + 9},${y + 8} ${x},${y}`, class: 'water-valve' }, g);
     text(g, x, below ? y + 24 : y - 13, name, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-title' });
@@ -469,41 +469,66 @@
     valve(g, 110, 140, 'B', true);
     head(g, [214, 122], [200, 122], 10, 'water-head');
   }
-  // 上から主流、下に左右2つの出口（右が出力）。制御の入口 A・B は出力の側（右）から主流を押す
-  function waterNor(g, o) {
-    S('path', { d: 'M102 6 V44 L58 150 M118 6 V44 L162 150', class: 'water-wall' }, g);
-    S('path', { d: 'M96 150 L110 104 L124 150', class: 'water-wall' }, g);
-    for (const [y, name] of [[56, 'A'], [74, 'B']]) {
-      const xw = 118 + (y - 44) * 44 / 106;
-      S('path', { d: `M${round(xw)} ${y - 5} H196 M${round(xw)} ${y + 5} H196`, class: 'water-wall' }, g);
-      text(g, 204, y + 5, name, { 'font-size': 13, class: 'box-title' });
-      S('line', { x1: 190, y1: y, x2: round(xw + 12), y2: y, class: 'water-ctrl' }, g);
-      head(g, [round(xw + 4), y], [190, y], 8, 'water-ctrl-head');
+  // 流体素子：上が入口（主流）、中ほどで左右の出口に分かれる流路（右の出口が出力、左が排出）。右の壁の上に制御の入口 A・B。
+  // 幅200・高さ210の座標。壁は2本の線で描き、主流は壁の内側を通る。on のときは A の制御の噴流が主流を左へ押す
+  const rightWallX = (y) => 108 + (y - 40) * 0.48;
+  function waterElement(g, o, on) {
+    const seg = (y1, y2) => `M${round(rightWallX(y1))} ${y1} L${round(rightWallX(y2))} ${y2}`;
+    S('path', { d: 'M92 4 V40 L44 140 V186', class: 'water-wall' }, g);
+    S('path', { d: `M108 4 V40 ${seg(40, 50)} ${seg(58, 66)} ${seg(74, 140)} V186`, class: 'water-wall' }, g);
+    S('path', { d: 'M80 186 L100 120 L120 186', class: 'water-wall' }, g);
+    for (const [y, name] of [[54, 'A'], [70, 'B']]) {
+      const xw = rightWallX(y);
+      S('path', { d: `M${round(rightWallX(y - 4))} ${y - 4} H184 M${round(rightWallX(y + 4))} ${y + 4} H184`, class: 'water-wall' }, g);
+      text(g, 192, y + 5, name, { 'font-size': 13, class: 'box-title' });
+      if (on && name === 'A') {
+        S('line', { x1: 180, y1: y, x2: round(xw - 2), y2: y, class: 'water-ctrl-on' }, g);
+        head(g, [round(xw - 10), y], [180, y], 9, 'water-head');
+      }
     }
-    S('path', { d: 'M110 10 V44 Q114 70 138 110 L148 136', class: 'water-flow' }, g);
-    head(g, [152, 146], [146, 132], 10, 'water-head');
-    text(g, 150, 166, o.out, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-title' });
+    const jet = on ? 'M100 6 V40 Q96 60 74 96 L62 130 V176' : 'M100 6 V40 Q104 60 126 96 L138 130 V176';
+    S('path', { d: jet, class: 'water-flow' }, g);
+    head(g, [on ? 62 : 138, 188], [on ? 62 : 138, 176], 10, 'water-head');
+    text(g, 62, 204, o.vent, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-text' });
+    text(g, 138, 204, o.out, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-title' });
   }
   function buildWater(container, opts) {
-    const W = Math.max(226, Math.min(640, Math.floor(opts.width)));
+    const W = Math.max(226, Math.min(760, Math.floor(opts.width)));
     const fs = 13, lh = 18, gapX = 16, cols = W >= 440 ? 2 : 1;
     const P = (W - (cols - 1) * gapX) / cols;
-    const s = Math.min(1.3, P / 224);
     const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction water', role: 'img', 'aria-label': opts.ariaLabel }, container);
-    let y = 0, rowH = 0;
-    [[waterValves, 172, opts.caption1, opts.title1], [waterNor, 172, opts.caption2, opts.title2]].forEach(([draw, h, caption, title], i) => {
-      const col = i % cols;
-      if (col === 0 && i) { y += rowH + 16; rowH = 0; }
+    const lines = (x, y, s, width, cls) => {
+      const list = wrap(s, width, fs, opts.split);
+      list.forEach((l, j) => text(svg, round(x), round(y + j * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: cls || 'box-text' }));
+      return list.length;
+    };
+    // 弁の直列（AND）と並列（OR）
+    const s1 = Math.min(1.3, P / 224);
+    text(svg, round(W / 2), 14, opts.title1, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
+    waterValves(S('g', { transform: `translate(${round((W - 220 * s1) / 2)} 24) scale(${round(s1 * 100) / 100})`, class: 'pad-art' }, svg), opts);
+    let y = 24 + 172 * s1 + 18;
+    y += lines(W / 2, y, opts.caption1, Math.min(W, 2 * P) - 8) * lh + 16;
+    // 流体素子の NOR：制御なしと A の制御ありを並べる
+    text(svg, round(W / 2), round(y + 14), opts.title2, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
+    y += 24;
+    const s2 = Math.min(1.2, P / 210);
+    let rowTop = y, rowH = 0;
+    [[false, opts.stateOff, opts.outT], [true, opts.stateOn, opts.outF]].forEach(([on, state, result], i) => {
+      const col = cols === 2 ? i : 0;
+      if (cols === 1 && i) { rowTop += rowH + 12; rowH = 0; }
       const x0 = col * (P + gapX);
-      text(svg, round(x0 + P / 2), y + 14, title, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
-      const art = S('g', { transform: `translate(${round(x0 + (P - 220 * s) / 2)} ${y + 24}) scale(${round(s * 100) / 100})`, class: 'pad-art' }, svg);
-      draw(art, opts);
-      const capTop = y + 24 + h * s + 18;
-      const lines = wrap(caption, P - 8, fs, opts.split);
-      lines.forEach((l, j) => text(svg, round(x0 + P / 2), round(capTop + j * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-text' }));
-      rowH = Math.max(rowH, capTop - y + (lines.length - 1) * lh + 6);
+      const n = lines(x0 + P / 2, rowTop + 14, state, P - 8, 'box-title');
+      const artTop = rowTop + 14 + (n - 1) * lh + 10;
+      const place = `translate(${round(x0 + (P - 210 * s2) / 2)} ${round(artTop)}) scale(${round(s2 * 100) / 100})`;
+      waterElement(S('g', { transform: place, class: 'pad-art' }, svg), opts, on);
+      const resY = artTop + 210 * s2 + 18;
+      text(svg, round(x0 + P / 2), round(resY), result, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
+      rowH = Math.max(rowH, resY - rowTop + 4);
     });
-    const H = Math.ceil(y + rowH);
+    y = rowTop + rowH + 16;
+    y += lines(W / 2, y, opts.summary, W - 8, 'box-title') * lh + 4;
+    y += lines(W / 2, y, opts.caption2, W - 8) * lh;
+    const H = Math.ceil(y);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('height', H);
     return svg;

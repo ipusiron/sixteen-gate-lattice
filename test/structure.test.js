@@ -60,7 +60,7 @@ test('座学のカードは1〜23の通し番号。表と図の広いカード�
   const numbers = [...html.matchAll(/<h3><span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1]));
   assert.deepEqual(numbers, Array.from({ length: 23 }, (_, i) => i + 1));
   const cards = [...html.matchAll(/<article class="study-card( wide-card)?">\s*<h3><span class="no">(\d+)/g)];
-  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [3, 7, 8, 9, 10, 16, 17, 18, 19, 20]);
+  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [3, 7, 8, 9, 10, 13, 16, 17, 18, 19, 20]);
   // 文と表のキーは辞書にある
   for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) assert.ok(M.has(m[1]), m[1]);
 });

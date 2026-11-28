@@ -221,8 +221,9 @@
     built.water = key;
     box.replaceChildren();
     D.buildWater(box, {
-      width, split, ariaLabel: t('cardWaterFigure'), and: t('water.and'), or: t('water.or'), out: t('water.out'),
+      width, split, ariaLabel: t('cardWaterFigure'), and: t('water.and'), or: t('water.or'), out: t('water.out'), vent: t('water.vent'),
       title1: 'AND / OR', title2: 'NOR', caption1: t('water.cap1'), caption2: t('water.cap2'),
+      stateOff: t('water.off'), stateOn: t('water.on'), outT: t('water.outT'), outF: t('water.outF'), summary: t('water.sum'),
     });
   }
   function fitFigures(force) {
