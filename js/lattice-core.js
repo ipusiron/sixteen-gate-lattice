@@ -188,9 +188,19 @@
     return op(id).rank === 2;
   }
 
+  // 共有するリンク：今のURLから lang を除き、選んだ演算を順に sel へ入れ、「図で見る」タブ（#diagram）を開く形にする
+  function shareUrl(href, sel) {
+    const url = new URL(href);
+    url.searchParams.delete('lang');
+    if (sel && sel.length) url.searchParams.set('sel', sel.join(','));
+    else url.searchParams.delete('sel');
+    url.hash = 'diagram';
+    return url.href.replace(/%2C/g, ',');
+  }
+
   return Object.freeze({
     CASES, CASE_LABELS, OPS, IDS, RANKS, ORDER, NOTATION, LABELS, EN_NAMES, SCENES, KINDS, VERDICTS,
     op, byBits, position, topDown, within, relation, countRelations, edges, meet, join, negation, dual, rotated,
-    compare, path, sentenceKey, anf, anfText, degree, balanced,
+    compare, path, sentenceKey, anf, anfText, degree, balanced, shareUrl,
   });
 }));

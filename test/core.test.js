@@ -237,3 +237,16 @@ test('NAND だけで作る：¬A・A∧B・A∨B', () => {
   assert.equal(C.byBits(nand(nand(A, B), nand(A, B))), 'and');
   assert.equal(C.byBits(nand(nand(A, A), nand(B, B))), 'or');
 });
+
+test('共有するリンク：lang を除き、選んだ演算を順に sel へ入れ、#diagram を開く', () => {
+  const base = 'https://example.org/sixteen-gate-lattice/index.html';
+  assert.equal(C.shareUrl(base + '?lang=en&sel=and#reference', ['implies', 'anotb']), base + '?sel=implies,anotb#diagram');
+  assert.equal(C.shareUrl(base + '?sel=or&lang=ja#rules', ['b']), base + '?sel=b#diagram');
+  assert.equal(C.shareUrl(base + '?lang=ja#diagram', []), base + '#diagram');
+  const local = C.shareUrl('file:///work/index.html?lang=en', ['xor']);
+  assert.equal(local, 'file:///work/index.html?sel=xor#diagram');
+  for (const url of [local, C.shareUrl(base + '?lang=en', ['and', 'or'])]) {
+    assert.doesNotMatch(url, /lang=/);
+    assert.match(url, /[?&]sel=/);
+  }
+});

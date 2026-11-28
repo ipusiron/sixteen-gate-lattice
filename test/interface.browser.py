@@ -10,7 +10,8 @@ page, nothing sticking out of the panel, no line break inside a word, and the ta
 English page no Japanese is left. Behavior: the diagram opens with AND selected; pressing marks the looser and stricter operations
 and gives the counts; a second press compares two (◆ on the AND and OR of the two); a third press starts again; pressing a selected
 operation removes it; the keyboard (Tab, Enter, Space) selects without scrolling the page; the switch colors the operations by degree;
-the rules tab gives the four results with the arrow along the lines or the arc; the card 8 button selects A→B and A∧¬B in the
+the Share button passes a link with sel and without lang (the clipboard, or a selected read-only box when that fails) and its
+status does not move the buttons; the rules tab gives the four results with the arrow along the lines or the arc; the card 8 button selects A→B and A∧¬B in the
 diagram. The page also opens from file://. Screenshots of each tab (Japanese, light, 1280 and 390 wide) are written to --output
 (default: a new folder in the system temporary directory). Nothing is written inside the repository.
 """
@@ -80,6 +81,7 @@ STICK_OUT = """(panel) => { const p = document.getElementById(panel).getBounding
 
 FAILURES = []
 WRAP_ISSUES = []
+SHOTS = None  # the folder for screenshots, set in main()
 
 
 def check(condition, message):
@@ -273,6 +275,12 @@ def test_diagram(browser, url, name, width, height):
     page.keyboard.press("Enter")
     check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["xor"], (name, "Enter removes"))
     check(page.evaluate("document.activeElement.dataset.id") == "or", (name, "focus stays"))
+    # The tools row: Clear and Share at the right end just above the diagram
+    tools = page.evaluate("""() => { const f = document.getElementById('figure').getBoundingClientRect();
+      const r = document.getElementById('reset').getBoundingClientRect(), s = document.getElementById('share').getBoundingClientRect();
+      const box = document.querySelector('.figure-tools').getBoundingClientRect();
+      return { order: r.right <= s.left, right: Math.abs(s.right - box.right), above: s.bottom <= f.top + 1, row: Math.abs(r.top - s.top) }; }""")
+    check(tools["order"] and tools["right"] < 2 and tools["above"] and tools["row"] < 1, (name, "tools row", tools))
     page.click("#reset")
     check(page.text_content("#sel-line") == "演算を押して選んでください。", (name, "reset"))
     # The switch: 8 of degree 1 or less, 8 with AB, the band on the balanced row
@@ -355,6 +363,46 @@ def test_rules(browser, url, name, width, height):
     context.close()
 
 
+SHARE_STUB = """(mode) => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+  const clip = mode === 'ok' ? { writeText: (s) => { window.__copied = s; return Promise.resolve(); } }
+    : mode === 'fail' ? { writeText: () => Promise.reject(new Error('denied')) } : undefined;
+  Object.defineProperty(navigator, 'clipboard', { value: clip, configurable: true }); }"""
+
+
+def test_share(browser, url, name, width, height, language):
+    context, page, errors = open_page(browser, url, width, height, language, "light", "&sel=implies,anotb#diagram")
+    page.evaluate(SHARE_STUB, "ok")
+    before = page.evaluate("[document.getElementById('reset').getBoundingClientRect().left, document.getElementById('share').getBoundingClientRect().left]")
+    page.click("#share")
+    page.wait_for_function("document.getElementById('share-status').textContent !== ''")
+    copied = page.evaluate("window.__copied")
+    check(copied and "sel=implies,anotb" in copied and "lang=" not in copied and copied.endswith("#diagram"), (name, "copied link", copied))
+    status = page.text_content("#share-status")
+    check(status == ("リンクをコピーしました" if language == "ja" else "Link copied"), (name, "copied status", status))
+    after = page.evaluate("[document.getElementById('reset').getBoundingClientRect().left, document.getElementById('share').getBoundingClientRect().left]")
+    check(before == after, (name, "the buttons stay where they were", before, after))
+    check(overflow(page) <= 0, (name, "sideways scroll with the status", overflow(page)))
+    for issue in page.evaluate(WRAP_CHECK.replace("'.sel-line',", "'.sel-line', '.share-status', '.pair-name',"), False):
+        WRAP_ISSUES.append((name, "share", *issue))
+        check(False, (name, "share", "mid-word", *issue))
+    if SHOTS and name[0] == "chromium":
+        page.screenshot(path=str(SHOTS / f"share_{language}_{width}.png"), caret="initial")
+    # Neither the share sheet nor the clipboard: the link goes into a read-only box, selected
+    page.evaluate(SHARE_STUB, "fail")
+    page.click("#share")
+    page.wait_for_function("!document.getElementById('share-box').hidden")
+    box = page.evaluate("""() => { const i = document.getElementById('share-url');
+      return [i.value, i.readOnly, document.activeElement === i, i.selectionStart, i.selectionEnd]; }""")
+    check("sel=implies,anotb" in box[0] and "lang=" not in box[0] and box[1] and box[2] and box[3] == 0 and box[4] == len(box[0]),
+          (name, "fallback box", box))
+    check(not page.evaluate(STICK_OUT, "panel-diagram"), (name, "fallback box inside the panel"))
+    page.evaluate(SHARE_STUB, "none")
+    page.click("#figure .node[data-id=xor]")
+    check("sel=xor" in page.input_value("#share-url"), (name, "the box follows the selection"))
+    assert_clean(page, errors, name)
+    context.close()
+
+
 def test_help(browser, url, name):
     context, page, errors = open_page(browser, url, 390, 844, "ja", "dark")
     dialog = "document.getElementById('help-dialog')"
@@ -390,6 +438,13 @@ def test_file_url(browser, name):
     page.goto((ROOT / "index.html").as_uri() + "#rules")
     page.wait_for_function("document.querySelectorAll('#rules-figure .node').length === 16")
     check(not page.evaluate("document.getElementById('panel-rules').hidden"), (name, "file:// opens #rules"))
+    # Share from file:// raises no error, whatever the browser offers
+    page.click("#tab-diagram")
+    page.evaluate("Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })")
+    page.click("#share")
+    page.wait_for_timeout(300)
+    shown = page.evaluate("[document.getElementById('share-status').textContent, document.getElementById('share-box').hidden]")
+    check(shown[0] != "" or not shown[1], (name, "file:// share gives the link", shown))
     check(not errors, (name, "file:// errors", errors))
     context.close()
 
@@ -413,6 +468,8 @@ def main():
     args = parser.parse_args()
     output = Path(args.output) if args.output else Path(tempfile.mkdtemp(prefix="sixteen-gate-lattice-"))
     output.mkdir(parents=True, exist_ok=True)
+    global SHOTS
+    SHOTS = output
     cases = 0
     with serve() as url, sync_playwright() as p:
         for browser_name in ([args.browser] if args.browser else BROWSERS):
@@ -422,6 +479,10 @@ def main():
                     for theme in ("light", "dark"):
                         test_layout(browser, url, width, height, language, theme, (browser_name, width, language, theme))
                         cases += 1
+            for width, height in ((320, 568), (390, 844), (1280, 800)):
+                for language in ("ja", "en"):
+                    test_share(browser, url, (browser_name, "share", width, language), width, height, language)
+                    cases += 1
             for width, height in ((390, 844), (1280, 800)):
                 test_diagram(browser, url, (browser_name, "diagram", width), width, height)
                 test_rules(browser, url, (browser_name, "rules", width), width, height)

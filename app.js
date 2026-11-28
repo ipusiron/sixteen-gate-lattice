@@ -231,6 +231,43 @@
     press(node.dataset.id);
   });
   $('reset').addEventListener('click', () => { state.sel = []; renderDiagram(); });
+
+  // 共有：lang を除いたリンクを、共有の画面かクリップボードで渡す。どちらも使えないときは、読み取り専用の欄に出して選ぶ
+  let shareTimer = 0;
+  function shareStatus(key) {
+    window.clearTimeout(shareTimer);
+    if (key) I18n.setText($('share-status'), t(key));
+    else $('share-status').replaceChildren();
+    if (key) shareTimer = window.setTimeout(() => $('share-status').replaceChildren(), 4000);
+  }
+  function showShareBox(url) {
+    const input = $('share-url');
+    input.value = url;
+    $('share-box').hidden = false;
+    shareStatus('shareManual');
+    try { input.focus(); input.select(); } catch (_) { /* 選べなくても欄は見える */ }
+  }
+  async function share() {
+    const url = Core.shareUrl(location.href, state.sel);
+    $('share-box').hidden = true;
+    try {
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: document.title, url });
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return; // 共有の画面を閉じただけ
+        }
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(url);
+        shareStatus('shareCopied');
+        return;
+      }
+    } catch (_) { /* 使えないときは下の欄に出す */ }
+    showShareBox(url);
+  }
+  $('share').addEventListener('click', () => { share(); });
   $('crypto').addEventListener('click', () => { state.crypto = !state.crypto; renderDiagram(); });
 
   function renderDiagram() {
@@ -294,6 +331,7 @@
     $('crypto').setAttribute('aria-checked', state.crypto ? 'true' : 'false');
     $('crypto-state').textContent = t(state.crypto ? 'switchOn' : 'switchOff');
     $('reset').disabled = !sel.length;
+    if (!$('share-box').hidden) $('share-url').value = Core.shareUrl(location.href, sel);
     renderDetail(meet, join);
   }
 
@@ -373,7 +411,8 @@
     }
     const [x, y] = sel;
     const pair = E('div', { class: 'detail-pair' }, ...sel.map((id, i) => {
-      const box = E('div', null, E('p', { class: 'pair-name' }, (i ? '② ' : '① ') + nameOf(id)));
+      const box = E('div', null, words((i ? '② ' : '① ') + nameOf(id), 'p'));
+      box.firstChild.className = 'pair-name';
       D.vennSvg(box, Core.op(id).bits, 112, 70, labelOf(id));
       return box;
     }));

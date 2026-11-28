@@ -33,12 +33,27 @@ test('タブ3つ（diagram・rules・reference）と、それぞれのパネル�
   const tabs = ['diagram', 'rules', 'reference'];
   assert.deepEqual([...html.matchAll(/<button\s+id="tab-([a-z]+)" class="tab" type="button" role="tab"/g)].map((m) => m[1]), tabs);
   assert.deepEqual([...html.matchAll(/<section id="panel-([a-z]+)" class="panel" role="tabpanel" aria-labelledby="tab-\1"/g)].map((m) => m[1]), tabs);
-  for (const id of ['figure', 'sel-line', 'count-line', 'legend', 'reset', 'crypto', 'detail-body', 'scene-buttons', 'before', 'after', 'verdict',
+  for (const id of ['figure', 'sel-line', 'count-line', 'legend', 'reset', 'share', 'share-status', 'share-url', 'crypto', 'detail-body',
+    'scene-buttons', 'before', 'after', 'verdict',
     'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
   assert.match(html, /<button id="crypto" class="switch" type="button" role="switch" aria-checked="false" aria-describedby="crypto-hint">/);
   assert.equal((html.match(/data-scene="/g) || []).length, 5);
+});
+
+test('図で見る：図のすぐ上の道具の行に、知らせ・「選び直す」・「共有」の順。色分けのスイッチは図の下で、説明の1文と組', () => {
+  const col = html.slice(html.indexOf('<div class="figure-col">'), html.indexOf('<aside id="detail"'));
+  const tools = col.slice(col.indexOf('<div class="figure-tools"'), col.indexOf('</div>', col.indexOf('<div class="figure-tools"')));
+  assert.deepEqual([...tools.matchAll(/id="([a-z-]+)"/g)].map((m) => m[1]), ['share-status', 'reset', 'share']);
+  assert.match(tools, /<p id="share-status" class="share-status" role="status">/);
+  assert.ok(col.indexOf('class="figure-tools"') < col.indexOf('id="figure"'), 'tools above the diagram');
+  assert.ok(col.indexOf('id="share-box"') < col.indexOf('id="figure"'));
+  assert.match(col, /<input id="share-url" class="share-url" type="text" readonly/);
+  const group = col.slice(col.indexOf('<div class="crypto-group">'));
+  assert.ok(col.indexOf('id="figure"') < col.indexOf('<div class="crypto-group">'), 'switch below the diagram');
+  assert.deepEqual([...group.matchAll(/<(?:button|p) id="([a-z-]+)"/g)].map((m) => m[1]), ['crypto', 'crypto-hint']);
+  assert.doesNotMatch(group, /id="reset"/);
 });
 
 test('座学のカードは1〜11の通し番号。8〜11は横いっぱい', () => {
