@@ -252,20 +252,21 @@
       + '背理法の行のA∧¬BはA→Bの否定で、図ではA→Bを180度回した位置にあります。',
     card8Button: '「図で見る」でA→BとA∧¬Bを選ぶ',
     card9Title: '暗号の安全性の証明は対偶で書く',
-    card9Body1: 'これはカード8の「対偶による証明」の型です。示したいのは「A（RSA問題などの数学の問題が効率よく解けない）ならば、B（その暗号は安全である）」です。'
-      + 'Aそのものは証明されていない仮定なので、示せるのは「Aを認めればBが成り立つ」という条件付きの安全性です。',
+    card9Body1: 'これはカード8の「対偶による証明」の型です。例として、RSA仮定に基づく暗号の安全性の証明を取り上げます。'
+      + '示したいのは「A（RSA問題が効率よく解けない）ならば、B（その暗号は安全である）」です。'
+      + 'Aそのものはまだ証明されていない仮定（証明されていないが、暗号学者には広く信じられている仮定。RSA仮定と呼ぶ）なので、示せるのは「Aを認めればBが成り立つ」という条件付きの安全性です。',
     card9Body2: '実際の証明では対偶を示します。「Bでない（その暗号を無視できない確率で破る、効率のよい攻撃者がいる）ならば、'
-      + 'Aでない（その攻撃者を部品として使い、数学の問題を効率よく解くアルゴリズムを組める）」。この組み立てを帰着（リダクション）と呼びます。'
+      + 'Aでない（その攻撃者を部品として使い、RSA問題を効率よく解くアルゴリズムを組める）」。この組み立てを帰着（リダクション）と呼びます。'
       + '攻撃者の中身はわからないので、攻撃者を入出力だけで呼び出す形でアルゴリズムを組みます。',
     card9Body3: '¬B→¬AはA→Bと同じ演算なので（カード4）、対偶を示せば元の主張を示したことになります。'
       + 'どの問題に帰着するかは方式で違い、RSA-OAEPはランダムオラクルモデルのもとでRSA問題に、Rabin暗号は素因数分解に帰着します。'
       + '実際の証明は確率と計算量を含むので、真偽だけの図で示せるのは骨組みです。「どの攻撃者も」と「攻撃者がいる」の使い分けは、カード10で扱います。',
     card9Head1: '記号',
     card9Head2: '暗号の証明での意味',
-    card9Row1: '数学の問題（RSA問題など）が効率よく解けない（仮定）',
+    card9Row1: 'RSA問題が効率よく解けない（RSA仮定）',
     card9Row2: 'その暗号は安全である（示したいこと）',
     card9Row3: 'その暗号を無視できない確率で破る、効率のよい攻撃者がいる',
-    card9Row4: 'その攻撃者を部品にして、数学の問題を効率よく解くアルゴリズムを組める',
+    card9Row4: 'その攻撃者を部品にして、RSA問題を効率よく解くアルゴリズムを組める',
     card10Title: '「任意」と「存在」',
     card10Body0: '16の演算の図は、AとBの真偽だけを扱います。「どの〜も」（任意、∀）と「ある〜が」（存在、∃）はその外の話で、このカードは図の先の発展です。',
     card10Body1: '順番で意味が変わります。「どのアカウントにも、それを開けるパスワードがある」（∀アカウント\u200b∃パスワード）では、パスワードはアカウントごとに違ってかまいません。'
@@ -602,11 +603,12 @@
       + 'A∧¬B in the row of proof by contradiction is the negation of A→B: in the diagram it is where A→B lands when turned 180 degrees.',
     card8Button: 'Select A→B and A∧¬B in Diagram',
     card9Title: 'Security proofs of ciphers use the contrapositive',
-    card9Body1: 'This is the type "proof by contrapositive" of card 8. What we want to show is "if A (a mathematical problem such as the RSA problem '
-      + 'cannot be solved efficiently), then B (the cipher is secure)". A itself is an unproven assumption, '
+    card9Body1: 'This is the type "proof by contrapositive" of card 8. As an example, take the security proof of a cipher based on the RSA assumption. '
+      + 'What we want to show is "if A (the RSA problem cannot be solved efficiently), then B (the cipher is secure)". '
+      + 'A itself is an assumption that has not been proven yet (unproven, but widely believed by cryptographers; it is called the RSA assumption), '
       + 'so what can be shown is conditional security: "B holds if A is granted".',
     card9Body2: 'The actual proof shows the contrapositive: "if not B (there is an efficient attacker that breaks the cipher with non-negligible probability), '
-      + 'then not A (that attacker can be used as a part to build an algorithm that solves the problem efficiently)". This construction is called a reduction. '
+      + 'then not A (that attacker can be used as a part to build an algorithm that solves the RSA problem efficiently)". This construction is called a reduction. '
       + 'Nothing is known about the inside of the attacker, so the algorithm calls the attacker only through its inputs and outputs.',
     card9Body3: '¬B→¬A is the same operation as A→B (card 4), so showing the contrapositive shows the original claim. '
       + 'Which problem a cipher reduces to depends on the scheme: RSA-OAEP reduces to the RSA problem in the random oracle model, '
@@ -614,10 +616,10 @@
       + 'so a diagram of truth values shows only the skeleton. Card 10 covers where "every attacker" and "there is an attacker" belong.',
     card9Head1: 'Symbol',
     card9Head2: 'Meaning in a security proof',
-    card9Row1: 'A mathematical problem (such as the RSA problem) cannot be solved efficiently (the assumption)',
+    card9Row1: 'The RSA problem cannot be solved efficiently (the RSA assumption)',
     card9Row2: 'The cipher is secure (what we want to show)',
     card9Row3: 'There is an efficient attacker that breaks the cipher with non-negligible probability',
-    card9Row4: 'That attacker can be used as a part to build an algorithm that solves the problem efficiently',
+    card9Row4: 'That attacker can be used as a part to build an algorithm that solves the RSA problem efficiently',
     card10Title: '"For every" and "there exists"',
     card10Body0: 'The diagram of the 16 operations deals only with the truth values of A and B. '
       + '"For every" (∀) and "there exists" (∃) lie outside it; this card goes one step beyond the diagram.',
