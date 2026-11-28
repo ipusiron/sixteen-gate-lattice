@@ -501,6 +501,10 @@
       }
     }
   }
+  // 分野を開いたときは、中の図を描き直す（閉じている間は幅が0で描けないため）
+  for (const genre of document.querySelectorAll('details.genre')) {
+    genre.addEventListener('toggle', () => { if (genre.open) fitFigures(true); });
+  }
   $('card8-go').addEventListener('click', () => {
     state.sel = ['implies', 'anotb'];
     state.crypto = false;

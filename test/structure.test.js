@@ -60,9 +60,30 @@ test('座学のカードは1〜20の通し番号。表と図の広いカード�
   const numbers = [...html.matchAll(/<h3><span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1]));
   assert.deepEqual(numbers, Array.from({ length: 20 }, (_, i) => i + 1));
   const cards = [...html.matchAll(/<article class="study-card( wide-card)?">\s*<h3><span class="no">(\d+)/g)];
-  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [8, 9, 10, 11, 12, 13, 17]);
+  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [6, 7, 8, 9, 14, 15, 16, 17]);
   // 文と表のキーは辞書にある
   for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) assert.ok(M.has(m[1]), m[1]);
+});
+
+// 分野ごとのアコーディオン：5つの <details>、最初はAだけ開く。見出しの枚数は中のカードの数と同じ
+const GENRES = [['a', 'genreA', [1, 2, 3, 4, 5]], ['b', 'genreB', [6, 7, 8, 9]], ['c', 'genreC', [10, 11, 12, 13]],
+  ['d', 'genreD', [14, 15, 16, 17]], ['e', 'genreE', [18, 19, 20]]];
+
+test('座学：5つの分野の <details> にカードを分け、最初は「16個の演算と図」だけ開く', () => {
+  const panel = html.slice(html.indexOf('<section id="panel-reference"'), html.indexOf('</section>', html.indexOf('<section id="panel-reference"')));
+  const pattern = /<details id="genre-([a-e])" class="genre"( open)?>\s*<summary class="genre-summary"><span data-i18n="(genre[A-E])"><\/span><\/summary>/g;
+  const details = [...panel.matchAll(pattern)];
+  assert.deepEqual(details.map((m) => [m[1], m[3]]), GENRES.map(([id, key]) => [id, key]));
+  assert.deepEqual(details.map((m) => Boolean(m[2])), [true, false, false, false, false]);
+  const parts = panel.split(/<details id="genre-/).slice(1);
+  GENRES.forEach(([id, key, nums], i) => {
+    assert.deepEqual([...parts[i].matchAll(/<span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1])), nums, id);
+    assert.ok(M.ja[key].endsWith(`（${nums.length}枚）`), M.ja[key]);
+    assert.ok(M.en[key].endsWith(`(${nums.length} cards)`), M.en[key]);
+  });
+  // 中の図は描き直す（閉じている間は幅が0）
+  const app = read('app.js');
+  assert.match(app, /addEventListener\('toggle', \(\) => \{ if \(genre\.open\) fitFigures\(true\); \}\)/);
 });
 
 test('ヘルプ：ダイアログの中に、できること・図の読み方・出典・関連ツールの順。フッターは注記と GitHub のリンクだけ', () => {

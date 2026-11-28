@@ -330,12 +330,30 @@ th { background: var(--bg); font-size: .875rem; }
 .cases-table tr.focus-row td { box-shadow: inset 0 2px 0 var(--pick), inset 0 -2px 0 var(--pick); }
 
 /* ===== タブ3：座学のカード ===== */
+/* 分野ごとのアコーディオン：見出しは押しやすい高さにし、開いた中にカードを並べる */
+.genres { display: grid; gap: .6rem; }
+.genre { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); min-width: 0; }
+.genre-summary {
+  display: list-item;
+  min-height: 44px;
+  padding: .6rem .8rem;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.genre[open] > .genre-summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.genre > .study-grid { padding: .7rem; }
+@media (max-width: 399px) {
+  .genre > .study-grid { padding: .5rem .4rem; }
+}
 .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: .8rem; }
 .study-card { padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-width: 0; }
 @media (max-width: 399px) {
   .study-card { padding: .7rem .6rem; }
 }
-/* カード8〜11は、表と図が広いので横いっぱいに1枚ずつ置く */
+/* 「論理学と証明」と「暗号とセキュリティ」のカードは、表と図が広いので横いっぱいに1枚ずつ置く */
 .study-card.wide-card { grid-column: 1 / -1; }
 .study-card h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--ink); }
 .study-card h3 .no { display: inline-block; min-width: 1.8rem; color: var(--accent); }

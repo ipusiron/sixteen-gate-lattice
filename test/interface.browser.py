@@ -11,8 +11,9 @@ English page no Japanese is left. Behavior: the diagram opens with AND selected;
 and gives the counts; a second press compares two (◆ on the AND and OR of the two); a third press starts again; pressing a selected
 operation removes it; the keyboard (Tab, Enter, Space) selects without scrolling the page; the switch colors the operations by degree;
 the Share button passes a link with sel and without lang (the clipboard, or a selected read-only box when that fails) and its
-status does not move the buttons; the rules tab gives the four results with the arrow along the lines or the arc; the card 8 button selects A→B and A∧¬B in the
-diagram. The page also opens from file://. Screenshots of each tab (Japanese, light, 1280 and 390 wide) are written to --output
+status does not move the buttons; the rules tab gives the four results with the arrow along the lines or the arc; the reference cards sit in five fields
+(only the first open; a press, Enter or Space opens and closes one, and the figures inside are drawn when it opens); the card 7 button
+selects A→B and A∧¬B in the diagram. The page also opens from file://. Screenshots of each tab (Japanese, light, 1280 and 390 wide) are written to --output
 (default: a new folder in the system temporary directory). Nothing is written inside the repository.
 """
 import argparse
@@ -162,6 +163,16 @@ def test_layout(browser, url, width, height, language, theme, name):
             if other != tab:
                 check(page.is_hidden(f"#panel-{other}"), (name, tab, other, "other panel hidden"))
         check(page.evaluate("location.hash") == "#" + tab, (name, tab, "hash"))
+        if tab == "reference":
+            # Only the first field is open at first; summaries are at least 44 px high. Open all of them before measuring
+            check(page.evaluate("[...document.querySelectorAll('details.genre')].map(d => d.open)") == [True, False, False, False, False],
+                  (name, "only the first field is open"))
+            heights = page.evaluate("[...document.querySelectorAll('.genre-summary')].map(s => s.getBoundingClientRect().height)")
+            check(min(heights) >= 44, (name, "summary height", heights))
+            page.evaluate("document.querySelectorAll('details.genre').forEach(d => { d.open = true; })")
+            page.wait_for_timeout(150)
+            check(page.evaluate("!!document.querySelector('#reduction-figure svg') && !!document.querySelector('#quant-figure svg')"),
+                  (name, "figures drawn when the fields open"))
         check(overflow(page) <= 0, (name, tab, "sideways scroll", overflow(page)))
         wide = page.evaluate(STICK_OUT, f"panel-{tab}")
         # the figure frame is widened into the padding of the panel below 600 px; it must stay inside the panel border
@@ -334,16 +345,21 @@ def test_rules(browser, url, name, width, height):
     # The selection of the diagram tab is kept apart
     page.click("#tab-diagram")
     check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["and"], (name, "tab 1 kept"))
-    # The card 8 button
+    # The card 7 button
     page.click("#tab-reference")
+    page.click("#genre-b > summary")
     page.click("#card8-go")
-    check(page.evaluate("location.hash") == "#diagram", (name, "card 8 goes to the diagram"))
-    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["implies", "anotb"], (name, "card 8"))
-    check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 8 writes the selection to the URL"))
+    check(page.evaluate("location.hash") == "#diagram", (name, "card 7 goes to the diagram"))
+    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["implies", "anotb"], (name, "card 7"))
+    check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 7 writes the selection to the URL"))
     tabs = page.evaluate("document.querySelector('.tabs').getBoundingClientRect().top")
-    check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 8 button", tabs))
-    # The reduction of card 11: text of 12 px or more, inside the card
+    check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 7 button", tabs))
+    # The reduction of card 16: drawn when its field is opened by a press, text of 12 px or more, inside the card
     page.click("#tab-reference")
+    check(not page.evaluate("document.getElementById('genre-d').open"), (name, "field D closed"))
+    page.click("#genre-d > summary")
+    page.wait_for_timeout(100)
+    check(page.evaluate("document.getElementById('genre-d').open"), (name, "field D opens"))
     sizes = page.evaluate("[...document.querySelectorAll('#reduction-figure text')].map(t => parseFloat(getComputedStyle(t).fontSize))")
     check(sizes and min(sizes) >= 12, (name, "reduction text size"))
     inside = page.evaluate("""() => { const c = document.querySelector('#reduction-figure').closest('.study-card').getBoundingClientRect();
@@ -426,6 +442,22 @@ def test_help(browser, url, name):
     check(page.evaluate("document.documentElement.lang") == "en", (name, "English"))
     check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["b", "and"], (name, "kept"))
     check(page.text_content("#theme-label") == "Light", (name, "theme label"))
+    # Fields open and close with the keyboard; the figure inside follows the language
+    page.click("#tab-reference")
+    page.focus("#genre-c > summary")
+    page.keyboard.press("Enter")
+    check(page.evaluate("document.getElementById('genre-c').open"), (name, "Enter opens a field"))
+    page.keyboard.press("Space")
+    check(not page.evaluate("document.getElementById('genre-c').open"), (name, "Space closes a field"))
+    page.focus("#genre-b > summary")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(100)
+    label = page.get_attribute("#quant-figure svg", "aria-label") or ""
+    check(label and not JAPANESE.search(label), (name, "figure drawn in English when the field opens", label))
+    page.click("#language")
+    page.wait_for_timeout(100)
+    label = page.get_attribute("#quant-figure svg", "aria-label") or ""
+    check(JAPANESE.search(label), (name, "figure redrawn in Japanese", label))
     assert_clean(page, errors, name)
     context.close()
 

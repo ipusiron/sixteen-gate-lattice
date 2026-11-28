@@ -82,7 +82,7 @@
     legendBalance: '帯＝つり合い（真になる場合が2/4の段）',
     cryptoCount: '半々に出る演算{bal}個（帯の段）、そのうちA×Bが要る演算{both}個',
     cryptoNote: '暗号の部品には、出力が半々に出て、しかもA×Bが要る演算が向いています。2入力の演算には、その両方を満たすものがありません。'
-      + 'そのため、3入力の多数決のように入力を増やした演算を使います。くわしくは座学のカード6にあります。',
+      + 'そのため、3入力の多数決のように入力を増やした演算を使います。くわしくは座学のカード14にあります。',
     cryptoHint: '暗号の部品（Sボックスなど）に使える演算はどれか、色分けで確かめられます。',
     resetButton: '選び直す',
     shareButton: '共有',
@@ -179,7 +179,12 @@
     'say.free.same': '真になる場合は変わりません。',
 
     // ===== タブ3：座学 =====
-    refLead: '16の演算の数え方と図の読み方から、証明の型と暗号の安全性の証明までを、カードにまとめました。',
+    refLead: 'カードを5つの分野に分けました。分野の見出しを押すと開き、もう一度押すと閉じます。',
+    genreA: '16個の演算と図（5枚）',
+    genreB: '論理学と証明（4枚）',
+    genreC: '回路・通信・データ（4枚）',
+    genreD: '暗号とセキュリティ（4枚）',
+    genreE: '生命科学と医学（3枚）',
     card1Title: '16個はどこから来るか',
     card1Body: 'AとBの真偽の組み合わせ（場合）は、TT・TF・FT・FFの4つです。演算は、この4つの場合それぞれで、答えを真にするか偽にするかを決めたものです。'
       + 'TTの演算結果が真か偽かの2通り、TFで2通り、FTで2通り、FFで2通りを選べるので、組み合わせは全部で2×2×2×2＝16通り\u200bになります。'
@@ -231,8 +236,8 @@
     card7Head2: 'NANDだけの式',
     card7Link: 'ニューロン1つでNANDは作れてもXORは作れないことを見るツール（Perceptron OTP Visualizer）',
     card7Game: 'NANDから順に部品を作り、最後はCPUまで組み立てるゲームもあります。2つのゲームの攻略記事は次のとおりです。',
-    card7NandGame: 'ミジンコによるNandGame攻略',
-    card7Turing: 'ミジンコによるTuring Complete攻略',
+    card7NandGame: 'ミジンコによる\u200bNandGame攻略',
+    card7Turing: 'ミジンコによる\u200bTuring Complete攻略',
     card8Title: '証明の3つの型',
     card8Body1: '同じ「AならばB」を示すやり方は3つあります。例：整数nについて「n²が偶数ならば、nは偶数」（A＝n²が偶数、B＝nは偶数）。',
     card8Head1: '型',
@@ -253,7 +258,7 @@
       + '背理法の行のA∧¬BはA→Bの否定で、図ではA→Bを180度回した位置にあります。',
     card8Button: '「図で見る」でA→BとA∧¬Bを選ぶ',
     card9Title: '暗号の安全性の証明は対偶で書く',
-    card9Body1: 'これはカード8の「対偶による証明」の型です。例として、RSA仮定に基づく暗号の安全性の証明を取り上げます。'
+    card9Body1: 'これはカード7の「対偶による証明」の型です。例として、RSA仮定に基づく暗号の安全性の証明を取り上げます。'
       + '示したいのは「A（RSA問題が効率よく解けない）ならば、B（その暗号は安全である）」です。'
       + 'Aそのものはまだ証明されていない仮定（証明されていないが、暗号学者には広く信じられている仮定。RSA仮定と呼ぶ）なので、示せるのは「Aを認めればBが成り立つ」という条件付きの安全性です。',
     card9Body2: '実際の証明では対偶を示します。「Bでない（その暗号を無視できない確率で破る、効率のよい攻撃者がいる）ならば、'
@@ -261,7 +266,7 @@
       + '攻撃者の中身はわからないので、攻撃者を入出力だけで呼び出す形でアルゴリズムを組みます。',
     card9Body3: '¬B→¬AはA→Bと同じ演算なので（カード4）、対偶を示せば元の主張を示したことになります。'
       + 'どの問題に帰着するかは方式で違い、RSA-OAEPはランダムオラクルモデルのもとでRSA問題に、Rabin暗号は素因数分解に帰着します。'
-      + '実際の証明は確率と計算量を含むので、真偽だけの図で示せるのは骨組みです。「どの攻撃者も」と「攻撃者がいる」の使い分けは、カード10で扱います。',
+      + '実際の証明は確率と計算量を含むので、真偽だけの図で示せるのは骨組みです。「どの攻撃者も」と「攻撃者がいる」の使い分けは、カード8で扱います。',
     card9Head1: '記号',
     card9Head2: '暗号の証明での意味',
     card9Row1: 'RSA問題が効率よく解けない（RSA仮定）',
@@ -274,14 +279,14 @@
       + '「どのアカウントも開ける1つのパスワードがある」（∃パスワード\u200b∀アカウント）は、マスターパスワードがあるという主張で、前の主張より強い主張です。',
     card10Body2: '否定すると、∀と∃が入れ替わります。「どの攻撃者も破れない」の否定は「破れる攻撃者がいる」（¬∀＝∃¬）、'
       + '「破れる攻撃者がいる」の否定は「どの攻撃者も破れない」（¬∃＝∀¬）です。',
-    card10Body3: 'カード9の対偶に当てはめます。B＝「どの効率のよい攻撃者も破れない」（∀）なので、¬B＝「破る攻撃者がいる」（∃）です。'
+    card10Body3: 'カード15の対偶に当てはめます。B＝「どの効率のよい攻撃者も破れない」（∀）なので、¬B＝「破る攻撃者がいる」（∃）です。'
       + 'A＝「どの効率のよいアルゴリズムも解けない」（∀）なので、¬A＝「解くアルゴリズムがある」（∃）です。対偶にすると、両側の∀が∃に入れ替わります。',
     card10Body4: '∀と∃の順番の違いは、帰着の強さの違いにもなります。暗号を破る攻撃者が3人いるとして、2つの形を図で比べます。',
     card10Body5: '左は「どの攻撃者についても、その攻撃者を使って問題を解く方法がある」という形（∀攻撃者∃解き方）です。'
       + '解き方は攻撃者ごとに作り直してかまいません。上のパスワードの例でいえば、アカウントごとに違うパスワードにあたります。',
     card10Body6: '右は「1つの組み立て方Rがあって、どの攻撃者を差し込んでも問題を解ける」という形（∃R∀攻撃者）です。'
       + 'Rは攻撃者の中身を見ず、問いを渡して答えを受け取るだけで使います。これをブラックボックスの帰着と呼びます。'
-      + 'マスターパスワードと同じで、右のほうが強い主張です。カード11のRも、どの素因数分解のアルゴリズムFを差し込んでも動くので、右の形です。',
+      + 'マスターパスワードと同じで、右のほうが強い主張です。カード16のRも、どの素因数分解のアルゴリズムFを差し込んでも動くので、右の形です。',
     card10Figure: '攻撃者ごとに別の解き方を用意する形と、1つの組み立て方Rがどの攻撃者にも使える形を並べた図',
     'q.left': '攻撃者ごとに別の解き方（∀∃）',
     'q.right': '1つのRがどの攻撃者にも使える（∃∀）',
@@ -301,7 +306,7 @@
     card10Row4c: '「解くアルゴリズムがある」の否定は「どのアルゴリズムも解けない」',
     card11Title: '帰着の例：素因数分解からRSA問題へ',
     card11Body1: 'RSA問題は、公開鍵(N, e)と暗号文cから、m^e≡c (mod N)となる平文mを求める問題です。'
-      + '「Nを素因数分解するアルゴリズムFがある」と仮定し、Fを部品として、RSA問題を解くアルゴリズムRを次のように組みます。',
+      + '「Nを素因数分解する\u200bアルゴリズムFがある」と仮定し、Fを部品として、RSA問題を解くアルゴリズムRを次のように組みます。',
     card11Figure: 'Fを部品にして、RSA問題を解くアルゴリズムRを組んだ図',
     'fig.r': 'R：RSA問題を解くアルゴリズム',
     'fig.f1': 'F：素因数分解を解く',
@@ -319,7 +324,8 @@
     card11Step4: 'm＝c^d mod Nを計算して出力する。',
     card11Body2: 'F以外の手順は効率のよい計算だけなので、Fが効率よく動けばRも効率よく動きます。'
       + 'RはFの中身を見ず、Nを渡してpとqを受け取るだけなので、素因数分解を解くどのアルゴリズムをFに差し込んでも動きます。'
-      + 'つまりRは「ある1つのRが、どのFにも使える」（∃R∀F）というカード10の右の形です。',
+      + 'Fを別の素因数分解のアルゴリズムに取り替えても、Rの手順は同じままで、作り直す必要はありません。'
+      + 'これは「任意」と「存在」のカード（カード8）の右の図と同じ形で、図の攻撃者の代わりにFを差し込んでいます。記号で書くと∃R∀Fです。',
     card11Head1: '区分',
     card11Head2: '内容',
     card11Row1a: 'この帰着が示すこと',
@@ -328,7 +334,7 @@
     card11Row2b: '素因数分解が難しいなら、RSA問題も難しい（RSA問題が素因数分解と同じ難しさかは、わかっていない）',
     card11Body3: 'そのため、RSA仮定（RSA問題が難しいという仮定）は、素因数分解が難しいという仮定より強い仮定です。'
       + 'RSA問題を解く方法が見つかっても、それで秘密鍵dが求まるかはわかりません。暗号の安全性を素因数分解の難しさに帰着できる方式には、Rabin暗号があります。',
-    card11Body4: 'カード9の形に当てはめると、A＝「RSA問題が難しい」、B＝「素因数分解が難しい」で、ここで示したのはA→Bです。'
+    card11Body4: 'カード15の形に当てはめると、A＝「RSA問題が難しい」、B＝「素因数分解が難しい」で、ここで示したのはA→Bです。'
       + '素因数分解はBの側にあるので、「素因数分解が難しいならRSA問題も難しい」とは逆の主張です。',
     cardLogicTitle: 'トートロジー、ド・モルガン、推移',
     cardLogicBody1: 'どんな場合でも真になる式をトートロジー（恒真式）、どんな場合でも偽になる式を矛盾と呼びます。'
@@ -361,7 +367,7 @@
     cardLawSmall: '小さい区切り',
     cardCircuitTitle: '回路ではNANDとNORが基本の部品',
     cardCircuitBody1: '集積回路で広く使われるCMOSでは、NANDのゲートはトランジスター4個で作れます。ANDは、NANDのあとに否定（トランジスター2個）を付けて作るので6個になります。NORも4個で作れます。'
-      + 'そのため回路では、ANDやORよりもNANDやNORが基本の部品になります。カード7のとおり、NANDだけでどの演算も作れることも、この使い方を支えています。',
+      + 'そのため回路では、ANDやORよりもNANDやNORが基本の部品になります。カード10のとおり、NANDだけでどの演算も作れることも、この使い方を支えています。',
     cardCircuitBody2: '1桁の2進数を足す半加算器は、和がXOR、桁上がりがANDです。1＋1＝10（2進数）では、和の桁が1⊕1＝0、桁上がりが1∧1＝1になります。半加算器は、NAND5個でも組めます。',
     cardCircuitBody3: '「図で見る」でXORとANDを選ぶと、両方を満たす演算は常に偽です。和と桁上がりが同時に1になることはない、ということが図から読めます。'
       + 'どちらかを満たす演算はORなので、和か桁上がりのどちらかが1になるのは、AかBの少なくとも一方が1のときです。',
@@ -374,7 +380,7 @@
     cardCommBody3: 'XORには、同じ値をもう一度XORすると元に戻る性質があります（A⊕K⊕K＝A）。'
       + 'ワンタイムパッドでは、平文1010と鍵0110のXORで暗号文1100を作り、暗号文に同じ鍵0110をXORすると平文1010に戻ります。暗号化と復号が同じ演算です。',
     cardCommBody4: '図では、XORは真ん中の段（2/4）にあり、出力が半々に出ます。鍵のビットが0と1を半々の確率でとるなら、暗号文のビットも平文によらず半々になります。'
-      + 'ただしXORは1次式なので、カード6のとおり、それだけでは暗号の部品として足りません。ワンタイムパッドは、鍵を一度しか使わないことで安全性を保っています。',
+      + 'ただしXORは1次式なので、カード14のとおり、それだけでは暗号の部品として足りません。ワンタイムパッドは、鍵を一度しか使わないことで安全性を保っています。',
     cardSetTitle: 'ベン図の塗り方とSQLのWHERE',
     cardSetBody1: 'ベン図は、Aだけ・Bだけ・両方・どちらでもない、の4つの領域に分かれます。各領域を塗るか塗らないかで2×2×2×2＝16通りになり、16の演算にそのまま対応します。'
       + '「図で見る」で演算を選ぶと、詳しい欄にそのベン図が出ます。',
@@ -406,7 +412,7 @@
       + 'おおまかに言うと、このまとまりは、ラクトースがあって、グルコース（ブドウ糖）がないときに強く働きます。',
     cardBioBody2: 'ラクトースがないときは、抑える役のたんぱく質（リプレッサー）が遺伝子の読み出しを止めるので、ほとんど作られません。グルコースがあるときは、ラクトースがあっても働きは弱くなります。'
       + 'A＝ラクトースがある、B＝グルコースがあるとすると、強く働く条件はおおまかにA∧¬Bです。',
-    cardBioBody3: '図では、A∧¬Bは下から2段目（1/4）にあり、A→Bを180度回した位置です（カード8の背理法の行と同じ演算）。'
+    cardBioBody3: '図では、A∧¬Bは下から2段目（1/4）にあり、A→Bを180度回した位置です（カード7の背理法の行と同じ演算）。'
       + '遺伝子どうしが互いのスイッチを入れたり切ったりする様子を、真偽の組み合わせで表す考え方をブール・ネットワークと呼びます。実際の細胞では量が連続して変わるので、真偽で表すのはおおまかな見取り図です。',
     cardChemTitle: '光で読み出す分子のANDゲート',
     cardChemBody1: '1993年、A. P. de Silvaらは、2種類のイオンがそろったときだけ強い蛍光を出す分子をNatureで報告しました。'
@@ -536,7 +542,7 @@
     legendBalance: 'Band = balanced (the row that is true in 2 of 4 cases)',
     cryptoCount: '{bal} balanced operations (the band), {both} of them need A×B',
     cryptoNote: 'Cipher components need operations that are balanced and also need A×B. No two-input operation has both. '
-      + 'Ciphers therefore use operations with more inputs, such as the three-input majority. Card 6 in Reference explains more.',
+      + 'Ciphers therefore use operations with more inputs, such as the three-input majority. Card 14 in Reference explains more.',
     cryptoHint: 'The colors show which operations could serve in a cipher component such as an S-box.',
     resetButton: 'Clear',
     shareButton: 'Share',
@@ -635,7 +641,12 @@
     'say.free.neither': 'The cases that are true changed places.',
     'say.free.same': 'The cases that are true do not change.',
 
-    refLead: 'Cards on how to count the 16 operations and read the diagram, up to the types of proof and the security proofs of ciphers.',
+    refLead: 'The cards are grouped into five fields. Press the heading of a field to open it, and press it again to close it.',
+    genreA: 'The 16 operations and the diagram (5 cards)',
+    genreB: 'Logic and proof (4 cards)',
+    genreC: 'Circuits, communication and data (4 cards)',
+    genreD: 'Cryptography and security (4 cards)',
+    genreE: 'Life sciences and medicine (3 cards)',
     card1Title: 'Where the 16 come from',
     card1Body: 'The truth values of A and B make four combinations (cases): TT, TF, FT and FF. '
       + 'An operation decides whether the answer is true or false in each of the four cases. '
@@ -715,7 +726,7 @@
       + 'A∧¬B in the row of proof by contradiction is the negation of A→B: in the diagram it is where A→B lands when turned 180 degrees.',
     card8Button: 'Select A→B and A∧¬B in Diagram',
     card9Title: 'Security proofs of ciphers use the contrapositive',
-    card9Body1: 'This is the type "proof by contrapositive" of card 8. As an example, take the security proof of a cipher based on the RSA assumption. '
+    card9Body1: 'This is the type "proof by contrapositive" of card 7. As an example, take the security proof of a cipher based on the RSA assumption. '
       + 'What we want to show is "if A (the RSA problem cannot be solved efficiently), then B (the cipher is secure)". '
       + 'A itself is an assumption that has not been proven yet (unproven, but widely believed by cryptographers; it is called the RSA assumption), '
       + 'so what can be shown is conditional security: "B holds if A is granted".',
@@ -725,7 +736,7 @@
     card9Body3: '¬B→¬A is the same operation as A→B (card 4), so showing the contrapositive shows the original claim. '
       + 'Which problem a cipher reduces to depends on the scheme: RSA-OAEP reduces to the RSA problem in the random oracle model, '
       + 'and the Rabin cipher reduces to factoring. Real proofs involve probability and computation time, '
-      + 'so a diagram of truth values shows only the skeleton. Card 10 covers where "every attacker" and "there is an attacker" belong.',
+      + 'so a diagram of truth values shows only the skeleton. Card 8 covers where "every attacker" and "there is an attacker" belong.',
     card9Head1: 'Symbol',
     card9Head2: 'Meaning in a security proof',
     card9Row1: 'The RSA problem cannot be solved efficiently (the RSA assumption)',
@@ -740,7 +751,7 @@
       + 'claims a master password, and is the stronger claim.',
     card10Body2: 'Negation swaps ∀ and ∃. The negation of "no attacker can break it" is "some attacker can break it" (¬∀ = ∃¬), '
       + 'and the negation of "some attacker can break it" is "no attacker can break it" (¬∃ = ∀¬).',
-    card10Body3: 'Apply this to the contrapositive of card 9. B = "no efficient attacker can break it" (∀), so ¬B = "there is an attacker that breaks it" (∃). '
+    card10Body3: 'Apply this to the contrapositive of card 15. B = "no efficient attacker can break it" (∀), so ¬B = "there is an attacker that breaks it" (∃). '
       + 'A = "no efficient algorithm can solve it" (∀), so ¬A = "there is an algorithm that solves it" (∃). '
       + 'Taking the contrapositive turns ∀ into ∃ on both sides.',
     card10Body4: 'The order of ∀ and ∃ also makes reductions stronger or weaker. Suppose three attackers break the cipher; the figure compares the two forms.',
@@ -748,7 +759,7 @@
       + 'The solver may be built anew for each attacker. In the password example above, this is a different password for each account.',
     card10Body6: 'On the right: "there is one construction R that solves the problem whichever attacker is plugged in" (∃R ∀ attacker). '
       + 'R does not look inside the attacker; it only hands over questions and takes the answers. This is called a black-box reduction. '
-      + 'Like a master password, the right side is the stronger claim. R in card 11 works whichever factoring algorithm F is plugged in, so it has the right-hand form.',
+      + 'Like a master password, the right side is the stronger claim. R in card 16 works whichever factoring algorithm F is plugged in, so it has the right-hand form.',
     card10Figure: 'A figure comparing a separate solver for each attacker with one construction R that works for every attacker',
     'q.left': 'A separate solver for each attacker (∀∃)',
     'q.right': 'One R works for every attacker (∃∀)',
@@ -786,7 +797,9 @@
     card11Step4: 'Compute m = c^d mod N and output it.',
     card11Body2: 'Apart from F, every step is an efficient computation, so if F runs efficiently, so does R. '
       + 'R does not look inside F; it only gives N and receives p and q, so it works whichever factoring algorithm is plugged in as F. '
-      + 'R therefore has the right-hand form of card 10: "one R works for every F" (∃R ∀F).',
+      + 'Even if F is replaced with another factoring algorithm, the steps of R stay the same and R need not be rebuilt. '
+      + 'This is the same form as the right-hand figure in the card on "for every" and "there exists" (card 8), with F plugged in where the attacker was. '
+      + 'In symbols, ∃R ∀F.',
     card11Head1: 'Point',
     card11Head2: 'Content',
     card11Row1a: 'What this reduction shows',
@@ -795,7 +808,7 @@
     card11Row2b: 'If factoring is hard, the RSA problem is hard too (it is not known whether the RSA problem is as hard as factoring)',
     card11Body3: 'So the RSA assumption (that the RSA problem is hard) is a stronger assumption than the assumption that factoring is hard. '
       + 'Even a way to solve the RSA problem is not known to give the secret key d. The Rabin cipher is a scheme whose security reduces to the hardness of factoring.',
-    card11Body4: 'In the form of card 9, A = "the RSA problem is hard" and B = "factoring is hard", and what was shown is A→B. '
+    card11Body4: 'In the form of card 15, A = "the RSA problem is hard" and B = "factoring is hard", and what was shown is A→B. '
       + 'Factoring is on the side of B, so this is the opposite of "if factoring is hard, the RSA problem is hard too".',
     cardLogicTitle: 'Tautology, De Morgan and chaining',
     cardLogicBody1: 'A formula that is true in every case is a tautology, and one that is false in every case is a contradiction. '
@@ -822,7 +835,7 @@
     cardLawBody3: 'Japanese statutes distinguish two words for choosing, matawa and moshikuwa, and two for joining, oyobi and narabini. '
       + 'When choices are nested, matawa marks the larger grouping and moshikuwa the smaller; when items are joined in layers, '
       + 'oyobi marks the smaller grouping and narabini the larger. '
-      + 'So "A moshikuwa B matawa C" reads "(A or B) or C", and "A oyobi B narabini C" reads "(A and B) and C".',
+      + 'So "A moshikuwa B matawa C" reads as (A or B) or C, and "A oyobi B narabini C" reads as (A and B) and C.',
     cardLawBody4: 'Matawa in a statute is read as OR, which includes the case where both apply. '
       + 'In the diagram, matawa and moshikuwa are OR, and oyobi and narabini are AND.',
     cardLawHead1: 'Word',
@@ -840,7 +853,7 @@
     cardCircuitBody1: 'In CMOS, the technology most integrated circuits use, a NAND gate takes four transistors. '
       + 'AND is a NAND followed by a NOT (two more transistors), so it takes six. NOR also takes four. '
       + 'This is why NAND and NOR, rather than AND and OR, are the basic parts of circuits. '
-      + 'That NAND alone can build every operation (card 7) supports this as well.',
+      + 'That NAND alone can build every operation (card 10) supports this as well.',
     cardCircuitBody2: 'A half adder, which adds two one-digit binary numbers, gives the sum by XOR and the carry by AND. '
       + 'For 1 + 1 = 10 (binary), the sum digit is 1⊕1 = 0 and the carry is 1∧1 = 1. '
       + 'A half adder can also be built from five NANDs.',
@@ -861,7 +874,7 @@
       + 'Encryption and decryption are the same operation.',
     cardCommBody4: 'In the diagram, XOR is in the middle row (2/4), so its output is balanced. '
       + 'If each key bit is 0 or 1 with equal probability, each ciphertext bit is too, whatever the plaintext. '
-      + 'XOR is of degree 1, though, so as card 6 explains, it is not enough on its own as a cipher component. '
+      + 'XOR is of degree 1, though, so as card 14 explains, it is not enough on its own as a cipher component. '
       + 'The one-time pad stays secure by never using a key twice.',
     cardSetTitle: 'Shading Venn diagrams and SQL WHERE',
     cardSetBody1: 'A Venn diagram has four regions: A only, B only, both, and neither. '
@@ -903,7 +916,7 @@
       + 'With glucose present, activity stays weak even if lactose is there. '
       + 'With A = lactose is present and B = glucose is present, the condition for strong activity is roughly A∧¬B.',
     cardBioBody3: 'In the diagram, A∧¬B is in the second row from the bottom (1/4), '
-      + 'where A→B lands when the diagram is turned 180 degrees (the same operation as in the row for proof by contradiction on card 8). '
+      + 'where A→B lands when the diagram is turned 180 degrees (the same operation as in the row for proof by contradiction on card 7). '
       + 'Describing genes that switch one another on and off with combinations of true and false is called a Boolean network. '
       + 'In real cells the amounts change continuously, so true and false give only a rough sketch.',
     cardChemTitle: 'A molecular AND gate read out by light',
@@ -962,7 +975,7 @@
     source4: 'O. Reingold, L. Trevisan and S. Vadhan, "Notions of Reducibility between Cryptographic Primitives", TCC 2004 (kinds of reduction)',
     source5: 'D. Boneh and R. Venkatesan, "Breaking RSA May Not Be Equivalent to Factoring", EUROCRYPT 1998',
     source6: 'A. P. de Silva, H. Q. N. Gunaratne and C. P. '
-      + 'McCoy, "A molecular photoionic AND gate based on fluorescent signalling", Nature 364, 42–44, 1993',
+      + 'McCoy, "A molecular photoionic AND gate based on fluorescent signalling", Nature 364, 42–\u206044, 1993',
     relatedHeading: 'Related tools',
     related1: 'OTP Animation (a one-time pad encrypting with XOR)',
     related2: 'Perceptron OTP Visualizer (one neuron can make NAND but not XOR)',

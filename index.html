@@ -142,279 +142,304 @@
       <!-- 座学 -->
       <section id="panel-reference" class="panel" role="tabpanel" aria-labelledby="tab-reference" hidden>
         <h2 data-i18n="tabReference">座学</h2>
-        <p class="lead" data-i18n="refLead">16の演算の数え方と図の読み方から、証明の型と暗号の安全性の証明までを、カードにまとめました。</p>
-        <div class="study-grid">
-          <article class="study-card">
-            <h3><span class="no">1</span><span data-i18n="card1Title">16個はどこから来るか</span></h3>
-            <p data-i18n="card1Body"></p>
-            <table>
-              <thead><tr><th scope="col" data-i18n="card1Head1"></th><th scope="col" data-i18n="card1Head2"></th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>4/4</td><td>1</td></tr>
-                <tr><td>3/4</td><td>4</td></tr>
-                <tr><td>2/4</td><td>6</td></tr>
-                <tr><td>1/4</td><td>4</td></tr>
-                <tr><td>0/4</td><td>1</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">2</span><span data-i18n="card2Title">図の読み方</span></h3>
-            <p data-i18n="card2Body1"></p>
-            <p data-i18n="card2Body2"></p>
-            <table>
-              <thead><tr><th scope="col" data-i18n="card2Head1"></th><th scope="col" data-i18n="card2Head2"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="card2Row1a"></td><td data-i18n="card2Row1b"></td></tr>
-                <tr><td data-i18n="card2Row2a"></td><td data-i18n="card2Row2b"></td></tr>
-                <tr><td data-i18n="card2Row3a"></td><td data-i18n="card2Row3b"></td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">3</span><span data-i18n="card3Title">2つのANDとOR</span></h3>
-            <p data-i18n="card3Body"></p>
-            <table>
-              <thead><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">X∧Y</th><th scope="col">X∨Y</th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>A</td><td>B</td><td>AND</td><td>OR</td></tr>
-                <tr><td>A→B</td><td>B→A</td><td>XNOR</td><td data-i18n="label.true"></td></tr>
-                <tr><td>B</td><td>OR</td><td>B</td><td>OR</td></tr>
-                <tr><td>A</td><td>¬A</td><td data-i18n="label.false"></td><td data-i18n="label.true"></td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">4</span><span data-i18n="card4Title">「AならばB」</span></h3>
-            <p data-i18n="card4Body1"></p>
-            <p data-i18n="card4Body2"></p>
-            <table>
-              <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A→B</th><th scope="col">B→A</th><th scope="col">¬B→¬A</th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
-                <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
-                <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
-                <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">5</span><span data-i18n="card5Title">否定と双対</span></h3>
-            <p data-i18n="card5Body1"></p>
-            <p data-i18n="card5Body2"></p>
-            <table>
-              <thead><tr><th scope="col" data-i18n="card5Head1"></th><th scope="col" data-i18n="card5Head2"></th><th scope="col" data-i18n="card5Head3"></th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>AND</td><td>NAND</td><td>OR</td></tr>
-                <tr><td>OR</td><td>NOR</td><td>AND</td></tr>
-                <tr><td>XOR</td><td>XNOR</td><td>XNOR</td></tr>
-                <tr><td>A→B</td><td>A∧¬B</td><td>¬A∧B</td></tr>
-                <tr><td>A</td><td>¬A</td><td>A</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">6</span><span data-i18n="card6Title">暗号の部品に求める性質</span></h3>
-            <p data-i18n="card6Body1"></p>
-            <p data-i18n="card6Body2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="card6Head1"></th><th scope="col" data-i18n="card6Head2"></th><th scope="col" data-i18n="card6Head3"></th><th scope="col" data-i18n="card6Head4"></th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>AND</td><td>AB</td><td>2</td><td data-i18n="no"></td></tr>
-                <tr><td>OR</td><td>A⊕B⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
-                <tr><td>NAND</td><td>1⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
-                <tr><td>XOR</td><td>A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
-                <tr><td>XNOR</td><td>1⊕A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
-                <tr><td>A</td><td>A</td><td>1</td><td data-i18n="yes"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="card6Body3"></p>
-            <p class="card-link"><a href="https://ipusiron.github.io/otp-animation/" target="_blank" rel="noopener noreferrer" data-i18n="card6Link">OTP Animation</a></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">7</span><span data-i18n="card7Title">NANDだけで全部作れる</span></h3>
-            <p data-i18n="card7Body"></p>
-            <table>
-              <thead><tr><th scope="col" data-i18n="card7Head1"></th><th scope="col" data-i18n="card7Head2"></th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>¬A</td><td>A NAND A</td></tr>
-                <tr><td>A∧B</td><td>(A NAND B) NAND (A NAND B)</td></tr>
-                <tr><td>A∨B</td><td>(A NAND A) NAND (B NAND B)</td></tr>
-              </tbody>
-            </table>
-            <p class="card-link"><a href="https://ipusiron.github.io/perceptron-otp-visualizer/" target="_blank" rel="noopener noreferrer" data-i18n="card7Link">Perceptron OTP Visualizer</a></p>
-            <p data-i18n="card7Game"></p>
-            <ul class="card-links">
-              <li><a href="https://akademeia.info/?page_id=33404" target="_blank" rel="noopener noreferrer" data-i18n="card7NandGame">NandGame</a></li>
-              <li><a href="https://akademeia.info/?page_id=32179" target="_blank" rel="noopener noreferrer" data-i18n="card7Turing">Turing Complete</a></li>
-            </ul>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">8</span><span data-i18n="card8Title">証明の3つの型</span></h3>
-            <p data-i18n="card8Body1"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="card8Head1"></th><th scope="col" data-i18n="card8Head2"></th><th scope="col" data-i18n="card8Head3"></th><th scope="col" data-i18n="card8Head4"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="card8Row1a"></td><td class="mono">A</td><td class="mono">B</td><td class="mono">A→B</td></tr>
-                <tr><td data-i18n="card8Row2a"></td><td class="mono">¬B</td><td class="mono">¬A</td><td data-i18n="card8Row2d"></td></tr>
-                <tr><td data-i18n="card8Row3a"></td><td data-i18n="card8Row3b"></td><td data-i18n="card8Row3c"></td><td data-i18n="card8Row3d"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="card8Body2"></p>
-            <p data-i18n="card8Body3"></p>
-            <p class="card-action"><button id="card8-go" type="button" data-i18n="card8Button">「図で見る」でA→BとA∧¬Bを選ぶ</button></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">9</span><span data-i18n="card9Title">暗号の安全性の証明は対偶で書く</span></h3>
-            <p data-i18n="card9Body1"></p>
-            <p data-i18n="card9Body2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="card9Head1"></th><th scope="col" data-i18n="card9Head2"></th></tr></thead>
-              <tbody>
-                <tr><td class="mono">A</td><td data-i18n="card9Row1"></td></tr>
-                <tr><td class="mono">B</td><td data-i18n="card9Row2"></td></tr>
-                <tr><td class="mono">¬B</td><td data-i18n="card9Row3"></td></tr>
-                <tr><td class="mono">¬A</td><td data-i18n="card9Row4"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="card9Body3"></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">10</span><span data-i18n="card10Title">「任意」と「存在」</span></h3>
-            <p data-i18n="card10Body0"></p>
-            <p data-i18n="card10Body1"></p>
-            <p data-i18n="card10Body2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="card10Head1"></th><th scope="col" data-i18n="card10Head2"></th><th scope="col" data-i18n="card10Head3"></th></tr></thead>
-              <tbody>
-                <tr><td class="mono nowrap">∀∃</td><td data-i18n="card10Row1b"></td><td data-i18n="card10Row1c"></td></tr>
-                <tr><td class="mono nowrap">∃∀</td><td data-i18n="card10Row2b"></td><td data-i18n="card10Row2c"></td></tr>
-                <tr><td class="mono nowrap">¬∀ = ∃¬</td><td data-i18n="card10Row3b"></td><td data-i18n="card10Row3c"></td></tr>
-                <tr><td class="mono nowrap">¬∃ = ∀¬</td><td data-i18n="card10Row4b"></td><td data-i18n="card10Row4c"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="card10Body3"></p>
-            <p data-i18n="card10Body4"></p>
-            <div id="quant-figure" class="reduction-box"></div>
-            <p data-i18n="card10Body5"></p>
-            <p data-i18n="card10Body6"></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">11</span><span data-i18n="card11Title">帰着の例：素因数分解からRSA問題へ</span></h3>
-            <p data-i18n="card11Body1"></p>
-            <div id="reduction-figure" class="reduction-box"></div>
-            <p class="source-line" data-i18n="card11Source"></p>
-            <ol class="steps">
-              <li data-i18n="card11Step1"></li>
-              <li data-i18n="card11Step2"></li>
-              <li data-i18n="card11Step3"></li>
-              <li data-i18n="card11Step4"></li>
-            </ol>
-            <p data-i18n="card11Body2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="card11Head1"></th><th scope="col" data-i18n="card11Head2"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="card11Row1a"></td><td data-i18n="card11Row1b"></td></tr>
-                <tr><td data-i18n="card11Row2a"></td><td data-i18n="card11Row2b"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="card11Body3"></p>
-            <p data-i18n="card11Body4"></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">12</span><span data-i18n="cardLogicTitle"></span></h3>
-            <p data-i18n="cardLogicBody1"></p>
-            <p data-i18n="cardLogicBody2"></p>
-            <p data-i18n="cardLogicBody3"></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">13</span><span data-i18n="cardLawTitle"></span></h3>
-            <p data-i18n="cardLawBody1"></p>
-            <p data-i18n="cardLawBody2"></p>
-            <p data-i18n="cardLawBody3"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="cardLawHead1"></th><th scope="col" data-i18n="cardLawHead2"></th><th scope="col" data-i18n="cardLawHead3"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="cardLawRow1a"></td><td data-i18n="cardLawChoose"></td><td data-i18n="cardLawLarge"></td></tr>
-                <tr><td data-i18n="cardLawRow2a"></td><td data-i18n="cardLawChoose"></td><td data-i18n="cardLawSmall"></td></tr>
-                <tr><td data-i18n="cardLawRow3a"></td><td data-i18n="cardLawJoin"></td><td data-i18n="cardLawSmall"></td></tr>
-                <tr><td data-i18n="cardLawRow4a"></td><td data-i18n="cardLawJoin"></td><td data-i18n="cardLawLarge"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="cardLawBody4"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">14</span><span data-i18n="cardCircuitTitle"></span></h3>
-            <p data-i18n="cardCircuitBody1"></p>
-            <p data-i18n="cardCircuitBody2"></p>
-            <table>
-              <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col" data-i18n="cardCircuitHead3"></th><th scope="col" data-i18n="cardCircuitHead4"></th></tr></thead>
-              <tbody class="mono-cells">
-                <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
-                <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-                <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-                <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="cardCircuitBody3"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">15</span><span data-i18n="cardCommTitle"></span></h3>
-            <p data-i18n="cardCommBody1"></p>
-            <p data-i18n="cardCommBody2"></p>
-            <p data-i18n="cardCommBody3"></p>
-            <p data-i18n="cardCommBody4"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">16</span><span data-i18n="cardSetTitle"></span></h3>
-            <p data-i18n="cardSetBody1"></p>
-            <p data-i18n="cardSetBody2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="cardSetHead1"></th><th scope="col" data-i18n="cardSetHead2"></th><th scope="col" data-i18n="cardSetHead3"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="cardSetRow1a"></td><td class="mono">AND</td><td data-i18n="cardSetRow1c"></td></tr>
-                <tr><td data-i18n="cardSetRow2a"></td><td class="mono">OR</td><td data-i18n="cardSetRow2c"></td></tr>
-                <tr><td data-i18n="cardSetRow3a"></td><td class="mono">A∧¬B</td><td data-i18n="cardSetRow3c"></td></tr>
-                <tr><td data-i18n="cardSetRow4a"></td><td class="mono">XOR</td><td data-i18n="cardSetRow4c"></td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="cardSetBody3"></p>
-            <p data-i18n="cardSetBody4"></p>
-          </article>
-          <article class="study-card wide-card">
-            <h3><span class="no">17</span><span data-i18n="cardSecTitle"></span></h3>
-            <p data-i18n="cardSecBody1"></p>
-            <p data-i18n="cardSecBody2"></p>
-            <p data-i18n="cardSecBody3"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">18</span><span data-i18n="cardBioTitle"></span></h3>
-            <p data-i18n="cardBioBody1"></p>
-            <p data-i18n="cardBioBody2"></p>
-            <p data-i18n="cardBioBody3"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">19</span><span data-i18n="cardChemTitle"></span></h3>
-            <p data-i18n="cardChemBody1"></p>
-            <p data-i18n="cardChemBody2"></p>
-            <p data-i18n="cardChemBody3"></p>
-            <p class="source-line" data-i18n="source6"></p>
-          </article>
-          <article class="study-card">
-            <h3><span class="no">20</span><span data-i18n="cardMedTitle"></span></h3>
-            <p data-i18n="cardMedBody1"></p>
-            <p data-i18n="cardMedBody2"></p>
-            <table class="stack-table">
-              <thead><tr><th scope="col" data-i18n="cardMedHead1"></th><th scope="col" data-i18n="cardMedHead2"></th><th scope="col" data-i18n="cardMedHead3"></th></tr></thead>
-              <tbody>
-                <tr><td data-i18n="cardMedRow1"></td><td class="mono">90%</td><td class="mono">90%</td></tr>
-                <tr><td data-i18n="cardMedRow2"></td><td class="mono">80%</td><td class="mono">95%</td></tr>
-                <tr><td data-i18n="cardMedRow3"></td><td class="mono">72%</td><td class="mono">99.5%</td></tr>
-                <tr><td data-i18n="cardMedRow4"></td><td class="mono">98%</td><td class="mono">85.5%</td></tr>
-              </tbody>
-            </table>
-            <p data-i18n="cardMedBody3"></p>
-          </article>
+        <p class="lead" data-i18n="refLead">カードを5つの分野に分けました。分野の見出しを押すと開き、もう一度押すと閉じます。</p>
+        <div class="genres">
+        <details id="genre-a" class="genre" open>
+          <summary class="genre-summary"><span data-i18n="genreA"></span></summary>
+          <div class="study-grid">
+            <article class="study-card">
+              <h3><span class="no">1</span><span data-i18n="card1Title">16個はどこから来るか</span></h3>
+              <p data-i18n="card1Body"></p>
+              <table>
+                <thead><tr><th scope="col" data-i18n="card1Head1"></th><th scope="col" data-i18n="card1Head2"></th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>4/4</td><td>1</td></tr>
+                  <tr><td>3/4</td><td>4</td></tr>
+                  <tr><td>2/4</td><td>6</td></tr>
+                  <tr><td>1/4</td><td>4</td></tr>
+                  <tr><td>0/4</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">2</span><span data-i18n="card2Title">図の読み方</span></h3>
+              <p data-i18n="card2Body1"></p>
+              <p data-i18n="card2Body2"></p>
+              <table>
+                <thead><tr><th scope="col" data-i18n="card2Head1"></th><th scope="col" data-i18n="card2Head2"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="card2Row1a"></td><td data-i18n="card2Row1b"></td></tr>
+                  <tr><td data-i18n="card2Row2a"></td><td data-i18n="card2Row2b"></td></tr>
+                  <tr><td data-i18n="card2Row3a"></td><td data-i18n="card2Row3b"></td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">3</span><span data-i18n="card3Title">2つのANDとOR</span></h3>
+              <p data-i18n="card3Body"></p>
+              <table>
+                <thead><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">X∧Y</th><th scope="col">X∨Y</th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>A</td><td>B</td><td>AND</td><td>OR</td></tr>
+                  <tr><td>A→B</td><td>B→A</td><td>XNOR</td><td data-i18n="label.true"></td></tr>
+                  <tr><td>B</td><td>OR</td><td>B</td><td>OR</td></tr>
+                  <tr><td>A</td><td>¬A</td><td data-i18n="label.false"></td><td data-i18n="label.true"></td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">4</span><span data-i18n="card4Title">「AならばB」</span></h3>
+              <p data-i18n="card4Body1"></p>
+              <p data-i18n="card4Body2"></p>
+              <table>
+                <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A→B</th><th scope="col">B→A</th><th scope="col">¬B→¬A</th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+                  <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+                  <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+                  <tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+                </tbody>
+              </table>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">5</span><span data-i18n="card5Title">否定と双対</span></h3>
+              <p data-i18n="card5Body1"></p>
+              <p data-i18n="card5Body2"></p>
+              <table>
+                <thead><tr><th scope="col" data-i18n="card5Head1"></th><th scope="col" data-i18n="card5Head2"></th><th scope="col" data-i18n="card5Head3"></th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>AND</td><td>NAND</td><td>OR</td></tr>
+                  <tr><td>OR</td><td>NOR</td><td>AND</td></tr>
+                  <tr><td>XOR</td><td>XNOR</td><td>XNOR</td></tr>
+                  <tr><td>A→B</td><td>A∧¬B</td><td>¬A∧B</td></tr>
+                  <tr><td>A</td><td>¬A</td><td>A</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </details>
+        <details id="genre-b" class="genre">
+          <summary class="genre-summary"><span data-i18n="genreB"></span></summary>
+          <div class="study-grid">
+            <article class="study-card wide-card">
+              <h3><span class="no">6</span><span data-i18n="cardLogicTitle"></span></h3>
+              <p data-i18n="cardLogicBody1"></p>
+              <p data-i18n="cardLogicBody2"></p>
+              <p data-i18n="cardLogicBody3"></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">7</span><span data-i18n="card8Title">証明の3つの型</span></h3>
+              <p data-i18n="card8Body1"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="card8Head1"></th><th scope="col" data-i18n="card8Head2"></th><th scope="col" data-i18n="card8Head3"></th><th scope="col" data-i18n="card8Head4"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="card8Row1a"></td><td class="mono">A</td><td class="mono">B</td><td class="mono">A→B</td></tr>
+                  <tr><td data-i18n="card8Row2a"></td><td class="mono">¬B</td><td class="mono">¬A</td><td data-i18n="card8Row2d"></td></tr>
+                  <tr><td data-i18n="card8Row3a"></td><td data-i18n="card8Row3b"></td><td data-i18n="card8Row3c"></td><td data-i18n="card8Row3d"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="card8Body2"></p>
+              <p data-i18n="card8Body3"></p>
+              <p class="card-action"><button id="card8-go" type="button" data-i18n="card8Button">「図で見る」でA→BとA∧¬Bを選ぶ</button></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">8</span><span data-i18n="card10Title">「任意」と「存在」</span></h3>
+              <p data-i18n="card10Body0"></p>
+              <p data-i18n="card10Body1"></p>
+              <p data-i18n="card10Body2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="card10Head1"></th><th scope="col" data-i18n="card10Head2"></th><th scope="col" data-i18n="card10Head3"></th></tr></thead>
+                <tbody>
+                  <tr><td class="mono nowrap">∀∃</td><td data-i18n="card10Row1b"></td><td data-i18n="card10Row1c"></td></tr>
+                  <tr><td class="mono nowrap">∃∀</td><td data-i18n="card10Row2b"></td><td data-i18n="card10Row2c"></td></tr>
+                  <tr><td class="mono nowrap">¬∀ = ∃¬</td><td data-i18n="card10Row3b"></td><td data-i18n="card10Row3c"></td></tr>
+                  <tr><td class="mono nowrap">¬∃ = ∀¬</td><td data-i18n="card10Row4b"></td><td data-i18n="card10Row4c"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="card10Body3"></p>
+              <p data-i18n="card10Body4"></p>
+              <div id="quant-figure" class="reduction-box"></div>
+              <p data-i18n="card10Body5"></p>
+              <p data-i18n="card10Body6"></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">9</span><span data-i18n="cardLawTitle"></span></h3>
+              <p data-i18n="cardLawBody1"></p>
+              <p data-i18n="cardLawBody2"></p>
+              <p data-i18n="cardLawBody3"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="cardLawHead1"></th><th scope="col" data-i18n="cardLawHead2"></th><th scope="col" data-i18n="cardLawHead3"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="cardLawRow1a"></td><td data-i18n="cardLawChoose"></td><td data-i18n="cardLawLarge"></td></tr>
+                  <tr><td data-i18n="cardLawRow2a"></td><td data-i18n="cardLawChoose"></td><td data-i18n="cardLawSmall"></td></tr>
+                  <tr><td data-i18n="cardLawRow3a"></td><td data-i18n="cardLawJoin"></td><td data-i18n="cardLawSmall"></td></tr>
+                  <tr><td data-i18n="cardLawRow4a"></td><td data-i18n="cardLawJoin"></td><td data-i18n="cardLawLarge"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="cardLawBody4"></p>
+            </article>
+          </div>
+        </details>
+        <details id="genre-c" class="genre">
+          <summary class="genre-summary"><span data-i18n="genreC"></span></summary>
+          <div class="study-grid">
+            <article class="study-card">
+              <h3><span class="no">10</span><span data-i18n="card7Title">NANDだけで全部作れる</span></h3>
+              <p data-i18n="card7Body"></p>
+              <table>
+                <thead><tr><th scope="col" data-i18n="card7Head1"></th><th scope="col" data-i18n="card7Head2"></th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>¬A</td><td>A NAND A</td></tr>
+                  <tr><td>A∧B</td><td>(A NAND B) NAND (A NAND B)</td></tr>
+                  <tr><td>A∨B</td><td>(A NAND A) NAND (B NAND B)</td></tr>
+                </tbody>
+              </table>
+              <p class="card-link"><a href="https://ipusiron.github.io/perceptron-otp-visualizer/" target="_blank" rel="noopener noreferrer" data-i18n="card7Link">Perceptron OTP Visualizer</a></p>
+              <p data-i18n="card7Game"></p>
+              <ul class="card-links">
+                <li><a href="https://akademeia.info/?page_id=33404" target="_blank" rel="noopener noreferrer" data-i18n="card7NandGame">NandGame</a></li>
+                <li><a href="https://akademeia.info/?page_id=32179" target="_blank" rel="noopener noreferrer" data-i18n="card7Turing">Turing Complete</a></li>
+              </ul>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">11</span><span data-i18n="cardCircuitTitle"></span></h3>
+              <p data-i18n="cardCircuitBody1"></p>
+              <p data-i18n="cardCircuitBody2"></p>
+              <table>
+                <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col" data-i18n="cardCircuitHead3"></th><th scope="col" data-i18n="cardCircuitHead4"></th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                  <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                  <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                  <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="cardCircuitBody3"></p>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">12</span><span data-i18n="cardCommTitle"></span></h3>
+              <p data-i18n="cardCommBody1"></p>
+              <p data-i18n="cardCommBody2"></p>
+              <p data-i18n="cardCommBody3"></p>
+              <p data-i18n="cardCommBody4"></p>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">13</span><span data-i18n="cardSetTitle"></span></h3>
+              <p data-i18n="cardSetBody1"></p>
+              <p data-i18n="cardSetBody2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="cardSetHead1"></th><th scope="col" data-i18n="cardSetHead2"></th><th scope="col" data-i18n="cardSetHead3"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="cardSetRow1a"></td><td class="mono">AND</td><td data-i18n="cardSetRow1c"></td></tr>
+                  <tr><td data-i18n="cardSetRow2a"></td><td class="mono">OR</td><td data-i18n="cardSetRow2c"></td></tr>
+                  <tr><td data-i18n="cardSetRow3a"></td><td class="mono">A∧¬B</td><td data-i18n="cardSetRow3c"></td></tr>
+                  <tr><td data-i18n="cardSetRow4a"></td><td class="mono">XOR</td><td data-i18n="cardSetRow4c"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="cardSetBody3"></p>
+              <p data-i18n="cardSetBody4"></p>
+            </article>
+          </div>
+        </details>
+        <details id="genre-d" class="genre">
+          <summary class="genre-summary"><span data-i18n="genreD"></span></summary>
+          <div class="study-grid">
+            <article class="study-card wide-card">
+              <h3><span class="no">14</span><span data-i18n="card6Title">暗号の部品に求める性質</span></h3>
+              <p data-i18n="card6Body1"></p>
+              <p data-i18n="card6Body2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="card6Head1"></th><th scope="col" data-i18n="card6Head2"></th><th scope="col" data-i18n="card6Head3"></th><th scope="col" data-i18n="card6Head4"></th></tr></thead>
+                <tbody class="mono-cells">
+                  <tr><td>AND</td><td>AB</td><td>2</td><td data-i18n="no"></td></tr>
+                  <tr><td>OR</td><td>A⊕B⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
+                  <tr><td>NAND</td><td>1⊕AB</td><td>2</td><td data-i18n="no"></td></tr>
+                  <tr><td>XOR</td><td>A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
+                  <tr><td>XNOR</td><td>1⊕A⊕B</td><td>1</td><td data-i18n="yes"></td></tr>
+                  <tr><td>A</td><td>A</td><td>1</td><td data-i18n="yes"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="card6Body3"></p>
+              <p class="card-link"><a href="https://ipusiron.github.io/otp-animation/" target="_blank" rel="noopener noreferrer" data-i18n="card6Link">OTP Animation</a></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">15</span><span data-i18n="card9Title">暗号の安全性の証明は対偶で書く</span></h3>
+              <p data-i18n="card9Body1"></p>
+              <p data-i18n="card9Body2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="card9Head1"></th><th scope="col" data-i18n="card9Head2"></th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">A</td><td data-i18n="card9Row1"></td></tr>
+                  <tr><td class="mono">B</td><td data-i18n="card9Row2"></td></tr>
+                  <tr><td class="mono">¬B</td><td data-i18n="card9Row3"></td></tr>
+                  <tr><td class="mono">¬A</td><td data-i18n="card9Row4"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="card9Body3"></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">16</span><span data-i18n="card11Title">帰着の例：素因数分解からRSA問題へ</span></h3>
+              <p data-i18n="card11Body1"></p>
+              <div id="reduction-figure" class="reduction-box"></div>
+              <p class="source-line" data-i18n="card11Source"></p>
+              <ol class="steps">
+                <li data-i18n="card11Step1"></li>
+                <li data-i18n="card11Step2"></li>
+                <li data-i18n="card11Step3"></li>
+                <li data-i18n="card11Step4"></li>
+              </ol>
+              <p data-i18n="card11Body2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="card11Head1"></th><th scope="col" data-i18n="card11Head2"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="card11Row1a"></td><td data-i18n="card11Row1b"></td></tr>
+                  <tr><td data-i18n="card11Row2a"></td><td data-i18n="card11Row2b"></td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="card11Body3"></p>
+              <p data-i18n="card11Body4"></p>
+            </article>
+            <article class="study-card wide-card">
+              <h3><span class="no">17</span><span data-i18n="cardSecTitle"></span></h3>
+              <p data-i18n="cardSecBody1"></p>
+              <p data-i18n="cardSecBody2"></p>
+              <p data-i18n="cardSecBody3"></p>
+            </article>
+          </div>
+        </details>
+        <details id="genre-e" class="genre">
+          <summary class="genre-summary"><span data-i18n="genreE"></span></summary>
+          <div class="study-grid">
+            <article class="study-card">
+              <h3><span class="no">18</span><span data-i18n="cardBioTitle"></span></h3>
+              <p data-i18n="cardBioBody1"></p>
+              <p data-i18n="cardBioBody2"></p>
+              <p data-i18n="cardBioBody3"></p>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">19</span><span data-i18n="cardChemTitle"></span></h3>
+              <p data-i18n="cardChemBody1"></p>
+              <p data-i18n="cardChemBody2"></p>
+              <p data-i18n="cardChemBody3"></p>
+              <p class="source-line" data-i18n="source6"></p>
+            </article>
+            <article class="study-card">
+              <h3><span class="no">20</span><span data-i18n="cardMedTitle"></span></h3>
+              <p data-i18n="cardMedBody1"></p>
+              <p data-i18n="cardMedBody2"></p>
+              <table class="stack-table">
+                <thead><tr><th scope="col" data-i18n="cardMedHead1"></th><th scope="col" data-i18n="cardMedHead2"></th><th scope="col" data-i18n="cardMedHead3"></th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="cardMedRow1"></td><td class="mono">90%</td><td class="mono">90%</td></tr>
+                  <tr><td data-i18n="cardMedRow2"></td><td class="mono">80%</td><td class="mono">95%</td></tr>
+                  <tr><td data-i18n="cardMedRow3"></td><td class="mono">72%</td><td class="mono">99.5%</td></tr>
+                  <tr><td data-i18n="cardMedRow4"></td><td class="mono">98%</td><td class="mono">85.5%</td></tr>
+                </tbody>
+              </table>
+              <p data-i18n="cardMedBody3"></p>
+            </article>
+          </div>
+        </details>
         </div>
       </section>
     </div>
