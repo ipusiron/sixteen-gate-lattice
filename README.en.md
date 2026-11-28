@@ -75,7 +75,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Find the result of keeping two policies together, or either of them: the operation that satisfies both A→B and B→A is `XNOR` (equivalence), and the one that satisfies either is `Always true`. When you combine two rules, the ◆ in the diagram shows which operation you get.
 - Show in numbers how many rewrites cannot be compared: select B, and there are 3 looser, 3 stricter and 9 not comparable operations. In training, the numbers show that many rewrites of a rule cannot be called simply stricter or looser.
 - Check every two-input part against what ciphers need: turn the coloring on, and 8 operations are of degree 1 or less and 8 have the term A×B; all six balanced operations are of degree 1 or less. In a cryptography class, the band shows that with two inputs no operation is both balanced and nonlinear.
-- Explain the contrapositive and proof by contradiction by positions in a proof class: A→B and its contrapositive ¬B→¬A are the same mark, and A∧¬B, which proof by contradiction shows to be false, is where A→B lands when the diagram is turned 180 degrees.
+- Explain the contrapositive and proof by contradiction by positions in a proof class: A→B and its contrapositive ¬B→¬A are the same mark, and A∧¬B, which proof by contradiction shows to be false, is the negation of A→B, so it is where A→B lands when the diagram is turned 180 degrees.
 
 ### Other uses
 

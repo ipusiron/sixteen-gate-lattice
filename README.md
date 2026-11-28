@@ -7,8 +7,8 @@ title: "Sixteen Gate Lattice"
 subtitle_ja: "2つの条件から作れる16の論理演算を、厳しさの順に1枚の図で見る"
 subtitle_en: "See all 16 two-input logic operations on one diagram, from loosest to strictest"
 
-description_ja: "2つの条件AとBから作れる16の論理演算を、真になる場合の数で5段に並べ、線で結んだ1枚の図（ハッセ図）で見るツール。演算を選ぶと、それより緩い演算と厳しい演算に色が付き、2つ選ぶと両方を満たす演算とどちらかを満たす演算がわかる。許可・検知・復旧のルールを書き換えたときに緩くなったか厳しくなったかを判定し、「ならば」の読み方、証明の型、暗号の安全性の証明と帰着を座学のカードで読める。計算はページの中だけで行う。日英対応。"
-description_en: "A tool that places the 16 logic operations you can build from two conditions A and B on one diagram (a Hasse diagram) in five rows by how many cases make them true, joined by lines. Select an operation to color the looser and stricter ones; select two to see the operation that satisfies both and the one that satisfies either. It tells whether a rewritten access, detection or recovery rule became looser or stricter, and its reference cards explain how to read \"if ... then\", the types of proof, and security proofs of ciphers by reduction. Everything is calculated in the page. Japanese and English UI."
+description_ja: "2つの条件AとBから作れる16の論理演算を、真になる場合の数で5段に並べた1枚の図（ハッセ図）で見るツール。演算を選ぶと緩い演算と厳しい演算に色が付き、選んだ状態はリンクで共有できる。ルールの書き換えが緩くしたか厳しくしたかを判定し、座学のカード23枚で証明・暗号・回路・通信・論理南京錠・生物・医学とのつながりを読める。計算はページの中だけで行う。日英対応。"
+description_en: "A tool that places the 16 logic operations you can build from two conditions A and B on one diagram (a Hasse diagram) in five rows by how many cases make them true. Select an operation to color the looser and stricter ones, and share the selection as a link. It tells whether a rewritten rule became looser or stricter, and its 23 reference cards connect the operations to proofs, cryptography, circuits, communication, logical padlocks, biology and medicine. Everything is calculated in the page. Japanese and English UI."
 
 category_ja:
   - コンピューターサイエンス
@@ -117,7 +117,7 @@ Sixteen Gate Latticeは、2つの条件AとBから作れる16の論理演算（A
 - 2つの方針を両方守るとき・どちらかを守ればよいときの結果を求める：A→BとB→Aを両方満たす演算は`XNOR`（同値）で、どちらかを満たす演算は`常に真`です。2つの規則を足すときに、結果がどの演算になるかを図の◆で確かめられます。
 - 比べられない書き換えがどれだけあるかを数で示す：Bを選ぶと、緩い演算3個、厳しい演算3個、比べられない演算9個です。ルールの書き換えの多くが「厳しくした／緩めた」の一言で言えないことを、研修で数で伝えられます。
 - 暗号の部品の条件を、2入力で全部調べる：色分けをオンにすると、1次以下が8個、A×Bの項を含むのが8個で、つり合いの6個はすべて1次以下です。暗号の授業で、2入力ではつり合いと非線形を両立できないことを、図の帯で示せます。
-- 証明の授業で、対偶と背理法の関係を図の位置で説明する：A→Bと対偶¬B→¬Aは図の同じ印で、背理法で偽になることを示すA∧¬Bは、A→Bを180度回した位置にあります。
+- 証明の授業で、対偶と背理法の関係を図の位置で説明する：A→Bと対偶¬B→¬Aは図の同じ印で、背理法で偽になることを示すA∧¬Bは、A→Bの否定なので、A→Bを180度回した位置にあります。
 
 ### ほかの使い方
 
