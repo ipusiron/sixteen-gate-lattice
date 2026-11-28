@@ -82,7 +82,7 @@
     legendBalance: '帯＝つり合い（真になる場合が2/4の段）',
     cryptoCount: '半々に出る演算{bal}個（帯の段）、そのうちA×Bが要る演算{both}個',
     cryptoNote: '暗号の部品には、出力が半々に出て、しかもA×Bが要る演算が向いています。2入力の演算には、その両方を満たすものがありません。'
-      + 'そのため、3入力の多数決のように入力を増やした演算を使います。くわしくは座学のカード15にあります。',
+      + 'そのため、3入力の多数決のように入力を増やした演算を使います。くわしくは座学のカード16にあります。',
     cryptoHint: '暗号の部品（Sボックスなど）に使える演算はどれか、色分けで確かめられます。',
     resetButton: '選び直す',
     shareButton: '共有',
@@ -211,7 +211,7 @@
     refLead: 'カードを5つの分野に分けました。分野の見出しを押すと開き、もう一度押すと閉じます。',
     genreA: '16個の演算と図（6枚）',
     genreB: '論理学と証明（4枚）',
-    genreC: '回路・通信・データ（4枚）',
+    genreC: '回路・通信・データ（5枚）',
     genreD: '暗号とセキュリティ（5枚）',
     genreE: '生命科学と医学（3枚）',
     card1Title: '16個はどこから来るか',
@@ -349,14 +349,14 @@
       + '「どのアカウントも開ける1つのパスワードがある」（∃パスワード\u200b∀アカウント）は、マスターパスワードがあるという主張で、前の主張より強い主張です。',
     card10Body2: '否定すると、∀と∃が入れ替わります。「どの攻撃者も破れない」の否定は「破れる攻撃者がいる」（¬∀＝∃¬）、'
       + '「破れる攻撃者がいる」の否定は「どの攻撃者も破れない」（¬∃＝∀¬）です。',
-    card10Body3: 'カード16の対偶に当てはめます。B＝「どの効率のよい攻撃者も破れない」（∀）なので、¬B＝「破る攻撃者がいる」（∃）です。'
+    card10Body3: 'カード17の対偶に当てはめます。B＝「どの効率のよい攻撃者も破れない」（∀）なので、¬B＝「破る攻撃者がいる」（∃）です。'
       + 'A＝「どの効率のよいアルゴリズムも解けない」（∀）なので、¬A＝「解くアルゴリズムがある」（∃）です。対偶にすると、両側の∀が∃に入れ替わります。',
     card10Body4: '∀と∃の順番の違いは、帰着の強さの違いにもなります。暗号を破る攻撃者が3人いるとして、2つの形を図で比べます。',
     card10Body5: '左は「どの攻撃者についても、その攻撃者を使って問題を解く方法がある」という形（∀攻撃者∃解き方）です。'
       + '解き方は攻撃者ごとに作り直してかまいません。上のパスワードの例でいえば、アカウントごとに違うパスワードにあたります。',
     card10Body6: '右は「1つの組み立て方Rがあって、どの攻撃者を差し込んでも問題を解ける」という形（∃R∀攻撃者）です。'
       + 'Rは攻撃者の中身を見ず、問いを渡して答えを受け取るだけで使います。これをブラックボックスの帰着と呼びます。'
-      + 'マスターパスワードと同じで、右のほうが強い主張です。カード17のRも、どの素因数分解のアルゴリズムFを差し込んでも動くので、右の形です。',
+      + 'マスターパスワードと同じで、右のほうが強い主張です。カード18のRも、どの素因数分解のアルゴリズムFを差し込んでも動くので、右の形です。',
     card10Figure: '攻撃者ごとに別の解き方を用意する形と、1つの組み立て方Rがどの攻撃者にも使える形を並べた図',
     'q.left': '攻撃者ごとに別の解き方（∀∃）',
     'q.right': '1つのRがどの攻撃者にも使える（∃∀）',
@@ -404,7 +404,7 @@
     card11Row2b: '素因数分解が難しいなら、RSA問題も難しい（RSA問題が素因数分解と同じ難しさかは、わかっていない）',
     card11Body3: 'そのため、RSA仮定（RSA問題が難しいという仮定）は、素因数分解が難しいという仮定より強い仮定です。'
       + 'RSA問題を解く方法が見つかっても、それで秘密鍵dが求まるかはわかりません。暗号の安全性を素因数分解の難しさに帰着できる方式には、Rabin暗号があります。',
-    card11Body4: 'カード16の形に当てはめると、A＝「RSA問題が難しい」、B＝「素因数分解が難しい」で、ここで示したのはA→Bです。'
+    card11Body4: 'カード17の形に当てはめると、A＝「RSA問題が難しい」、B＝「素因数分解が難しい」で、ここで示したのはA→Bです。'
       + '素因数分解はBの側にあるので、「素因数分解が難しいならRSA問題も難しい」とは逆の主張です。',
     cardLogicTitle: 'トートロジー、ド・モルガン、推移',
     cardLogicBody1: 'どんな場合でも真になる式をトートロジー（恒真式）、どんな場合でも偽になる式を矛盾と呼びます。'
@@ -443,6 +443,22 @@
       + 'どちらかを満たす演算はORなので、和か桁上がりのどちらかが1になるのは、AかBの少なくとも一方が1のときです。',
     cardCircuitHead3: '和（XOR）',
     cardCircuitHead4: '桁上がり（AND）',
+    cardWaterTitle: '水の流れで作る論理演算',
+    cardWaterBody1: '水の流れでも論理演算を作れます。弁が開いていることを入力の真（T）、出口に水が出ることを出力の真（T）とみます。管の途中に弁を2つ直列に付けると、両方が開いたときだけ水が流れるのでANDです。'
+      + '弁を2つ並列に付けると、どちらか1つが開いていれば流れるのでORです。',
+    cardWaterBody2: 'これは電気回路でスイッチを直列・並列につなぐのと同じ形で、論理南京錠のカード（カード20）の鎖と南京錠とも同じ形です。一方、NOTは弁だけでは作れず、水の圧力で別の弁を閉める仕掛けが要ります。'
+      + '南京錠のNOTに、閂を押し出すばねが要ったのと同じ事情です。',
+    cardWaterBody3: '電気を使わず、流れだけで動く論理素子を流体素子（フルイディクス）と呼びます。1960年代ごろに盛んに研究され、主に空気で使われましたが、液体でも原理は同じです。'
+      + '細い噴流（主流）はコアンダ効果で左右どちらかの壁に沿って流れ、横から制御の噴流を当てると、反対側の出口へ切り替わります。',
+    cardWaterBody4: '制御の入力がどちらもないときだけ決まった出口に流れるようにするとNORになり、NORだけでどの演算も組めます（カード11）。'
+      + '電気が使いにくい場所や、電磁波・高温に強いことが求められる場所で検討されました。'
+      + '微小な流路（マイクロ流体）の中で論理ゲートを作る研究もあり、化学のカード（カード22）の分子の論理ゲートと近い考え方です。',
+    cardWaterFigure: '水の流れで作る論理演算の図。左は弁2つを直列につないだANDと並列につないだOR、右は主流が制御の噴流で出口を切り替える流体素子のNOR',
+    'water.and': 'AND（直列）',
+    'water.or': 'OR（並列）',
+    'water.out': '出力',
+    'water.cap1': '弁を直列にするとAND、並列にするとOR。弁が開いている＝T、出口に水が出る＝T',
+    'water.cap2': 'AかBの制御が当たると主流が反対側へ移り、出力の出口から出なくなる＝NOR',
     cardCommTitle: 'パリティとワンタイムパッドのXOR',
     cardCommBody1: '偶数パリティは、データのビットをすべてXORした値を、もう1ビット付け足す方法です。データ1011なら1⊕0⊕1⊕1＝1なので、1を付けて10111を送ります。これで1の個数は必ず偶数になります。',
     cardCommBody2: '受け取った側も全ビットをXORし、結果が1なら、どこかで誤りが起きたとわかります。1ビットの誤りは必ず見つかりますが、2ビットが同時に反転すると結果は0に戻るので、見つけられません。'
@@ -450,7 +466,7 @@
     cardCommBody3: 'XORには、同じ値をもう一度XORすると元に戻る性質があります（A⊕K⊕K＝A）。'
       + 'ワンタイムパッドでは、平文1010と鍵0110のXORで暗号文1100を作り、暗号文に同じ鍵0110をXORすると平文1010に戻ります。暗号化と復号が同じ演算です。',
     cardCommBody4: '図では、XORは真ん中の段（2/4）にあり、出力が半々に出ます。鍵のビットが0と1を半々の確率でとるなら、暗号文のビットも平文によらず半々になります。'
-      + 'ただしXORは1次式なので、カード15のとおり、それだけでは暗号の部品として足りません。ワンタイムパッドは、鍵を一度しか使わないことで安全性を保っています。',
+      + 'ただしXORは1次式なので、カード16のとおり、それだけでは暗号の部品として足りません。ワンタイムパッドは、鍵を一度しか使わないことで安全性を保っています。',
     cardSetTitle: 'ベン図の塗り方とSQLのWHERE',
     cardSetBody1: 'ベン図は、Aだけ・Bだけ・両方・どちらでもない、の4つの領域に分かれます。各領域を塗るか塗らないかで2×2×2×2＝16通りになり、16の演算にそのまま対応します。'
       + '「図で見る」で演算を選ぶと、詳しい欄にそのベン図が出ます。',
@@ -484,7 +500,7 @@
       + '共用の門では、使う人がそれぞれ自分の南京錠を輪に足して、自分の鍵だけで開けられるようにする使い方があります。',
     cardPadBody3: 'セキュリティの目で見ると、ORでつないだ扉では、攻撃者はいちばん破りやすい南京錠を選べるので、全体の強さはいちばん弱い錠で決まります。ANDなら、全部を破る必要があります。'
       + '「ルールで読む」タブの「復旧の入口と多要素認証」の場面で、ORの入口のうち弱いほうが攻撃者に選ばれるのと同じ形です。',
-    cardPadBody4: '鍵の複製を配ってANDとORを組み合わせると、「3人のうち2人がそろえば開く」扉も作れます。式は(A∧B)∨(B∧C)∨(C∧A)で、カード15にある3入力の多数決と同じです。'
+    cardPadBody4: '鍵の複製を配ってANDとORを組み合わせると、「3人のうち2人がそろえば開く」扉も作れます。式は(A∧B)∨(B∧C)∨(C∧A)で、カード16にある3入力の多数決と同じです。'
       + '決まった人数がそろったときだけ秘密を取り出せる秘密分散（しきい値法）の考え方につながります。',
     cardPadBody5: 'NOT・NAND・NORは、ばねで閂を押し出す仕掛けを足せば作れる形の一つとして示しました。実物で確かめた形ではありません。'
       + 'NANDとNORは、それだけでどの演算も組み立てられる演算です（カード11）。下の図の左が扉、右が柱です。',
@@ -514,7 +530,7 @@
       + '2つの検査を組み合わせるときは、両方が陽性なら陽性とする方法（AND、直列）と、どちらかが陽性なら陽性とする方法（OR、並列）があります。',
     cardMedBody2: '例として、検査1を感度90％・特異度90％、検査2を感度80％・特異度95％とし、2つの検査の誤りは互いに独立とします。'
       + 'ANDの感度は0.9×0.8、ORの特異度は0.9×0.95で求まり、残りは「両方とも誤る」割合を1から引いて求めます。',
-    cardMedBody3: '図では、ANDは厳しい側（1/4）、ORは緩い側（3/4）です。厳しくすると偽陽性が減って見逃し（偽陰性）が増え、緩くすると逆になります。カード18の検知のルールと同じ関係です。',
+    cardMedBody3: '図では、ANDは厳しい側（1/4）、ORは緩い側（3/4）です。厳しくすると偽陽性が減って見逃し（偽陰性）が増え、緩くすると逆になります。カード19の検知のルールと同じ関係です。',
     cardMedHead1: '判定のしかた',
     cardMedHead2: '感度',
     cardMedHead3: '特異度',
@@ -631,7 +647,7 @@
     legendBalance: 'Band = balanced (the row that is true in 2 of 4 cases)',
     cryptoCount: '{bal} balanced operations (the band), {both} of them need A×B',
     cryptoNote: 'Cipher components need operations that are balanced and also need A×B. No two-input operation has both. '
-      + 'Ciphers therefore use operations with more inputs, such as the three-input majority. Card 15 in Reference explains more.',
+      + 'Ciphers therefore use operations with more inputs, such as the three-input majority. Card 16 in Reference explains more.',
     cryptoHint: 'The colors show which operations could serve in a cipher component such as an S-box.',
     resetButton: 'Clear',
     shareButton: 'Share',
@@ -782,7 +798,7 @@
     refLead: 'The cards are grouped into five fields. Press the heading of a field to open it, and press it again to close it.',
     genreA: 'The 16 operations and the diagram (6 cards)',
     genreB: 'Logic and proof (4 cards)',
-    genreC: 'Circuits, communication and data (4 cards)',
+    genreC: 'Circuits, communication and data (5 cards)',
     genreD: 'Cryptography and security (5 cards)',
     genreE: 'Life sciences and medicine (3 cards)',
     card1Title: 'Where the 16 come from',
@@ -934,7 +950,7 @@
       + 'claims a master password, and is the stronger claim.',
     card10Body2: 'Negation swaps ∀ and ∃. The negation of "no attacker can break it" is "some attacker can break it" (¬∀ = ∃¬), '
       + 'and the negation of "some attacker can break it" is "no attacker can break it" (¬∃ = ∀¬).',
-    card10Body3: 'Apply this to the contrapositive of card 16. B = "no efficient attacker can break it" (∀), so ¬B = "there is an attacker that breaks it" (∃). '
+    card10Body3: 'Apply this to the contrapositive of card 17. B = "no efficient attacker can break it" (∀), so ¬B = "there is an attacker that breaks it" (∃). '
       + 'A = "no efficient algorithm can solve it" (∀), so ¬A = "there is an algorithm that solves it" (∃). '
       + 'Taking the contrapositive turns ∀ into ∃ on both sides.',
     card10Body4: 'The order of ∀ and ∃ also makes reductions stronger or weaker. Suppose three attackers break the cipher; the figure compares the two forms.',
@@ -942,7 +958,7 @@
       + 'The solver may be built anew for each attacker. In the password example above, this is a different password for each account.',
     card10Body6: 'On the right: "there is one construction R that solves the problem whichever attacker is plugged in" (∃R ∀ attacker). '
       + 'R does not look inside the attacker; it only hands over questions and takes the answers. This is called a black-box reduction. '
-      + 'Like a master password, the right side is the stronger claim. R in card 17 works whichever factoring algorithm F is plugged in, so it has the right-hand form.',
+      + 'Like a master password, the right side is the stronger claim. R in card 18 works whichever factoring algorithm F is plugged in, so it has the right-hand form.',
     card10Figure: 'A figure comparing a separate solver for each attacker with one construction R that works for every attacker',
     'q.left': 'A separate solver for each attacker (∀∃)',
     'q.right': 'One R works for every attacker (∃∀)',
@@ -991,7 +1007,7 @@
     card11Row2b: 'If factoring is hard, the RSA problem is hard too (it is not known whether the RSA problem is as hard as factoring)',
     card11Body3: 'So the RSA assumption (that the RSA problem is hard) is a stronger assumption than the assumption that factoring is hard. '
       + 'Even a way to solve the RSA problem is not known to give the secret key d. The Rabin cipher is a scheme whose security reduces to the hardness of factoring.',
-    card11Body4: 'In the form of card 16, A = "the RSA problem is hard" and B = "factoring is hard", and what was shown is A→B. '
+    card11Body4: 'In the form of card 17, A = "the RSA problem is hard" and B = "factoring is hard", and what was shown is A→B. '
       + 'Factoring is on the side of B, so this is the opposite of "if factoring is hard, the RSA problem is hard too".',
     cardLogicTitle: 'Tautology, De Morgan and chaining',
     cardLogicBody1: 'A formula that is true in every case is a tautology, and one that is false in every case is a contradiction. '
@@ -1045,6 +1061,32 @@
       + 'The one that satisfies either is OR, so the sum or the carry is 1 exactly when at least one of A and B is 1.',
     cardCircuitHead3: 'Sum (XOR)',
     cardCircuitHead4: 'Carry (AND)',
+    cardWaterTitle: 'Logic operations from flowing water',
+    cardWaterBody1: 'Logic operations can be made with flowing water too. '
+      + 'An open valve is a true input (T), and water coming out of the outlet is a true output (T). '
+      + 'Two valves in series on a pipe let water through only when both are open, so they make AND. '
+      + 'Two valves in parallel let it through when either one is open, so they make OR.',
+    cardWaterBody2: 'This is the same shape as switches wired in series and in parallel in an electric circuit, '
+      + 'and as the chains and padlocks on the card on logic padlocks (card 20). NOT, on the other hand, '
+      + 'cannot be made with valves alone; it needs a device in which the water pressure closes another valve, '
+      + 'just as the padlock NOT needed a spring to push the bolt out.',
+    cardWaterBody3: 'Logic elements that work by flow alone, without electricity, are called fluidic elements (fluidics). '
+      + 'They were studied widely around the 1960s, mostly with air, but the principle is the same with liquids. '
+      + 'A narrow jet (the main jet) follows one of the side walls because of the Coanda effect, '
+      + 'and a control jet from the side switches it to the outlet on the other side.',
+    cardWaterBody4: 'Arranging the element so that the jet reaches a given outlet only when neither control input is present makes NOR, '
+      + 'and NOR alone can build every operation (card 11). '
+      + 'Such elements were considered for places where electricity is hard to use, '
+      + 'or where resistance to electromagnetic waves or high temperature is needed. '
+      + 'Logic gates are also built in tiny channels (microfluidics), '
+      + 'an idea close to the molecular logic gates on the chemistry card (card 22).',
+    cardWaterFigure: 'Logic with flowing water: on the left, AND with two valves in series and OR with two valves in parallel; on the right, '
+      + 'a fluidic NOR in which control jets switch the main jet between outlets',
+    'water.and': 'AND (series)',
+    'water.or': 'OR (parallel)',
+    'water.out': 'Output',
+    'water.cap1': 'Valves in series give AND; in parallel, OR. An open valve is T, and water at the outlet is T',
+    'water.cap2': 'A control jet from A or B moves the main jet to the other side, so nothing comes out of the output: NOR',
     cardCommTitle: 'XOR in parity and the one-time pad',
     cardCommBody1: 'Even parity appends one more bit: the XOR of all the data bits. '
       + 'For the data 1011, 1⊕0⊕1⊕1 = 1, so 10111 is sent. The number of 1s is then always even.',
@@ -1057,7 +1099,7 @@
       + 'Encryption and decryption are the same operation.',
     cardCommBody4: 'In the diagram, XOR is in the middle row (2/4), so its output is balanced. '
       + 'If each key bit is 0 or 1 with equal probability, each ciphertext bit is too, whatever the plaintext. '
-      + 'XOR is of degree 1, though, so as card 15 explains, it is not enough on its own as a cipher component. '
+      + 'XOR is of degree 1, though, so as card 16 explains, it is not enough on its own as a cipher component. '
       + 'The one-time pad stays secure by never using a key twice.',
     cardSetTitle: 'Shading Venn diagrams and SQL WHERE',
     cardSetBody1: 'A Venn diagram has four regions: A only, B only, both, and neither. '
@@ -1103,7 +1145,7 @@
       + 'It is the same shape as the recovery situation in the Rules tab, '
       + 'where the attacker picks the weaker of the ways in joined with OR.',
     cardPadBody4: 'Handing out copies of keys and combining AND and OR also gives a door that opens when any two of three people are present. '
-      + 'The formula is (A∧B)∨(B∧C)∨(C∧A), the same as the three-input majority on card 15. '
+      + 'The formula is (A∧B)∨(B∧C)∨(C∧A), the same as the three-input majority on card 16. '
       + 'This leads to the idea of secret sharing (threshold schemes), '
       + 'where a secret can be recovered only when enough people come together.',
     cardPadBody5: 'NOT, NAND and NOR are shown as one possible form, made by adding a spring that pushes a bolt out. '
@@ -1150,7 +1192,7 @@
       + 'The sensitivity of AND is 0.9×0.8 and the specificity of OR is 0.9×0.95; the other two are 1 minus the share where both tests are wrong.',
     cardMedBody3: 'In the diagram, AND is on the strict side (1/4) and OR on the loose side (3/4). '
       + 'Stricter means fewer false positives and more misses (false negatives); looser means the opposite. '
-      + 'It is the same relation as for the detection rule on card 18.',
+      + 'It is the same relation as for the detection rule on card 19.',
     cardMedHead1: 'Rule',
     cardMedHead2: 'Sensitivity',
     cardMedHead3: 'Specificity',

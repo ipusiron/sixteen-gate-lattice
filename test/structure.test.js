@@ -56,18 +56,18 @@ test('図で見る：図のすぐ上の道具の行に、知らせ・「選び�
   assert.doesNotMatch(group, /id="reset"/);
 });
 
-test('座学のカードは1〜22の通し番号。表と図の広いカードは横いっぱい', () => {
+test('座学のカードは1〜23の通し番号。表と図の広いカードは横いっぱい', () => {
   const numbers = [...html.matchAll(/<h3><span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1]));
-  assert.deepEqual(numbers, Array.from({ length: 22 }, (_, i) => i + 1));
+  assert.deepEqual(numbers, Array.from({ length: 23 }, (_, i) => i + 1));
   const cards = [...html.matchAll(/<article class="study-card( wide-card)?">\s*<h3><span class="no">(\d+)/g)];
-  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [3, 7, 8, 9, 10, 15, 16, 17, 18, 19]);
+  assert.deepEqual(cards.filter((m) => m[1]).map((m) => Number(m[2])), [3, 7, 8, 9, 10, 16, 17, 18, 19, 20]);
   // 文と表のキーは辞書にある
   for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) assert.ok(M.has(m[1]), m[1]);
 });
 
 // 分野ごとのアコーディオン：5つの <details>、最初はAだけ開く。見出しの枚数は中のカードの数と同じ
-const GENRES = [['a', 'genreA', [1, 2, 3, 4, 5, 6]], ['b', 'genreB', [7, 8, 9, 10]], ['c', 'genreC', [11, 12, 13, 14]],
-  ['d', 'genreD', [15, 16, 17, 18, 19]], ['e', 'genreE', [20, 21, 22]]];
+const GENRES = [['a', 'genreA', [1, 2, 3, 4, 5, 6]], ['b', 'genreB', [7, 8, 9, 10]], ['c', 'genreC', [11, 12, 13, 14, 15]],
+  ['d', 'genreD', [16, 17, 18, 19, 20]], ['e', 'genreE', [21, 22, 23]]];
 
 test('座学：5つの分野の <details> にカードを分け、最初は「16個の演算と図」だけ開く', () => {
   const panel = html.slice(html.indexOf('<section id="panel-reference"'), html.indexOf('</section>', html.indexOf('<section id="panel-reference"')));
@@ -102,6 +102,31 @@ test('名前の表：16行を図の段の順に並べ、日本語の名前の列
   }
   assert.equal((table.match(/<th scope="col"/g) || []).length, 6);
   assert.match(table, /class="stack-table names-table"/);
+});
+
+// カードの番号：見出しの題のキーから番号を引く
+const cardNo = (key) => Number((html.match(new RegExp(`<span class="no">(\\d+)</span><span data-i18n="${key}">`)) || [])[1]);
+
+test('水の流れのカードは電子回路のカードの直後。文中のカードの参照は、指している題のカードの番号と同じ', () => {
+  assert.equal(cardNo('cardWaterTitle'), cardNo('cardCircuitTitle') + 1);
+  assert.match(html, /<div id="water-figure" class="reduction-box"><\/div>/);
+  // 日英とも、参照先の題のカードの番号を書いている
+  const refs = [['cardWaterBody2', 'cardPadTitle'], ['cardWaterBody4', 'card7Title'], ['cardWaterBody4', 'cardChemTitle'],
+    ['cardPadBody4', 'card6Title'], ['cardCommBody4', 'card6Title'], ['cardCircuitBody1', 'card7Title'], ['cryptoNote', 'card6Title'],
+    ['card9Body1', 'card8Title'], ['card9Body3', 'card10Title'], ['card10Body3', 'card9Title'], ['card10Body6', 'card11Title'],
+    ['card11Body2', 'card10Title'], ['card11Body4', 'card9Title'], ['cardBioBody3', 'card8Title'], ['cardMedBody3', 'cardSecTitle'],
+    ['cardLogicBody2', 'card5Title']];
+  for (const [key, target] of refs) {
+    const n = cardNo(target);
+    assert.ok(n > 0, target);
+    assert.ok(M.ja[key].includes(`カード${n}`), `${key} → カード${n}`);
+    assert.match(M.en[key], new RegExp(`[Cc]ard ${n}\\b`), `${key} → card ${n}`);
+  }
+  // 文中の「カードN」は、どれも実在する番号
+  const max = Math.max(...[...html.matchAll(/<span class="no">(\d+)<\/span>/g)].map((m) => Number(m[1])));
+  for (const [key, value] of Object.entries(M.ja)) {
+    for (const m of value.matchAll(/カード(\d+)/g)) assert.ok(Number(m[1]) <= max, `${key}: ${m[0]}`);
+  }
 });
 
 test('ヘルプ：ダイアログの中に、できること・図の読み方・出典・関連ツールの順。フッターは注記と GitHub のリンクだけ', () => {

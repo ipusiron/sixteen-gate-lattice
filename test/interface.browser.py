@@ -174,6 +174,10 @@ def test_layout(browser, url, width, height, language, theme, name):
             check(min(heights) >= 44, (name, "summary height", heights))
             page.evaluate("document.querySelectorAll('#panel-reference details.genre').forEach(d => { d.open = true; })")
             page.wait_for_timeout(150)
+            water = page.evaluate("""() => { const svg = document.querySelector('#water-figure svg'); if (!svg) return null;
+              const c = svg.closest('.study-card').getBoundingClientRect(), r = svg.getBoundingClientRect();
+              return { n: svg.querySelectorAll('.pad-art').length, inside: r.left >= c.left - 1 && r.right <= c.right + 1 }; }""")
+            check(water and water["n"] == 2 and water["inside"], (name, "water figure", water))
             check(page.evaluate("!!document.querySelector('#reduction-figure svg') && !!document.querySelector('#quant-figure svg')"),
                   (name, "figures drawn when the fields open"))
         check(overflow(page) <= 0, (name, tab, "sideways scroll", overflow(page)))
@@ -370,7 +374,7 @@ def test_rules(browser, url, name, width, height):
     check("sel=implies,anotb" in page.evaluate("location.search"), (name, "card 8 writes the selection to the URL"))
     tabs = page.evaluate("document.querySelector('.tabs').getBoundingClientRect().top")
     check(-1 <= tabs < height, (name, "the tabs are on the screen after the card 8 button", tabs))
-    # The reduction of card 17: drawn when its field is opened by a press, text of 12 px or more, inside the card
+    # The reduction of card 18: drawn when its field is opened by a press, text of 12 px or more, inside the card
     page.click("#tab-reference")
     check(not page.evaluate("document.getElementById('genre-d').open"), (name, "field D closed"))
     page.click("#genre-d > summary")
@@ -383,7 +387,7 @@ def test_rules(browser, url, name, width, height):
     fits = page.evaluate("""() => { const t = document.getElementById('names-table'), c = t.closest('.study-card');
       return t.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1; }""")
     check(fits, (name, "names table inside the card"))
-    # The logic padlocks of card 19: five drawings, three columns when wide and stacked when narrow, inside the card, text of 12 px or more
+    # The logic padlocks of card 20: five drawings, three columns when wide and stacked when narrow, inside the card, text of 12 px or more
     pads = page.evaluate("""() => { const c = document.querySelector('#padlock-figure').closest('.study-card').getBoundingClientRect();
       const svg = document.querySelector('#padlock-figure svg'); if (!svg) return null; const r = svg.getBoundingClientRect();
       const arts = [...svg.querySelectorAll('.pad-art')].map(g => g.getAttribute('transform').split(' ')[0]);

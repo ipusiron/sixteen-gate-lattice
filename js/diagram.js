@@ -450,5 +450,64 @@
     return svg;
   }
 
-  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction, buildQuantifier, buildPadlocks });
+  // ===== 座学の水の流れのカード：弁の直列（AND）と並列（OR）、流体素子の NOR =====
+  // 左の図は幅220・高さ150、右の図は幅220・高さ170の座標で描いて拡大する。広い幅は2列、狭い幅は縦に積む
+  function valve(g, x, y, name, below) {
+    S('polygon', { points: `${x - 9},${y - 8} ${x - 9},${y + 8} ${x},${y} ${x + 9},${y - 8} ${x + 9},${y + 8} ${x},${y}`, class: 'water-valve' }, g);
+    text(g, x, below ? y + 24 : y - 13, name, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-title' });
+  }
+  const pipe = (g, d) => S('path', { d, class: 'water-pipe' }, g);
+  function waterValves(g, o) {
+    text(g, 6, 16, o.and, { 'font-size': 13, class: 'box-text' });
+    pipe(g, 'M8 42 H200');
+    valve(g, 80, 42, 'A');
+    valve(g, 140, 42, 'B');
+    head(g, [214, 42], [200, 42], 10, 'water-head');
+    text(g, 6, 84, o.or, { 'font-size': 13, class: 'box-text' });
+    pipe(g, 'M8 122 H50 V104 H170 V122 H200 M50 122 V140 H170 V122');
+    valve(g, 110, 104, 'A');
+    valve(g, 110, 140, 'B', true);
+    head(g, [214, 122], [200, 122], 10, 'water-head');
+  }
+  // 上から主流、下に左右2つの出口（右が出力）。制御の入口 A・B は出力の側（右）から主流を押す
+  function waterNor(g, o) {
+    S('path', { d: 'M102 6 V44 L58 150 M118 6 V44 L162 150', class: 'water-wall' }, g);
+    S('path', { d: 'M96 150 L110 104 L124 150', class: 'water-wall' }, g);
+    for (const [y, name] of [[56, 'A'], [74, 'B']]) {
+      const xw = 118 + (y - 44) * 44 / 106;
+      S('path', { d: `M${round(xw)} ${y - 5} H196 M${round(xw)} ${y + 5} H196`, class: 'water-wall' }, g);
+      text(g, 204, y + 5, name, { 'font-size': 13, class: 'box-title' });
+      S('line', { x1: 190, y1: y, x2: round(xw + 12), y2: y, class: 'water-ctrl' }, g);
+      head(g, [round(xw + 4), y], [190, y], 8, 'water-ctrl-head');
+    }
+    S('path', { d: 'M110 10 V44 Q114 70 138 110 L148 136', class: 'water-flow' }, g);
+    head(g, [152, 146], [146, 132], 10, 'water-head');
+    text(g, 150, 166, o.out, { 'font-size': 13, 'text-anchor': 'middle', class: 'box-title' });
+  }
+  function buildWater(container, opts) {
+    const W = Math.max(226, Math.min(640, Math.floor(opts.width)));
+    const fs = 13, lh = 18, gapX = 16, cols = W >= 440 ? 2 : 1;
+    const P = (W - (cols - 1) * gapX) / cols;
+    const s = Math.min(1.3, P / 224);
+    const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction water', role: 'img', 'aria-label': opts.ariaLabel }, container);
+    let y = 0, rowH = 0;
+    [[waterValves, 172, opts.caption1, opts.title1], [waterNor, 172, opts.caption2, opts.title2]].forEach(([draw, h, caption, title], i) => {
+      const col = i % cols;
+      if (col === 0 && i) { y += rowH + 16; rowH = 0; }
+      const x0 = col * (P + gapX);
+      text(svg, round(x0 + P / 2), y + 14, title, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
+      const art = S('g', { transform: `translate(${round(x0 + (P - 220 * s) / 2)} ${y + 24}) scale(${round(s * 100) / 100})`, class: 'pad-art' }, svg);
+      draw(art, opts);
+      const capTop = y + 24 + h * s + 18;
+      const lines = wrap(caption, P - 8, fs, opts.split);
+      lines.forEach((l, j) => text(svg, round(x0 + P / 2), round(capTop + j * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-text' }));
+      rowH = Math.max(rowH, capTop - y + (lines.length - 1) * lh + 6);
+    });
+    const H = Math.ceil(y + rowH);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    return svg;
+  }
+
+  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction, buildQuantifier, buildPadlocks, buildWater });
 }));

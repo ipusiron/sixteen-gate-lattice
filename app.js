@@ -151,7 +151,7 @@
   window.addEventListener('hashchange', () => selectTab(tabFromHash()));
 
   // ===== 図の組み立て：枠の幅が変わったときと、言語を替えたときに組み直す =====
-  const built = { figure: null, rules: null, reduction: null, quant: null, padlock: null };
+  const built = { figure: null, rules: null, reduction: null, quant: null, padlock: null, water: null };
   let diag = null, rulesDiag = null;
   function widthOf(box) { return Math.floor(box.clientWidth); }
   function buildFigure(force) {
@@ -213,10 +213,22 @@
       captions: { and: t('pad.and'), or: t('pad.or'), not: t('pad.not'), nand: t('pad.nand'), nor: t('pad.nor') },
     });
   }
+  function buildWaterFigure(force) {
+    const box = $('water-figure');
+    const width = widthOf(box);
+    const key = width + I18n.lang;
+    if (!width || (!force && built.water === key)) return;
+    built.water = key;
+    box.replaceChildren();
+    D.buildWater(box, {
+      width, split, ariaLabel: t('cardWaterFigure'), and: t('water.and'), or: t('water.or'), out: t('water.out'),
+      title1: 'AND / OR', title2: 'NOR', caption1: t('water.cap1'), caption2: t('water.cap2'),
+    });
+  }
   function fitFigures(force) {
     if (state.tab === 'diagram') buildFigure(force);
     if (state.tab === 'rules') buildRulesFigure(force);
-    if (state.tab === 'reference') { buildReduction(force); buildQuant(force); buildPadlock(force); }
+    if (state.tab === 'reference') { buildReduction(force); buildQuant(force); buildPadlock(force); buildWaterFigure(force); }
   }
   let resizeFrame = 0;
   window.addEventListener('resize', () => {
@@ -539,7 +551,7 @@
     renderHelp();
     fillSelects();
     labelStackTables();
-    built.figure = built.rules = built.reduction = built.quant = built.padlock = null;
+    built.figure = built.rules = built.reduction = built.quant = built.padlock = built.water = null;
     renderDiagram();
     renderRules();
     fitFigures(true);

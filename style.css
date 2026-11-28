@@ -406,6 +406,14 @@ th { background: var(--bg); font-size: .875rem; }
 .padlocks .pad-staple { fill: none; stroke: var(--ink); stroke-width: 2.4; }
 .padlocks .pad-hole { fill: var(--ink); }
 .padlocks .pad-bolthole { fill: var(--ink); }
+/* 水の流れの図：管と流れは青（--accent）、弁と壁は文字の色 */
+.water .water-pipe { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; }
+.water .water-valve { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.water .water-head { fill: var(--accent); }
+.water .water-wall { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.water .water-flow { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.water .water-ctrl { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 3; }
+.water .water-ctrl-head { fill: var(--muted); }
 .reduction .io { font-weight: 700; fill: var(--accent); font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .reduction .flow { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .reduction .flow-head { fill: var(--ink); }
