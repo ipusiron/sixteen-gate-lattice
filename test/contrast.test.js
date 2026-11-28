@@ -23,7 +23,7 @@ function ratio(a, b) {
   const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
   return (x + 0.05) / (y + 0.05);
 }
-// 文字の色と背景の色の組（本文・注記・選んだボタン・図の印の名前・◆・表の行の色）
+// 文字の色と背景の色の組（本文・注記・選んだボタン・図の印の名前・▼と▲・表の行の色）
 const PAIRS = [['ink', 'bg'], ['ink', 'paper'], ['muted', 'paper'], ['muted', 'bg'], ['on-accent', 'accent'], ['accent', 'paper'],
   ['accent', 'bg'], ['warn', 'paper'], ['ink', 'up'], ['ink', 'down'], ['ink', 'linear'], ['ink', 'quad'], ['ink', 'band'],
   ['ink', 'gained-bg'], ['ink', 'lost-bg'], ['diamond', 'paper'], ['diamond', 'up'], ['diamond', 'down'], ['pick', 'paper']];

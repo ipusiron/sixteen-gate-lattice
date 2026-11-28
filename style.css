@@ -11,7 +11,7 @@
   --on-accent: #fffffb;
   --shadow: #d8dcd4;
   --warn: #9b2c1f;
-  /* 緩い（青）・厳しい（橙）・選んだ印・◆ */
+  /* 緩い（青）・厳しい（橙）・選んだ印・▼と▲ */
   --up: #cfe3f6;
   --up-line: #1f5f8b;
   --down: #fbd9b5;
@@ -184,6 +184,8 @@ h3 { margin: 1.1rem 0 .4rem; font-size: 1rem; color: var(--accent); }
   .figure-box { width: calc(100% + 1.8rem - 8px); margin-inline: calc(-.9rem + 4px); }
 }
 .sel-line { margin: .4rem 0 0; font-weight: 700; font-size: .9375rem; min-height: 1.6em; }
+.sel-line .to-detail { margin-left: .5em; font-weight: 400; font-size: .875rem; }
+.example-note { margin: -.3rem 0 .5rem; }
 @media (min-width: 900px) {
   .sel-line { display: none; }
 }

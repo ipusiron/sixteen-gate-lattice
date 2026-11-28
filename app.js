@@ -39,6 +39,7 @@
   const state = {
     tab: 'diagram',
     sel: ['and'],
+    example: true, // 開いた直後の AND は例。利用者が最初に押した演算は、例と置き換える
     crypto: false,
     scene: 'permit',
     before: Core.SCENES[0].before, // 許可のルールの初めの変更前・変更後
@@ -240,6 +241,7 @@
   // ===== タブ1：図で見る =====
   // 1回目で1つ目、別の印で2つ目。3つ目を押すと、それを1つ目にして選び直す。選んだ印をもう一度押すと外す
   function press(id) {
+    if (state.example) { state.example = false; state.sel = [id]; renderDiagram(); return; }
     const at = state.sel.indexOf(id);
     if (at >= 0) state.sel.splice(at, 1);
     else if (state.sel.length < 2) state.sel.push(id);
@@ -256,7 +258,14 @@
     event.preventDefault();
     press(node.dataset.id);
   });
-  $('reset').addEventListener('click', () => { state.sel = []; renderDiagram(); });
+  $('reset').addEventListener('click', () => { state.sel = []; state.example = false; renderDiagram(); });
+  $('sel-line').addEventListener('click', (event) => {
+    if (!event.target.closest('.to-detail')) return;
+    event.preventDefault(); // URL の #diagram は変えない
+    $('detail').scrollIntoView({ block: 'start' });
+    $('detail-heading').setAttribute('tabindex', '-1');
+    $('detail-heading').focus({ preventScroll: true });
+  });
 
   // 共有：lang を除いたリンクを、共有の画面かクリップボードで渡す。どちらも使えないときは、読み取り専用の欄に出して選ぶ
   // パソコンのブラウザーの共有の画面に file:// の URL を渡すと不安定なため、共有の画面はスマホ・タブレットの http(s) だけで使い、パソコンではコピーにする
@@ -331,8 +340,8 @@
           aria += t({ looser: 'relLooser', stricter: 'relStricter', incomparable: 'relIncomparable' }[rel], { sel: labelOf(one) });
         }
         if (two && !state.crypto) {
-          if (id === meet) { right = '◆'; aria += t('relMeet'); }
-          if (id === join) { right = '◆'; aria += t('relJoin'); }
+          if (id === meet) { right = '▼'; aria += t('relMeet'); }
+          if (id === join) { right = '▲'; aria += t('relJoin'); }
         }
         g.setAttribute('class', cls.join(' '));
         g.setAttribute('aria-pressed', at >= 0 ? 'true' : 'false');
@@ -349,8 +358,10 @@
       diag.svg.classList.toggle('show-band', state.crypto);
     }
     // 図のすぐ下の1行（900px未満）と、数の行
-    $('sel-line').textContent = one ? t('selLineOne', { label: labelOf(one), k: Core.op(one).rank })
+    // 図のすぐ下の1行（900px未満）。選んだ演算があれば、下の「選んだ演算」の欄へのリンクを添える（押したときだけ移る）
+    const line = one ? t('selLineOne', { label: labelOf(one), k: Core.op(one).rank })
       : two ? t('selLineTwo', { x: labelOf(sel[0]), y: labelOf(sel[1]) }) : t('selLineNone');
+    $('sel-line').replaceChildren(words(line), sel.length ? E('a', { href: '#detail', class: 'to-detail' }, words(t('toDetail'))) : '');
     const count = $('count-line');
     if (state.crypto) {
       const bal = Core.IDS.filter((id) => Core.balanced(id));
@@ -399,15 +410,15 @@
     add(g, 'rect', { x: 2, y: 2, width: 22, height: 14, rx: 3, class: 'frame' });
     add(g, 'rect', { x: 4, y: 2.5, width: 18, height: 3, rx: 1, class: 'bar-top' });
     add(g, 'rect', { x: 4, y: 12.5, width: 18, height: 3, rx: 1, class: 'bar-bottom' });
-    if (kind === 'diamond') {
+    if (kind === 'meet' || kind === 'join') {
       const tx = add(g, 'text', { x: 13, y: 14, 'text-anchor': 'middle', 'font-size': 13, class: 'corner-right' });
-      tx.textContent = '◆';
+      tx.textContent = kind === 'meet' ? '▼' : '▲';
     }
     return svg;
   }
   function renderLegend(one, two) {
     const items = state.crypto ? [['linear', 'legendLinear'], ['quadratic', 'legendQuadratic'], ['band', 'legendBalance'], ['picked', 'legendSelected']]
-      : two ? [['picked', 'legendPicked'], ['diamond', 'legendDiamond']]
+      : two ? [['picked', 'legendPicked'], ['meet', 'legendMeet'], ['join', 'legendJoin']]
         : [['picked', 'legendSelected'], ['looser', 'legendLooser'], ['stricter', 'legendStricter'], ['', 'legendNone']];
     $('legend').replaceChildren(...items.map(([kind, key]) => E('li', null, swatch(kind), words(t(key)))));
     const note = $('legend-note');
@@ -459,7 +470,7 @@
     }
     body.replaceChildren(pair,
       truthTable([{ head: '① ' + labelOf(x), bits: Core.op(x).bits }, { head: '② ' + labelOf(y), bits: Core.op(y).bits },
-        { head: '◆' + t('colMeet'), bits: Core.op(meet).bits }, { head: '◆' + t('colJoin'), bits: Core.op(join).bits }]),
+        { head: '▼' + t('colMeet'), bits: Core.op(meet).bits }, { head: '▲' + t('colJoin'), bits: Core.op(join).bits }]),
       E('div', { class: 'detail-lines' }, ...lines));
   }
 
@@ -547,6 +558,7 @@
   }
   $('card8-go').addEventListener('click', () => {
     state.sel = ['implies', 'anotb'];
+    state.example = false;
     state.crypto = false;
     renderDiagram();
     selectTab('diagram', true);
@@ -569,7 +581,8 @@
   // ===== 開始 =====
   I18n.init(document);
   state.tab = tabFromHash();
-  state.sel = selFromSearch(location.search) || state.sel;
+  const fromUrl = selFromSearch(location.search);
+  if (fromUrl) { state.sel = fromUrl; state.example = false; }
   selectTab(state.tab);
   renderAll();
   wideQuery.addEventListener('change', () => fitFigures(true));

@@ -28,7 +28,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 ![The Diagram tab with two operations selected](assets/en/screenshot.png)
 
-> *A→B and A∧¬B selected in the Diagram tab: the operation that satisfies both (Always false) and the one that satisfies either (Always true) get a ◆, and the details show two Venn diagrams and the truth tables. Clear and Share sit just above the diagram on the right*
+> *A→B and A∧¬B selected in the Diagram tab: the operation that satisfies both (Always false) gets a ▼ and the one that satisfies either (Always true) a ▲, and the details show two Venn diagrams and the truth tables. Clear and Share sit just above the diagram on the right*
 
 ![The access rule in the Rules tab](assets/en/screenshot-rules.png)
 
@@ -47,7 +47,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Diagram: the 16 operations in five rows by how many cases make them true (4/4 to 0/4), joined by 32 lines. From 900 px wide each mark has a Venn diagram; on narrow screens the marks show only the name
 - One selection: the operations looser than the selected one (always true when it is true) are blue with a thick top edge, the stricter ones orange with a thick bottom edge, with the line "○ looser, ○ stricter, ○ not comparable"
 - Details: the name of the operation, the notation (∧, ∨, ¬, →, ↔, ⊕), other names, a large Venn diagram and the truth table (in the order TT, TF, FT, FF)
-- Two selections: the operation that satisfies both and the one that satisfies either get a ◆, with the truth tables side by side. When one contains the other, a sentence gives the reason
+- Two selections: the operation that satisfies both gets a ▼ and the one that satisfies either a ▲, with the truth tables side by side. When one contains the other, a sentence gives the reason
 - Share: the Share button just above the diagram passes a link that keeps the selected operations in order (`?sel=…#diagram`, without the display language) through the share sheet on phones and tablets, or by copying it to the clipboard on computers. When neither works, the link appears in a read-only box. When the page is opened directly as a file, the link uses the public address (GitHub Pages) instead of the local path
 - Color by use in ciphers: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term A×B (A and B) get different colors, and the balanced row (true in 2 of 4 cases) gets a band
 - Rules: in five situations (access rule, detection rule, misreading "if ... then", recovery and multi-factor authentication, free choice), choose the operation before and after a change, and the tool answers looser, stricter, neither or the same. The diagram shows the path along the lines with an arrow (an arc for neither), and the table marks the cases that now match and those that no longer do. "Notes" at the bottom (closed at first) explains the security side of the selected situation
@@ -62,7 +62,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 ## 📖 How to use
 
-1. In the Diagram tab, press an operation. The looser operations turn blue, the stricter ones orange, and the details show its name and truth table. Press another one to compare the two. A third press starts again from that operation.
+1. In the Diagram tab, press an operation. When the page opens, AND is selected as an example, and the first operation you press replaces it. The looser operations turn blue, the stricter ones orange, and the details show its name and truth table. Press another one to compare the two. A third press starts again from that operation. Below 900 px wide, the link just below the diagram jumps to the details.
 2. In the Rules tab, choose a situation, then the operation before and after the change. The result appears with a sentence that fits the situation. Open "Notes" at the bottom to read about security in that situation.
 3. In the Reference tab, press the heading of a field to open it and read the cards. The button on card 8 selects A→B and A∧¬B in the Diagram tab.
 
@@ -72,7 +72,7 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 
 - Sort a change to an access rule before review: rewriting the condition from `OR` to `AND` is "stricter", with two fewer cases matching (TF and FT). Someone reading a configuration diff can explain from the movement in the diagram whether a change narrows or widens what gets through.
 - Catch "if A then B" mistaken for "if B then A" in statements about records: rewriting A→B as B→A is "neither", with one case that now matches and one that no longer does. An auditor can show with one row of the table that the two similar statements claim different things.
-- Find the result of keeping two policies together, or either of them: the operation that satisfies both A→B and B→A is `XNOR` (equivalence), and the one that satisfies either is `Always true`. When you combine two rules, the ◆ in the diagram shows which operation you get.
+- Find the result of keeping two policies together, or either of them: the operation that satisfies both A→B and B→A is `XNOR` (equivalence), and the one that satisfies either is `Always true`. When you combine two rules, the ▼ and ▲ in the diagram show which operation you get.
 - Show in numbers how many rewrites cannot be compared: select B, and there are 3 looser, 3 stricter and 9 not comparable operations. In training, the numbers show that many rewrites of a rule cannot be called simply stricter or looser.
 - Check every two-input part against what ciphers need: turn the coloring on, and 8 operations are of degree 1 or less and 8 have the term A×B; all six balanced operations are of degree 1 or less. In a cryptography class, the band shows that with two inputs no operation is both balanced and nonlinear.
 - Explain the contrapositive and proof by contradiction by positions in a proof class: A→B and its contrapositive ¬B→¬A are the same mark, and A∧¬B, which proof by contradiction shows to be false, is the negation of A→B, so it is where A→B lands when the diagram is turned 180 degrees.

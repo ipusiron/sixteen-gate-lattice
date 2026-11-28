@@ -59,15 +59,17 @@
 
     // ===== タブ1：図で見る =====
     diagramLead: '演算を押すと、それより緩い演算を青、厳しい演算を橙で示します。別の演算をもう1つ押すと、2つを比べます。',
+    exampleNote: '初めはANDを選んでいます。',
     rankNote: '左の数は、4つの場合のうち真になる場合の数です。',
     figureLabel: '16の演算の図',
     selLineOne: '選んだ演算：{label}（真になる場合{k}/4）',
     selLineTwo: '選んだ演算：①{x}、②{y}',
     selLineNone: '演算を押して選んでください。',
+    toDetail: '下の「選んだ演算」の欄へ',
     countLine: '{label}より緩い演算{looser}個、厳しい演算{stricter}個、比べられない演算{incomparable}個',
-    incomparableNote: '色のない演算は、{label}が真でもその演算が偽になる場合と、その逆の場合の両方があります。',
-    meetLine: '両方を満たす演算：{name}',
-    joinLine: 'どちらかを満たす演算：{name}',
+    incomparableNote: '色のない演算は、{label}が真でもその演算が偽になる場合と、{label}が偽でもその演算が真になる場合の両方があります。',
+    meetLine: '▼両方を満たす演算：{name}',
+    joinLine: '▲どちらかを満たす演算：{name}',
     compNote: '{x}が真なら{y}も必ず真なので、両方を満たす演算は{x}、どちらかを満たす演算は{y}そのものです。',
     compFalse: '常に偽は真になる場合がないので、両方を満たす演算は常に偽、どちらかを満たす演算は{y}です。',
     compTrue: '常に真はどの場合も真なので、両方を満たす演算は{x}、どちらかを満たす演算は常に真です。',
@@ -76,9 +78,10 @@
     legendStricter: '橙＝この演算が真なら、選んだ演算も必ず真になる演算（厳しい）',
     legendNone: '色なし＝比べられない演算',
     legendPicked: '太枠と①②＝選んだ2つの演算',
-    legendDiamond: '◆＝両方を満たす演算と、どちらかを満たす演算',
-    legendLinear: '灰色の斜線＝XORと否定だけで作れる演算（1次以下）',
-    legendQuadratic: '紫＝式にA×B（AかつB）が要る演算。XORと否定だけでは作れない',
+    legendMeet: '▼＝両方を満たす演算',
+    legendJoin: '▲＝どちらかを満たす演算',
+    legendLinear: '灰色の斜線＝XORと否定だけで作れる演算',
+    legendQuadratic: '紫＝XORと否定だけでは作れず、A×B（AかつB）が要る演算',
     legendBalance: '帯＝つり合い（真になる場合が2/4の段）',
     cryptoCount: '半々に出る演算{bal}個（帯の段）、そのうちA×Bが要る演算{both}個',
     cryptoNote: '暗号の部品には、出力が半々に出て、しかもA×Bが要る演算が向いています。2入力の演算には、その両方を満たすものがありません。'
@@ -112,7 +115,7 @@
     relIncomparable: '、{sel}と比べられない',
     relMeet: '、両方を満たす演算',
     relJoin: '、どちらかを満たす演算',
-    relLinear: '、1次以下',
+    relLinear: '、XORと否定だけで作れる',
     relQuadratic: '、A×Bが要る',
 
     // ===== タブ2：ルールで読む =====
@@ -272,7 +275,7 @@
     card3Title: '2つのANDとOR',
     card3Body: '2つの演算XとYについて、両方が真のときだけ真になる演算（X∧Y）と、どちらかが真なら真になる演算（X∨Y）が1つずつ決まります。'
       + 'X∧Yは、XからもYからも線を下へたどって行ける演算のうち、いちばん上の段にあるものです。X∨Yは、XからもYからも線を上へたどって行ける演算のうち、いちばん下の段にあるものです。'
-      + '「図で見る」で2つ選ぶと、この2つに◆が付きます。',
+      + '「図で見る」で2つ選ぶと、X∧Yに▼、X∨Yに▲が付きます。',
     card4Title: '「AならばB」',
     card4Body1: 'A→B（AならばB）は、Aが真でBが偽の場合だけ偽になります。Aが偽なら、Bにかかわらず真です。',
     card4Body2: 'B→Aは別の演算で、図では同じ段の別の印です。一方、対偶の¬B→¬Aは、4つの場合すべてでA→Bと同じ真偽になるので、図の同じ印です。',
@@ -560,12 +563,12 @@
     helpRead2: 'ベン図：左の円がA、右の円がBです。枠の中で円の外は、AもBも偽の場合です。塗った所で、その演算が真になります。',
     helpRead3: '上の段ほど、真になる場合が多い（緩い）演算です。線は、真になる場合が1つだけ違う2つを結びます。',
     helpRead4: '線をたどって上へ行ける演算は、選んだ演算より緩い演算です。下へ行ける演算は、厳しい演算です。',
-    helpRead5: '押し方：1回押すと1つ目、別の演算を押すと2つ目を選びます。3つ目を押すと、それを1つ目にして選び直します。'
-      + '1つ目の演算に①、2つ目の演算に②の印が付き、2つの両方を満たす演算と、どちらかを満たす演算に◆が付きます。'
-      + '選んだ演算をもう一度押すと外します。キーボードでは、Tabで移って、EnterかSpaceで選びます。',
+    helpRead5: '押し方：1回押すと1つ目、別の演算を押すと2つ目を選びます。3つ目を押すと、それを1つ目にして選び直します。開いた直後は、例としてANDを選んでいます。最初に押した演算は、この例と置き換わります。'
+      + '1つ目の演算に①、2つ目の演算に②の印が付き、2つの両方を満たす演算に▼、どちらかを満たす演算に▲が付きます。選んだ演算をもう一度押すと外します。'
+      + 'キーボードでは、Tabで移って、EnterかSpaceで選びます。',
     helpRead6: '幅の狭い画面では、図の印にベン図を出しません。選んだ演算のベン図は、図の下の欄に出ます。',
-    helpRead7: '紫と灰色の斜線：16個の演算は、どれも1・A・B・A×BをXORでつないだ式で書けます（例：OR＝A⊕B⊕A×B、AND＝A×B、XOR＝A⊕B）。'
-      + 'A×Bのない演算は連立1次方程式で解けてしまうので、暗号の部品には使えません。',
+    helpRead7: '紫と灰色の斜線：⊕はXORを表します。16個の演算は、どれも1・A・B・A×BをXORでつないだ式で書けます（例：OR＝A⊕B⊕A×B、AND＝A×B、XOR＝A⊕B）。'
+      + 'A×B（掛け算）の項がない式を1次式と呼びます。1次式で書ける演算は、連立1次方程式を解く方法で入力を割り出せてしまうので、暗号の部品には使えません。',
     sourcesHeading: '出典',
     source1: 'IPUSIRON『暗号技術のすべて』翔泳社、2017年（図4.24・図4.25、P302〜303）',
     source2: 'Donald E. Knuth『The Art of Computer Programming』Vol. 4A、7.1.1節（2変数の16の論理演算の名前と記号）',
@@ -630,15 +633,17 @@
     opName: '{label} ({name})',
 
     diagramLead: 'Press an operation: the looser operations turn blue and the stricter ones orange. Press another one to compare the two.',
+    exampleNote: 'AND is selected at first.',
     rankNote: 'The number on the left is how many of the four cases make the operation true.',
     figureLabel: 'Diagram of the 16 operations',
     selLineOne: 'Selected: {label} (true in {k} of 4 cases)',
     selLineTwo: 'Selected: (1) {x}, (2) {y}',
     selLineNone: 'Press an operation to select it.',
+    toDetail: 'Go to "Selected operation" below',
     countLine: '{looser} looser than {label}, {stricter} stricter, {incomparable} not comparable',
     incomparableNote: 'An operation without a color is false in some case where {label} is true, and true in some case where {label} is false.',
-    meetLine: 'Satisfies both: {name}',
-    joinLine: 'Satisfies either: {name}',
+    meetLine: '▼ Satisfies both: {name}',
+    joinLine: '▲ Satisfies either: {name}',
     compNote: 'Whenever {x} is true, {y} is true too, so {x} itself satisfies both and {y} itself satisfies either.',
     compFalse: 'Always false is never true, so Always false satisfies both and {y} satisfies either.',
     compTrue: 'Always true is true in every case, so {x} satisfies both and Always true satisfies either.',
@@ -647,9 +652,10 @@
     legendStricter: 'Orange = whenever it is true, the selected operation is true too (stricter)',
     legendNone: 'No color = not comparable',
     legendPicked: 'Thick frame with (1) and (2) = the two selected operations',
-    legendDiamond: '◆ = the operation that satisfies both and the one that satisfies either',
-    legendLinear: 'Gray hatching = XOR and negation are enough (degree 1 or less)',
-    legendQuadratic: 'Purple = the formula needs A×B (A and B); XOR and negation are not enough',
+    legendMeet: '▼ = the operation that satisfies both',
+    legendJoin: '▲ = the operation that satisfies either',
+    legendLinear: 'Gray hatching = can be made with XOR and negation alone',
+    legendQuadratic: 'Purple = cannot be made with XOR and negation alone; needs A×B (A and B)',
     legendBalance: 'Band = balanced (the row that is true in 2 of 4 cases)',
     cryptoCount: '{bal} balanced operations (the band), {both} of them need A×B',
     cryptoNote: 'Cipher components need operations that are balanced and also need A×B. No two-input operation has both. '
@@ -684,7 +690,7 @@
     relIncomparable: ', not comparable with {sel}',
     relMeet: ', satisfies both',
     relJoin: ', satisfies either',
-    relLinear: ', degree 1 or less',
+    relLinear: ', can be made with XOR and negation alone',
     relQuadratic: ', needs A×B',
 
     rulesLead: 'Choose a situation to give A and B a meaning. Choose the operation before and after a change, '
@@ -870,8 +876,10 @@
     'daily.false': 'never',
     card3Title: 'AND and OR of two operations',
     card3Body: 'For two operations X and Y, there is one operation that is true only when both are true (X∧Y), '
-      + 'and one that is true when either is true (X∨Y). X∧Y is the highest operation you can reach by following lines down from both X and Y. '
-      + 'X∨Y is the lowest operation you can reach by following lines up from both. Select two in Diagram, and these two get a ◆.',
+      + 'and one that is true when either is true (X∨Y). '
+      + 'X∧Y is the highest operation you can reach by following lines down from both X and Y. '
+      + 'X∨Y is the lowest operation you can reach by following lines up from both. '
+      + 'Select two in Diagram, and X∧Y gets a ▼ and X∨Y a ▲.',
     card4Title: '"If A then B"',
     card4Body1: 'A→B (if A then B) is false only when A is true and B is false. When A is false, it is true whatever B is.',
     card4Body2: 'B→A is a different operation, another mark in the same row of the diagram. '
@@ -1228,12 +1236,18 @@
       + 'The shaded areas are where the operation is true.',
     helpRead3: 'The higher the row, the more cases are true (the looser the operation). A line joins two operations that differ in exactly one case.',
     helpRead4: 'Operations reached by following lines up are looser than the selected one. Those reached by following lines down are stricter.',
-    helpRead5: 'Selecting: the first press selects one operation, and pressing another selects a second. A third press starts again from that operation. '
-      + 'The first operation gets (1) and the second gets (2), and ◆ marks the operation that satisfies both and the one that satisfies either. '
-      + 'Pressing a selected operation again removes it. With a keyboard, move with Tab and select with Enter or Space.',
+    helpRead5: 'Selecting: the first press selects one operation, and pressing another selects a second. '
+      + 'A third press starts again from that operation. '
+      + 'When the page opens, AND is selected as an example; the first operation you press replaces it. '
+      + 'The first operation gets (1) and the second gets (2); ▼ marks the operation that satisfies both and ▲ the one that satisfies either. '
+      + 'Pressing a selected operation again removes it. '
+      + 'With a keyboard, move with Tab and select with Enter or Space.',
     helpRead6: 'On a narrow screen the marks in the diagram have no Venn diagram. The Venn diagram of the selected operation is shown below the diagram.',
-    helpRead7: 'Purple and gray hatching: each of the 16 operations can be written as an XOR of 1, A, B and A×B (for example, OR = A⊕B⊕A×B, AND = A×B, XOR = A⊕B). '
-      + 'Operations without A×B can be solved as a system of linear equations, so they do not suit cipher components.',
+    helpRead7: 'Purple and gray hatching: ⊕ stands for XOR. '
+      + 'Each of the 16 operations can be written as an XOR of 1, A, B and A×B (for example, OR = A⊕B⊕A×B, AND = A×B, XOR = A⊕B). '
+      + 'A formula without the product term A×B is called linear (of degree 1). '
+      + 'Operations written as linear formulas can be undone by solving a system of linear equations, '
+      + 'so they do not suit cipher components.',
     sourcesHeading: 'Sources',
     source1: 'IPUSIRON, Ango Gijutsu no Subete, Shoeisha, 2017 (Figures 4.24 and 4.25, pp. 302–303; Japanese-language book)',
     source2: 'Donald E. Knuth, The Art of Computer Programming, Vol. 4A, Section 7.1.1 (names and notation of the 16 two-variable operations)',

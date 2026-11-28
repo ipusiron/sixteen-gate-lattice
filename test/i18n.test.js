@@ -115,3 +115,13 @@ test('解説：5つの場面それぞれに2〜4段落（日英）', () => {
     for (let i = 1; i <= n; i++) assert.ok(M.en[`notes.${s.id}.${i}`], `${s.id} ${i}`);
   }
 });
+
+test('2つ選んだときの印：両方を満たす演算は▼、どちらかを満たす演算は▲。文・凡例・ヘルプ・カードで合わせ、◆は使わない', () => {
+  for (const lang of ['ja', 'en']) {
+    assert.ok(M[lang].meetLine.startsWith('▼') && M[lang].joinLine.startsWith('▲'), lang);
+    assert.ok(M[lang].legendMeet.startsWith('▼') && M[lang].legendJoin.startsWith('▲'), lang);
+    for (const key of ['helpRead5', 'card3Body']) assert.ok(M[lang][key].includes('▼') && M[lang][key].includes('▲'), `${lang} ${key}`);
+    for (const [key, value] of Object.entries(M[lang])) assert.ok(!value.includes('◆'), `${lang} ${key}`);
+  }
+  assert.ok(M.ja.exampleNote === '初めはANDを選んでいます。' && M.en.exampleNote);
+});

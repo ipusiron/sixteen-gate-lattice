@@ -7,8 +7,8 @@ Run with a Python that already has Playwright and its Chromium, Firefox and WebK
 Layout: at 320, 390, 600, 900 and 1280 pixels wide, in Japanese and English, light and dark, in the three browsers, with the page
 served over HTTP, the three tabs and the help are opened one by one: no console error, no CSP violation, no sideways scroll of the
 page, nothing sticking out of the panel, no line break inside a word, and the tab bar stays where it was when the tab changes. On the
-English page no Japanese is left. Behavior: the diagram opens with AND selected; pressing marks the looser and stricter operations
-and gives the counts; a second press compares two (◆ on the AND and OR of the two); a third press starts again; pressing a selected
+English page no Japanese is left. Behavior: the diagram opens with AND selected as an example that the first press replaces; pressing marks the looser and stricter operations
+and gives the counts; a second press compares two (▼ on the AND and ▲ on the OR of the two); a third press starts again; pressing a selected
 operation removes it; the keyboard (Tab, Enter, Space) selects without scrolling the page; the switch colors the operations by degree;
 the Share button passes a link with sel and without lang (the clipboard, or a selected read-only box when that fails) and its
 status does not move the buttons; the rules tab gives the four results with the arrow along the lines or the arc; the reference cards sit in five fields
@@ -243,7 +243,7 @@ def test_diagram(browser, url, name, width, height):
     check(classes["and"] == "picked", (name, "AND selected at first", classes["and"]))
     check(sum(c == "looser" for c in classes.values()) == 7 and sum(c == "stricter" for c in classes.values()) == 1, (name, "AND counts"))
     check(page.text_content("#count-line") == "ANDより緩い演算7個、厳しい演算1個、比べられない演算7個", (name, "count line AND"))
-    check(page.text_content("#sel-line") == "選んだ演算：AND（真になる場合1/4）", (name, "sel line"))
+    check(page.text_content("#sel-line") == "選んだ演算：AND（真になる場合1/4）下の「選んだ演算」の欄へ", (name, "sel line", page.text_content("#sel-line")))
     check(page.text_content(".detail-name") == "AND（論理積）", (name, "detail name"))
     check(page.evaluate("document.querySelectorAll('#detail-body .truth-table tbody tr').length") == 4, (name, "truth table"))
     rows = page.evaluate("[...document.querySelectorAll('#detail-body .truth-table tbody tr')].map(r => r.textContent)")
@@ -251,9 +251,14 @@ def test_diagram(browser, url, name, width, height):
     y = page.evaluate("window.scrollY")
     page.evaluate("window.scrollTo(0, 200)")
     y = page.evaluate("window.scrollY")
-    # Press AND again: nothing selected
-    page.click("#figure .node[data-id=and]")
+    check(page.text_content("#example-note") == "初めはANDを選んでいます。", (name, "example note"))
+    # The first AND is an example: the first press replaces it (no second mark)
+    page.click("#figure .node[data-id=or]")
     check(page.evaluate("window.scrollY") == y, (name, "pressing does not scroll"))
+    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["or"], (name, "first press replaces the example"))
+    check(page.text_content("#figure .node[data-id=or] .corner-left") == "", (name, "no (2) after the first press"))
+    # Press OR again: nothing selected
+    page.click("#figure .node[data-id=or]")
     check(set(node_classes(page).values()) == {""}, (name, "nothing selected"))
     check(page.is_disabled("#reset"), (name, "reset disabled when nothing is selected"))
     # B: 3 looser, 3 stricter, 9 not comparable
@@ -266,14 +271,18 @@ def test_diagram(browser, url, name, width, height):
           and page.evaluate("document.querySelectorAll('#figure .edge.down').length") == 4, (name, "highlighted lines"))
     label = page.get_attribute("#figure .node[data-id=or]", "aria-label")
     check(label == "OR、真になる場合3/4、Bより緩い", (name, "aria-label", label))
-    # A as the second: AND and OR get the diamond
+    # A as the second: AND gets the down triangle (both), OR the up triangle (either)
     page.click("#figure .node[data-id=a]")
     classes = node_classes(page)
     check(classes["a"] == "picked" and classes["b"] == "picked", (name, "two picked"))
-    diamonds = page.evaluate("[...document.querySelectorAll('#figure .corner-right')].filter(t => t.textContent === '◆').map(t => t.parentNode.dataset.id)")
-    check(sorted(diamonds) == ["and", "or"], (name, "diamonds", diamonds))
+    marks = page.evaluate("Object.fromEntries([...document.querySelectorAll('#figure .corner-right')].filter(t => t.textContent).map(t => [t.parentNode.dataset.id, t.textContent]))")
+    check(marks == {"and": "▼", "or": "▲"}, (name, "meet and join marks", marks))
+    heads = page.evaluate("[...document.querySelectorAll('#detail-body .truth-table thead th')].map(th => th.textContent)")
+    check(heads[-2:] == ["▼両方", "▲どちらか"], (name, "table heads", heads))
+    legend = page.evaluate("[...document.querySelectorAll('#legend li > span')].map(li => li.textContent)")
+    check(legend[1:] == ["▼＝両方を満たす演算", "▲＝どちらかを満たす演算"], (name, "legend", legend))
     check(page.text_content("#figure .node[data-id=b] .corner-left") == "①", (name, "badge 1"))
-    check("両方を満たす演算：AND" in page.text_content("#count-line"), (name, "meet line"))
+    check("▼両方を満たす演算：AND" in page.text_content("#count-line"), (name, "meet line"))
     check(page.evaluate("document.querySelectorAll('#detail-body .truth-table thead th').length") == 6, (name, "two-column truth table"))
     # B and OR: the AND is B itself, with the reason
     page.click("#figure .node[data-id=a]")
@@ -409,6 +418,23 @@ def test_rules(browser, url, name, width, height):
     check("sel=" not in page.evaluate("location.search") and page.evaluate("location.hash") == "#diagram", (name, "reset clears sel"))
     assert_clean(page, errors, name)
     context.close()
+    # A selection from ?sel= is not an example: the next press adds a second operation
+    context, page, errors = open_page(browser, url, width, height, "ja", "light", "&sel=and#diagram")
+    page.click("#figure .node[data-id=or]")
+    picked = page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)")
+    check(sorted(picked) == ["and", "or"], (name, "?sel is not an example", picked))
+    # Below 900 px the line just below the diagram links to the details; it jumps only when pressed
+    link = page.locator("#sel-line .to-detail")
+    if width < 900:
+        check(link.is_visible(), (name, "link to the details"))
+        link.click()
+        page.wait_for_timeout(200)
+        top = page.evaluate("document.getElementById('detail').getBoundingClientRect().top")
+        check(-2 <= top < height / 2 and page.evaluate("location.hash") == "#diagram", (name, "jump to the details", top))
+    else:
+        check(not link.is_visible(), (name, "no link from 900 px"))
+    assert_clean(page, errors, name)
+    context.close()
 
 
 SHARE_STUB = """(mode) => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
@@ -476,7 +502,7 @@ def test_help(browser, url, name):
     page.click("#figure .node[data-id=b]")
     page.click("#language")
     check(page.evaluate("document.documentElement.lang") == "en", (name, "English"))
-    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["b", "and"], (name, "kept"))
+    check(page.evaluate("[...document.querySelectorAll('#figure .node.picked')].map(g => g.dataset.id)") == ["b"], (name, "kept"))
     check(page.text_content("#theme-label") == "Light", (name, "theme label"))
     # Fields open and close with the keyboard; the figure inside follows the language
     page.click("#tab-reference")
