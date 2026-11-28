@@ -283,13 +283,16 @@
     card5Head1: '演算',
     card5Head2: '否定',
     card5Head3: '双対',
-    card6Title: '暗号の部品に求める性質',
-    card6Body1: 'このカードでは、T（真）を1、F（偽）を0と書きます。暗号の部品（Sボックスなど）には、出力に0と1が半々に出ること（つり合い）と、'
+    card6Title: '共通鍵暗号の部品に求める性質',
+    card6Body1: 'このカードでいう暗号は、ビットを混ぜ合わせて作る共通鍵暗号（ブロック暗号やストリーム暗号）とハッシュ関数です。'
+      + 'RSAのような公開鍵暗号は数の性質（素因数分解の難しさなど）を使うので、この話とは別です。'
+      + 'このカードでは、T（真）を1、F（偽）を0と書きます。共通鍵暗号の部品（Sボックスなど）には、出力に0と1が半々に出ること（つり合い）と、'
       + 'XORだけの1次式で書けないこと（非線形）が求められます。',
     card6Body2: 'XOR（⊕）とAND（かけ算）で書いた式を代数標準形と呼びます。A×BはAとBのかけ算で、AかつB（AND）と同じです。'
       + '式にA×Bの項があれば2次、なければ1次以下です。'
       + '2入力では、つり合いの6個（真になる場合が2/4の段）はすべて1次以下なので、2つを両立する演算はありません。',
-    card6Body3: '3入力なら、多数決（3つのうち2つ以上が1なら1）が両立します。代数標準形はA×B⊕B×C⊕C×Aの2次で、8つの場合のうち4つで1になります。',
+    card6Body3: '3入力なら、多数決（3つのうち2つ以上が1なら1）が両立します。代数標準形はA×B⊕B×C⊕C×Aの2次で、8つの場合のうち4つで1になります。'
+      + 'ハッシュ関数のSHA-256も、この多数決をMajという名前の部品として使っています。',
     card6Head1: '演算',
     card6Head2: '代数標準形',
     card6Head3: '次数',
@@ -855,15 +858,18 @@
     card5Head1: 'Operation',
     card5Head2: 'Negation',
     card5Head3: 'Dual',
-    card6Title: 'What ciphers need from their parts',
-    card6Body1: 'On this card T (true) is written 1 and F (false) 0. A part of a cipher, such as an S-box, should output 0 and 1 equally often (balanced), '
+    card6Title: 'What symmetric ciphers need from their parts',
+    card6Body1: 'The ciphers on this card are symmetric-key ciphers built by mixing bits (block ciphers and stream ciphers), and hash functions. '
+      + 'Public-key ciphers such as RSA rely on properties of numbers (such as the hardness of factoring), which is a separate story. '
+      + 'On this card T (true) is written 1 and F (false) 0. A part of a symmetric cipher, such as an S-box, should output 0 and 1 equally often (balanced), '
       + 'and should not be a first-degree expression of XOR alone (nonlinear).',
     card6Body2: 'An expression written with XOR (⊕) and AND (multiplication) is called the algebraic normal form. A×B is A times B, which is the same as A and B (AND). '
       + 'With the term A×B it is of degree 2; '
       + 'without it, of degree 1 or less. With two inputs, all six balanced operations (the row that is true in 2 of 4 cases) are of degree 1 or less, '
       + 'so no operation has both properties.',
     card6Body3: 'With three inputs, the majority function (1 when at least two of the three are 1) has both. '
-      + 'Its algebraic normal form A×B⊕B×C⊕C×A is of degree 2, and it is 1 in four of the eight cases.',
+      + 'Its algebraic normal form A×B⊕B×C⊕C×A is of degree 2, and it is 1 in four of the eight cases. '
+      + 'The hash function SHA-256 uses this majority function as a part named Maj.',
     card6Head1: 'Operation',
     card6Head2: 'Algebraic normal form',
     card6Head3: 'Degree',
