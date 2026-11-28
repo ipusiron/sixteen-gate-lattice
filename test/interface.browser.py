@@ -280,7 +280,7 @@ def test_diagram(browser, url, name, width, height):
     heads = page.evaluate("[...document.querySelectorAll('#detail-body .truth-table thead th')].map(th => th.textContent)")
     check(heads[-2:] == ["▼両方", "▲どちらか"], (name, "table heads", heads))
     legend = page.evaluate("[...document.querySelectorAll('#legend li > span')].map(li => li.textContent)")
-    check(legend[1:] == ["▼＝両方を満たす演算", "▲＝どちらかを満たす演算"], (name, "legend", legend))
+    check(legend[1:] == ["▼＝両方を満たす演算（2つから線を下へたどって出会う所）", "▲＝どちらかを満たす演算（2つから線を上へたどって出会う所）"], (name, "legend", legend))
     check(page.text_content("#figure .node[data-id=b] .corner-left") == "①", (name, "badge 1"))
     check("▼両方を満たす演算：AND" in page.text_content("#count-line"), (name, "meet line"))
     check(page.evaluate("document.querySelectorAll('#detail-body .truth-table thead th').length") == 6, (name, "two-column truth table"))
