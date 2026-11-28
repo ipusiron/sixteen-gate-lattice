@@ -268,7 +268,7 @@
     card9Row3: 'その暗号を無視できない確率で破る、効率のよい攻撃者がいる',
     card9Row4: 'その攻撃者を部品にして、RSA問題を効率よく解くアルゴリズムを組める',
     card10Title: '「任意」と「存在」',
-    card10Body0: '16の演算の図は、AとBの真偽だけを扱います。「どの〜も」（任意、∀）と「ある〜が」（存在、∃）はその外の話で、このカードは図の先の発展です。',
+    card10Body0: '16の演算の図で扱うのは、AとBが真か偽かだけです。このカードでは図から一歩進んで、「どの〜も」（任意、∀）と「ある〜が」（存在、∃）という言い方を扱います。',
     card10Body1: '順番で意味が変わります。「どのアカウントにも、それを開けるパスワードがある」（∀アカウント\u200b∃パスワード）では、パスワードはアカウントごとに違ってかまいません。'
       + '「どのアカウントも開ける1つのパスワードがある」（∃パスワード\u200b∀アカウント）は、マスターパスワードがあるという主張で、前の主張より強い主張です。',
     card10Body2: '否定すると、∀と∃が入れ替わります。「どの攻撃者も破れない」の否定は「破れる攻撃者がいる」（¬∀＝∃¬）、'
@@ -622,7 +622,7 @@
     card9Row4: 'That attacker can be used as a part to build an algorithm that solves the RSA problem efficiently',
     card10Title: '"For every" and "there exists"',
     card10Body0: 'The diagram of the 16 operations deals only with the truth values of A and B. '
-      + '"For every" (∀) and "there exists" (∃) lie outside it; this card goes one step beyond the diagram.',
+      + 'This card goes a step further and deals with the phrases "for every" (∀) and "there exists" (∃).',
     card10Body1: 'The order changes the meaning. In "every account has a password that opens it" (∀ account ∃ password), '
       + 'each account may have its own password. "There is one password that opens every account" (∃ password ∀ account) '
       + 'claims a master password, and is the stronger claim.',
