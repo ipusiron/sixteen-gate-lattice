@@ -275,10 +275,18 @@
       + '「破れる攻撃者がいる」の否定は「どの攻撃者も破れない」（¬∃＝∀¬）です。',
     card10Body3: 'カード9の対偶に当てはめます。B＝「どの効率のよい攻撃者も破れない」（∀）なので、¬B＝「破る攻撃者がいる」（∃）です。'
       + 'A＝「どの効率のよいアルゴリズムも解けない」（∀）なので、¬A＝「解くアルゴリズムがある」（∃）です。対偶にすると、両側の∀が∃に入れ替わります。',
-    card10Body4: '順番は、証明の種類も分けます。攻撃者の中身を見ない帰着（ブラックボックスの帰着）が示すのは、'
-      + '「ある1つの組み立て方Rがあって、どの攻撃者についても、それが暗号を破るなら、Rはその攻撃者を使って問題を解く」（∃R∀攻撃者）です。'
-      + '攻撃者ごとに別の解き方を用意してよい「どの攻撃者についても、それが暗号を破るなら、問題を解くアルゴリズムがある」（∀攻撃者∃アルゴリズム）より強い主張で、'
-      + '上のパスワードの例と同じ形の違いです。',
+    card10Body4: '∀と∃の順番の違いは、帰着の強さの違いにもなります。暗号を破る攻撃者が3人いるとして、2つの形を図で比べます。',
+    card10Body5: '左は「どの攻撃者についても、その攻撃者を使って問題を解く方法がある」という形（∀攻撃者∃解き方）です。'
+      + '解き方は攻撃者ごとに作り直してかまいません。上のパスワードの例でいえば、アカウントごとに違うパスワードにあたります。',
+    card10Body6: '右は「1つの組み立て方Rがあって、どの攻撃者を差し込んでも問題を解ける」という形（∃R∀攻撃者）です。'
+      + 'Rは攻撃者の中身を見ず、問いを渡して答えを受け取るだけで使います。これをブラックボックスの帰着と呼びます。'
+      + 'マスターパスワードと同じで、右のほうが強い主張です。カード11のRも、どの素因数分解のアルゴリズムFを差し込んでも動くので、右の形です。',
+    card10Figure: '攻撃者ごとに別の解き方を用意する形と、1つの組み立て方Rがどの攻撃者にも使える形を並べた図',
+    'q.left': '攻撃者ごとに別の解き方（∀∃）',
+    'q.right': '1つのRがどの攻撃者にも使える（∃∀）',
+    'q.attacker': '攻撃者{n}',
+    'q.solver': '解き方{n}',
+    'q.r': 'R（中を見ずに使う）',
     card10Head1: '形',
     card10Head2: '日常の例',
     card10Head3: '暗号の例',
@@ -302,7 +310,7 @@
     'fig.m': 'm＝c^d mod Nを計算する',
     card11Source: '出典：IPUSIRON『暗号技術のすべて』（翔泳社）の図4.25（P303）をもとに作図。'
       + '本書では素因数分解のアルゴリズムをA、RSA問題を解くアルゴリズムをBと呼んでいます。'
-      + 'このツールではA・Bを条件の名前に使うため、F（Factoring）とR（RSA）に呼び変えました。',
+      + '本ツールでは、AとBを条件の名前で使っているため、それぞれをF（Factoring）とR（RSA）に呼び変えました。',
     card11Step1: 'FにNを渡し、素因数pとqを受け取る（Fの中身は見ない）。',
     card11Step2: 'φ(N)＝(p−1)(q−1)を計算する。',
     card11Step3: 'ed≡1 (mod φ(N))となるdを、拡張ユークリッドの互除法で求める。',
@@ -631,10 +639,18 @@
     card10Body3: 'Apply this to the contrapositive of card 9. B = "no efficient attacker can break it" (∀), so ¬B = "there is an attacker that breaks it" (∃). '
       + 'A = "no efficient algorithm can solve it" (∀), so ¬A = "there is an algorithm that solves it" (∃). '
       + 'Taking the contrapositive turns ∀ into ∃ on both sides.',
-    card10Body4: 'The order also separates kinds of proof. A reduction that does not look inside the attacker (a black-box reduction) shows '
-      + '"there is one construction R such that for every attacker, if it breaks the cipher, R solves the problem using that attacker" (∃R ∀ attacker). '
-      + 'This is stronger than "for every attacker, if it breaks the cipher, there is an algorithm that solves the problem" (∀ attacker ∃ algorithm), '
-      + 'which allows a different solver for each attacker: the same difference as in the password example above.',
+    card10Body4: 'The order of ∀ and ∃ also makes reductions stronger or weaker. Suppose three attackers break the cipher; the figure compares the two forms.',
+    card10Body5: 'On the left: "for every attacker, there is a way to solve the problem using that attacker" (∀ attacker ∃ solver). '
+      + 'The solver may be built anew for each attacker. In the password example above, this is a different password for each account.',
+    card10Body6: 'On the right: "there is one construction R that solves the problem whichever attacker is plugged in" (∃R ∀ attacker). '
+      + 'R does not look inside the attacker; it only hands over questions and takes the answers. This is called a black-box reduction. '
+      + 'Like a master password, the right side is the stronger claim. R in card 11 works whichever factoring algorithm F is plugged in, so it has the right-hand form.',
+    card10Figure: 'A figure comparing a separate solver for each attacker with one construction R that works for every attacker',
+    'q.left': 'A separate solver for each attacker (∀∃)',
+    'q.right': 'One R works for every attacker (∃∀)',
+    'q.attacker': 'Attacker {n}',
+    'q.solver': 'Solver {n}',
+    'q.r': 'R (used without looking inside)',
     card10Head1: 'Form',
     card10Head2: 'Everyday example',
     card10Head3: 'Cryptographic example',

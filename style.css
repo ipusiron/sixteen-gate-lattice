@@ -329,6 +329,7 @@ th { background: var(--bg); font-size: .875rem; }
 .reduction .box-r { fill: none; stroke: var(--ink); stroke-width: 3; }
 .reduction .box-f { stroke: var(--ink); stroke-width: 1.5; }
 .reduction .box-inner { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.quant .box-a { stroke: var(--ink); stroke-width: 1.5; }
 .reduction .box-title { font-weight: 700; }
 .reduction .io { font-weight: 700; fill: var(--accent); font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .reduction .flow { fill: none; stroke: var(--ink); stroke-width: 1.6; }

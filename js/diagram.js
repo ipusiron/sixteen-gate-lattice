@@ -282,5 +282,48 @@
     return svg;
   }
 
-  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction });
+  // ∀攻撃者∃解き方（攻撃者ごとに別の解き方）と、∃R∀攻撃者（1つのRがどの攻撃者にも使える）を並べる。狭い幅では縦に積む
+  function buildQuantifier(container, opts) {
+    const W = Math.max(226, Math.min(640, Math.floor(opts.width)));
+    const fs = 13, lh = 18, bh = 30, gap = 8;
+    const side = W >= 520;
+    const P = side ? (W - 16) / 2 : W;
+    const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction quant', role: 'img', 'aria-label': opts.ariaLabel }, container);
+    const box = (x, y, w, label, cls) => {
+      S('rect', { x: round(x), y: round(y), width: round(w), height: bh, rx: 6, class: 'box ' + (cls || '') }, svg);
+      if (cls === 'box-f') S('rect', { x: round(x + 4), y: round(y + 4), width: round(w - 8), height: bh - 8, rx: 4, class: 'box box-inner' }, svg);
+      text(svg, round(x + w / 2), round(y + bh / 2 + fs / 2 - 2), label, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-text' });
+    };
+    const arrow = (from, tip) => {
+      const dx = tip[0] - from[0], dy = tip[1] - from[1], len = Math.hypot(dx, dy);
+      S('line', { x1: round(from[0]), y1: round(from[1]), x2: round(tip[0] - dx / len * 9), y2: round(tip[1] - dy / len * 9), class: 'flow' }, svg);
+      head(svg, tip, from, 10, 'flow-head');
+    };
+    // 1つの枠：題・攻撃者3つ・下の箱
+    const panel = (x0, y0, title, one) => {
+      const lines = wrap(title, P - 8, fs, opts.split);
+      lines.forEach((l, i) => text(svg, round(x0 + P / 2), round(y0 + 14 + i * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' }));
+      const top = y0 + 14 + (lines.length - 1) * lh + 14;
+      const bw = (P - 2 * gap) / 3, low = top + bh + 46;
+      for (let i = 0; i < 3; i++) {
+        const x = x0 + i * (bw + gap);
+        box(x, top, bw, opts.attacker(i + 1), 'box-a');
+        if (!one) {
+          box(x, low, bw, opts.solver(i + 1), 'box-s');
+          arrow([x + bw / 2, top + bh], [x + bw / 2, low]);
+        } else arrow([x + bw / 2, top + bh], [x0 + P / 2 + (i - 1) * Math.min(bw / 2, 40), low]);
+      }
+      if (one) box(x0, low, P, opts.r, 'box-f');
+      return low + bh;
+    };
+    let H;
+    if (side) H = Math.max(panel(0, 0, opts.left, false), panel(P + 16, 0, opts.right, true));
+    else H = panel(0, panel(0, 0, opts.left, false) + 18, opts.right, true);
+    H = Math.ceil(H + 4);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    return svg;
+  }
+
+  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction, buildQuantifier });
 }));
