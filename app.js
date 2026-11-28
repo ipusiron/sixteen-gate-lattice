@@ -151,7 +151,7 @@
   window.addEventListener('hashchange', () => selectTab(tabFromHash()));
 
   // ===== 図の組み立て：枠の幅が変わったときと、言語を替えたときに組み直す =====
-  const built = { figure: null, rules: null, reduction: null, quant: null };
+  const built = { figure: null, rules: null, reduction: null, quant: null, padlock: null };
   let diag = null, rulesDiag = null;
   function widthOf(box) { return Math.floor(box.clientWidth); }
   function buildFigure(force) {
@@ -200,10 +200,23 @@
       attacker: (n) => t('q.attacker', { n }), solver: (n) => t('q.solver', { n }),
     });
   }
+  function buildPadlock(force) {
+    const box = $('padlock-figure');
+    const width = widthOf(box);
+    const key = width + I18n.lang;
+    if (!width || (!force && built.padlock === key)) return;
+    built.padlock = key;
+    box.replaceChildren();
+    D.buildPadlocks(box, {
+      width, split, ariaLabel: t('cardPadFigure'),
+      titles: { and: 'AND', or: 'OR', not: 'NOT', nand: 'NAND/NOR' },
+      captions: { and: t('pad.and'), or: t('pad.or'), not: t('pad.not'), nand: t('pad.nand') },
+    });
+  }
   function fitFigures(force) {
     if (state.tab === 'diagram') buildFigure(force);
     if (state.tab === 'rules') buildRulesFigure(force);
-    if (state.tab === 'reference') { buildReduction(force); buildQuant(force); }
+    if (state.tab === 'reference') { buildReduction(force); buildQuant(force); buildPadlock(force); }
   }
   let resizeFrame = 0;
   window.addEventListener('resize', () => {
@@ -526,7 +539,7 @@
     renderHelp();
     fillSelects();
     labelStackTables();
-    built.figure = built.rules = built.reduction = built.quant = null;
+    built.figure = built.rules = built.reduction = built.quant = built.padlock = null;
     renderDiagram();
     renderRules();
     fitFigures(true);

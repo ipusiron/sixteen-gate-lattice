@@ -376,6 +376,15 @@ th { background: var(--bg); font-size: .875rem; }
 .reduction .box-inner { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 .quant .box-a { stroke: var(--ink); stroke-width: 1.5; }
 .reduction .box-title { font-weight: 700; }
+/* 論理南京錠の線画：扉の縁・錠の本体・ツル・掛け金。拡大しても線の太さは変えない */
+.pad-art * { vector-effect: non-scaling-stroke; }
+.padlocks .pad-edge { stroke: var(--ink); stroke-width: 2.2; }
+.padlocks .pad-body, .padlocks .pad-plate { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+.padlocks .pad-shackle { fill: none; stroke: var(--ink); stroke-width: 4; }
+.padlocks .pad-staple { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.padlocks .pad-guide { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.padlocks .pad-line { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.padlocks .pad-hole { fill: var(--ink); }
 .reduction .io { font-weight: 700; fill: var(--accent); font-family: ui-monospace, Consolas, "Courier New", monospace; }
 .reduction .flow { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .reduction .flow-head { fill: var(--ink); }

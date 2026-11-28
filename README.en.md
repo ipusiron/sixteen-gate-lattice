@@ -51,11 +51,11 @@ These are the English screens in light mode. Use the "Dark" button in the headin
 - Share: the Share button just above the diagram passes a link that keeps the selected operations in order (`?sel=…#diagram`, without the display language) through the share sheet of the device or the clipboard. When neither works, the link appears in a read-only box
 - Color by use in ciphers: the 8 operations whose algebraic normal form is of degree 1 or less and the 8 with the term A×B (A and B) get different colors, and the balanced row (true in 2 of 4 cases) gets a band
 - Rules: in five situations (access rule, detection rule, misreading "if ... then", recovery and multi-factor authentication, free choice), choose the operation before and after a change, and the tool answers looser, stricter, neither or the same. The diagram shows the path along the lines with an arrow (an arc for neither), and the table marks the cases that now match and those that no longer do. "Notes" at the bottom (closed at first) explains the security side of the selected situation
-- Reference: 20 cards in five fields, each opened by pressing its heading (only "The 16 operations and the diagram" is open at first)
+- Reference: 21 cards in five fields, each opened by pressing its heading (only "The 16 operations and the diagram" is open at first)
   - The 16 operations and the diagram: where the 16 come from, reading the diagram, AND and OR of two operations, "if A then B", negation and duality
   - Logic and proof: tautology, De Morgan and chaining, three types of proof, "for every" and "there exists", everyday "or" and the words of law
   - Circuits, communication and data: NAND alone builds everything, NAND and NOR as the basic parts of circuits, XOR in parity and the one-time pad, shading Venn diagrams and SQL WHERE
-  - Cryptography and security: what ciphers need from their parts, security proofs of ciphers use the contrapositive, an example of a reduction, how loose a detection rule is
+  - Cryptography and security: what ciphers need from their parts, security proofs of ciphers use the contrapositive, an example of a reduction, how loose a detection rule is, logic padlocks (AND and OR from how padlocks are joined)
   - Life sciences and medicine: a gene switch (the lac operon), a molecular AND gate read out by light, combining two medical tests
 - Keyboard: Tab moves through the marks row by row, and Enter or Space selects. Pressing does not make the page jump
 - Japanese and English screens, light and dark, usable from 320 px wide

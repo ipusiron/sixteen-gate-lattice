@@ -351,5 +351,93 @@
     return svg;
   }
 
-  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction, buildQuantifier });
+  // ===== 座学の論理南京錠のカード：AND・OR と、考案中の NOT・NAND/NOR のスケッチを線画で並べる =====
+  // 各図は幅200・高さ130の座標で描き、枠の幅に合わせて拡大する。縦の線は扉の縁。広い幅は2×2、狭い幅は縦に積む
+  function padlock(g, cx, top, w, h, angle, reach) {
+    const k = S('g', angle ? { transform: `rotate(${angle} ${cx} ${top + h / 2})` } : {}, g);
+    const r = w * 0.28, up = h * (reach || 0.45);
+    const arc = `A${round(r)} ${round(r)} 0 0 1 ${round(cx + r)} ${round(top - up)}`;
+    S('path', { d: `M${round(cx - r)} ${top} V${round(top - up)} ${arc} V${top}`, class: 'pad-shackle' }, k);
+    S('rect', { x: round(cx - w / 2), y: top, width: w, height: h, rx: 3, class: 'pad-body' }, k);
+    keyhole(k, cx, top + h * 0.4, h);
+    return k;
+  }
+  function keyhole(g, cx, cy, h) {
+    S('circle', { cx: round(cx), cy: round(cy), r: round(h * 0.12), class: 'pad-hole' }, g);
+    const foot = round(cy + h * 0.34);
+    S('polygon', { points: `${round(cx - h * 0.09)},${foot} ${round(cx + h * 0.09)},${foot} ${round(cx)},${round(cy)}`, class: 'pad-hole' }, g);
+  }
+  function screw(g, cx, cy, r) {
+    S('circle', { cx, cy, r, class: 'pad-plate' }, g);
+    S('path', { d: `M${cx - r * 0.6} ${cy} H${cx + r * 0.6} M${cx} ${cy - r * 0.6} V${cy + r * 0.6}`, class: 'pad-line' }, g);
+  }
+  const edge = (g, x) => S('line', { x1: x, y1: 2, x2: x, y2: 128, class: 'pad-edge' }, g);
+  const PADLOCK_ART = {
+    // 扉の縁をまたぐ掛け金が2本。それぞれの受け金に南京錠を1つずつ掛ける
+    and(g) {
+      edge(g, 100);
+      for (const y of [30, 84]) {
+        S('rect', { x: 62, y: y - 6, width: 46, height: 12, rx: 3, class: 'pad-plate' }, g);
+        screw(g, 71, y, 3.5);
+        S('path', { d: `M108 ${y + 4} V${y - 10} A5 5 0 0 1 118 ${y - 10} V${y + 4}`, class: 'pad-staple' }, g);
+        padlock(g, 113, y + 10, 24, 20, 0, 0.55);
+      }
+    },
+    // 2つの南京錠のツルがからみ合って輪になり、扉の縁に掛かる
+    or(g) {
+      edge(g, 100);
+      padlock(g, 80, 70, 34, 30, 20, 1.0);
+      padlock(g, 120, 66, 34, 30, -20, 1.0);
+    },
+    // 縁の左に、ねじ2本で留めた錠の本体。そこから出た棒が縁をまたいで2つの受け金を通り、先にツルの輪がある
+    not(g) {
+      edge(g, 128);
+      for (const cy of [40, 92]) {
+        S('ellipse', { cx: 50, cy, rx: 10, ry: 12, class: 'pad-plate' }, g);
+        screw(g, 50, cy + (cy < 60 ? -2 : 2), 5);
+      }
+      S('rect', { x: 18, y: 48, width: 62, height: 36, rx: 2, class: 'pad-body' }, g);
+      keyhole(g, 34, 60, 30);
+      S('rect', { x: 80, y: 62, width: 70, height: 7, class: 'pad-plate' }, g);
+      for (const x of [118, 138]) S('path', { d: `M${x - 4} 48 Q${x + 8} 65.5 ${x - 4} 83`, class: 'pad-guide' }, g);
+      S('path', { d: 'M148 58 H162 A12 12 0 0 1 162 82 H148', class: 'pad-shackle' }, g);
+    },
+    // 縁をはさんで1本の棒。棒は縁の受け金を通り、左右に南京錠が1つずつ掛かる
+    nand(g) {
+      edge(g, 100);
+      S('rect', { x: 22, y: 40, width: 156, height: 7, rx: 3, class: 'pad-plate' }, g);
+      for (const x of [92, 100, 108]) S('path', { d: `M${x - 3} 30 Q${x + 5} 43.5 ${x - 3} 57`, class: 'pad-guide' }, g);
+      for (const cx of [52, 148]) {
+        padlock(g, cx, 58, 34, 28, 0, 0.75);
+        screw(g, cx - 23, 76, 4);
+        screw(g, cx + 23, 76, 4);
+      }
+    },
+  };
+  function buildPadlocks(container, opts) {
+    const W = Math.max(226, Math.min(640, Math.floor(opts.width)));
+    const fs = 13, lh = 18, gapX = 16, cols = W >= 440 ? 2 : 1;
+    const P = (W - (cols - 1) * gapX) / cols;
+    const s = Math.min(1.4, P / 200);
+    const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction padlocks', role: 'img', 'aria-label': opts.ariaLabel }, container);
+    let y = 0, rowH = 0;
+    ['and', 'or', 'not', 'nand'].forEach((kind, i) => {
+      const col = i % cols;
+      if (col === 0 && i) { y += rowH + 16; rowH = 0; }
+      const x0 = col * (P + gapX);
+      text(svg, round(x0 + P / 2), y + 14, opts.titles[kind], { 'font-size': fs, 'text-anchor': 'middle', class: 'box-title' });
+      const art = S('g', { transform: `translate(${round(x0 + (P - 200 * s) / 2)} ${y + 24}) scale(${round(s * 100) / 100})`, class: 'pad-art' }, svg);
+      PADLOCK_ART[kind](art);
+      const capTop = y + 24 + 130 * s + 18;
+      const lines = wrap(opts.captions[kind], P - 8, fs, opts.split);
+      lines.forEach((l, j) => text(svg, round(x0 + P / 2), round(capTop + j * lh), l, { 'font-size': fs, 'text-anchor': 'middle', class: 'box-text' }));
+      rowH = Math.max(rowH, capTop - y + (lines.length - 1) * lh + 6);
+    });
+    const H = Math.ceil(y + rowH);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    return svg;
+  }
+
+  return Object.freeze({ NS, textWidth, wrap, layout, build, venn, vennSvg, drawChange, buildReduction, buildQuantifier, buildPadlocks });
 }));
