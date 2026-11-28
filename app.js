@@ -274,8 +274,13 @@
     shareStatus('shareManual');
     try { input.focus(); input.select(); } catch (_) { /* 選べなくても欄は見える */ }
   }
+  // 公開版のアドレス（og:url）。ファイルを直接開いたときの共有に使う
+  function publicUrl() {
+    const meta = document.querySelector('meta[property="og:url"]');
+    return meta ? meta.getAttribute('content') : '';
+  }
   async function share() {
-    const url = Core.shareUrl(location.href, state.sel);
+    const url = Core.shareUrl(location.href, state.sel, publicUrl());
     $('share-box').hidden = true;
     try {
       if (useShareSheet() && typeof navigator.share === 'function') {
@@ -358,7 +363,7 @@
     $('crypto').setAttribute('aria-checked', state.crypto ? 'true' : 'false');
     $('crypto-state').textContent = t(state.crypto ? 'switchOn' : 'switchOff');
     $('reset').disabled = !sel.length;
-    if (!$('share-box').hidden) $('share-url').value = Core.shareUrl(location.href, sel);
+    if (!$('share-box').hidden) $('share-url').value = Core.shareUrl(location.href, sel, publicUrl());
     renderDetail(meet, join);
   }
 

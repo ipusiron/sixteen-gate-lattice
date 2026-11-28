@@ -509,12 +509,16 @@ def test_file_url(browser, name):
     # Share from file:// never opens the share sheet: it copies the link, or shows it in the box, without an error
     page.click("#tab-diagram")
     page.evaluate("""() => { window.__shares = 0;
-      Object.defineProperty(navigator, 'share', { value: () => { window.__shares += 1; return Promise.resolve(); }, configurable: true }); }""")
+      Object.defineProperty(navigator, 'share', { value: () => { window.__shares += 1; return Promise.resolve(); }, configurable: true });
+      window.__copied = '';
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } }, configurable: true }); }""")
     page.click("#share")
     page.wait_for_timeout(300)
     shown = page.evaluate("[document.getElementById('share-status').textContent, document.getElementById('share-box').hidden, window.__shares]")
     check(shown[2] == 0, (name, "file:// does not call navigator.share", shown))
     check(shown[0] != "" or not shown[1], (name, "file:// share gives the link", shown))
+    copied = page.evaluate("window.__copied")
+    check(copied.startswith("https://ipusiron.github.io/sixteen-gate-lattice/?sel=") and copied.endswith("#diagram"), (name, "file:// shares the public address", copied))
     check(not errors, (name, "file:// errors", errors))
     context.close()
 

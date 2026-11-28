@@ -189,8 +189,11 @@
   }
 
   // 共有するリンク：今のURLから lang を除き、選んだ演算を順に sel へ入れ、「図で見る」タブ（#diagram）を開く形にする
-  function shareUrl(href, sel) {
-    const url = new URL(href);
+  // ファイルを直接開いているとき（file:// など）は、手元のパスでなく公開版のアドレス publicUrl を使う
+  function shareUrl(href, sel, publicUrl) {
+    const from = new URL(href);
+    const url = /^https?:$/.test(from.protocol) || !publicUrl ? from : new URL(publicUrl);
+    if (url !== from) url.search = from.search;
     url.searchParams.delete('lang');
     if (sel && sel.length) url.searchParams.set('sel', sel.join(','));
     else url.searchParams.delete('sel');
