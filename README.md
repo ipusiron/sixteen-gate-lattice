@@ -68,21 +68,21 @@ Sixteen Gate Latticeは、2つの条件AとBから作れる16の論理演算（A
 
 ライトモードの日本語の画面です。ダークモードは見出しの「暗くする」、英語の画面は「EN」のボタンで切り替えます。英語の画面の画像は[README.en.md](README.en.md)に載せています。
 
-![開いた直後の「図で見る」タブ](assets/screenshot.png)
+![2つの演算を選んだ「図で見る」タブ](assets/screenshot.png)
 
-> *開いた直後の「図で見る」タブ。ANDを選んだ状態で、ANDより緩い演算を青、厳しい演算を橙で示す*
+> *「図で見る」タブでA→BとA∧¬Bを選んだところ。両方を満たす演算（常に偽）と、どちらかを満たす演算（常に真）に◆が付き、右の欄に2つのベン図と真理値表が出る。図のすぐ上の右端に「選び直す」と「共有」*
 
-![2つの演算を選んだ「図で見る」タブ](assets/screenshot2.png)
+![「ルールで読む」タブの許可のルール](assets/screenshot-rules.png)
 
-> *A→BとB→Aを選んだところ。両方を満たす演算（XNOR）と、どちらかを満たす演算（常に真）に◆が付く*
+> *「ルールで読む」タブを開いた直後の許可のルール。ORからANDへの書き換えは「厳しくなった」で、太い線と矢印が線を下へたどり、表には外れる2つの場合が出る。一番下の「解説」を開いた状態*
 
-![「ルールで読む」タブの「ならば」の読み違い](assets/screenshot3.png)
+![分野「16個の演算と図」を開いた「座学」タブ](assets/screenshot-reference.png)
 
-> *「ルールで読む」タブ。A→BからB→Aへの書き換えは「どちらでもない」で、矢印は印の外側を弧で結ぶ*
+> *「座学」タブ。カードを5つの分野に分け、最初は「16個の演算と図」だけを開いている*
 
-![「座学」タブのカード18](assets/screenshot4.png)
+![「座学」タブの論理南京錠の図](assets/screenshot-padlock.png)
 
-> *「座学」タブのカード18。素因数分解のアルゴリズムFを部品にして、RSA問題を解くアルゴリズムRを組む図*
+> *「座学」タブのカード20（論理南京錠）。鎖と南京錠で作るANDとOR、ばねで押し出す閂で作るNOT・NAND・NOR。左が扉、右が柱*
 
 ## ✨ 機能
 
@@ -190,15 +190,15 @@ sixteen-gate-lattice/          # リポジトリーのルート
 |   |-- messages.js            # 日英の辞書
 |   `-- i18n.js                # 言語の選択と、語の切れ目での折り返し
 |-- assets/                    # READMEの画面の画像（screenshot.pngは共有のときの画像にも使う）
-|   |-- screenshot.png         # 開いた直後の「図で見る」タブ
-|   |-- screenshot2.png        # 2つの演算を選んだところ
-|   |-- screenshot3.png        # 「ルールで読む」タブ
-|   |-- screenshot4.png        # 「座学」タブのカード18
+|   |-- screenshot.png         # 2つの演算を選んだ「図で見る」タブ
+|   |-- screenshot-padlock.png # 「座学」タブの論理南京錠の図
+|   |-- screenshot-reference.png # 分野を開いた「座学」タブ
+|   |-- screenshot-rules.png   # 「ルールで読む」タブ（解説を開いた状態）
 |   `-- en/                    # 英語の画面
-|       |-- screenshot.png     # 開いた直後（英語）
-|       |-- screenshot2.png    # 2つの演算を選んだところ（英語）
-|       |-- screenshot3.png    # 「ルールで読む」タブ（英語）
-|       `-- screenshot4.png    # カード18（英語）
+|       |-- screenshot.png     # 2つの演算を選んだところ（英語）
+|       |-- screenshot-padlock.png # 論理南京錠の図（英語）
+|       |-- screenshot-reference.png # 「座学」タブ（英語）
+|       `-- screenshot-rules.png # 「ルールで読む」タブ（英語）
 `-- test/                      # 自動テスト
     |-- core.test.js           # 真理値表・段・線・含む関係・2つのANDとOR・判定・道・次数
     |-- i18n.test.js           # 日英の辞書のキー・使わない語・差し込んだ文・言語の選び方

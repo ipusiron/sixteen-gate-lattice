@@ -121,7 +121,7 @@ function pngSize(file) {
   return [b.readUInt32BE(16), b.readUInt32BE(20), b.length];
 }
 
-test('画像：README から参照する画像はすべて実在し、幅808px・300KB以下。assets の画像はどれも参照されている', () => {
+test('画像：README から参照する画像はすべて実在し、幅1280px・高さ1100px以下・300KB以下。assets の直下の PNG は README から参照されているものだけ', () => {
   const refs = (text) => [...text.matchAll(/!\[[^\]]*\]\((assets\/[^)]+)\)/g)].map((m) => m[1]);
   const jaRefs = refs(ja);
   const enRefs = refs(en);
@@ -130,7 +130,7 @@ test('画像：README から参照する画像はすべて実在し、幅808px�
   for (const ref of [...jaRefs, ...enRefs]) {
     assert.ok(fs.existsSync(path.join(root, ref)), ref);
     const [w, h, bytes] = pngSize(ref);
-    assert.equal(w, 808, ref);
+    assert.equal(w, 1280, ref);
     assert.ok(h <= 1100 && bytes <= 300000, `${ref}: ${h} ${bytes}`);
   }
   for (const dir of ['assets', 'assets/en']) {

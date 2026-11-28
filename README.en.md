@@ -26,21 +26,21 @@ The three buttons in the heading (below the title when the page is narrower than
 
 These are the English screens in light mode. Use the "Dark" button in the heading for dark mode, and "JA" for the Japanese screen. The Japanese screenshots are in [README.md](README.md).
 
-![The Diagram tab right after opening](assets/en/screenshot.png)
+![The Diagram tab with two operations selected](assets/en/screenshot.png)
 
-> *The Diagram tab right after opening, with AND selected: the operations looser than AND are blue and the stricter one is orange*
+> *A→B and A∧¬B selected in the Diagram tab: the operation that satisfies both (Always false) and the one that satisfies either (Always true) get a ◆, and the details show two Venn diagrams and the truth tables. Clear and Share sit just above the diagram on the right*
 
-![The Diagram tab with two operations selected](assets/en/screenshot2.png)
+![The access rule in the Rules tab](assets/en/screenshot-rules.png)
 
-> *A→B and B→A selected: the operation that satisfies both (XNOR) and the one that satisfies either (Always true) get a ◆*
+> *The access rule right after opening the Rules tab: rewriting OR as AND is "stricter", the thick line and arrow follow the lines down, and the table shows the two cases that no longer match. The notes at the bottom are open*
 
-![Misreading "if ... then" in the Rules tab](assets/en/screenshot3.png)
+![The Reference tab with the first field open](assets/en/screenshot-reference.png)
 
-> *The Rules tab: rewriting A→B as B→A is "neither", and the arrow joins the two with an arc outside the marks*
+> *The Reference tab: the cards are grouped into five fields, and only "The 16 operations and the diagram" is open at first*
 
-![Card 18 in the Reference tab](assets/en/screenshot4.png)
+![The logic padlocks in the Reference tab](assets/en/screenshot-padlock.png)
 
-> *Card 18 in the Reference tab: an algorithm R for the RSA problem built with a factoring algorithm F as a part*
+> *Card 20 in the Reference tab (logic padlocks): AND and OR from chains and padlocks, and NOT, NAND and NOR from a spring-loaded bolt, with the door on the left and the post on the right*
 
 ## ✨ Features
 
@@ -148,15 +148,15 @@ sixteen-gate-lattice/          # Root of the repository
 |   |-- messages.js            # Japanese and English dictionaries
 |   `-- i18n.js                # Language choice and line breaks between Japanese phrases
 |-- assets/                    # Screenshots for the README (screenshot.png is also the shared image)
-|   |-- screenshot.png         # The Diagram tab right after opening
-|   |-- screenshot2.png        # Two operations selected
-|   |-- screenshot3.png        # The Rules tab
-|   |-- screenshot4.png        # Card 18 in the Reference tab
+|   |-- screenshot.png         # The Diagram tab with two operations selected
+|   |-- screenshot-padlock.png # The logic padlocks in the Reference tab
+|   |-- screenshot-reference.png # The Reference tab with a field open
+|   |-- screenshot-rules.png   # The Rules tab with the notes open
 |   `-- en/                    # English screens
-|       |-- screenshot.png     # Right after opening (English)
-|       |-- screenshot2.png    # Two operations selected (English)
-|       |-- screenshot3.png    # The Rules tab (English)
-|       `-- screenshot4.png    # Card 18 (English)
+|       |-- screenshot.png     # Two operations selected (English)
+|       |-- screenshot-padlock.png # The logic padlocks (English)
+|       |-- screenshot-reference.png # The Reference tab (English)
+|       `-- screenshot-rules.png # The Rules tab (English)
 `-- test/                      # Automated tests
     |-- core.test.js           # Truth tables, rows, lines, containment, AND and OR, results, paths, degrees
     |-- i18n.test.js           # Dictionary keys, avoided words, filled-in sentences, language choice
