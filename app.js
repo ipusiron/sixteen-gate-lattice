@@ -14,7 +14,6 @@
   const TABS = ['diagram', 'rules', 'reference'];
   const JAPANESE = /[぀-ヿ㐀-鿿]/;
   const wideQuery = window.matchMedia('(min-width: 900px)');
-  const introQuery = window.matchMedia('(min-width: 600px)');
 
   // 要素を組み立てる（属性は setAttribute、中身は文字か要素）
   function E(tag, attrs, ...children) {
@@ -72,8 +71,6 @@
   });
 
   // 冒頭の「できること」：600px未満ではたたみ、600px以上では開いたままにする（開閉のボタンも隠す）
-  function syncIntro() { $('intro-more').open = introQuery.matches; }
-  introQuery.addEventListener('change', syncIntro);
 
   // ===== ヘルプ（<dialog>）：開くと中へフォーカスが移り、Esc・「閉じる」・外側の暗い所で閉じる。閉じたらヘルプのボタンへ戻る =====
   const helpDialog = $('help-dialog');
@@ -188,7 +185,7 @@
     box.replaceChildren();
     D.buildReduction(box, {
       width, split, ariaLabel: t('card11Figure'),
-      texts: { r: t('fig.r'), f1: t('fig.f1'), f2: t('fig.f2'), e1: t('fig.e1'), e3: t('fig.e3'), m: t('fig.m') },
+      texts: { r: t('fig.r'), f1: t('fig.f1'), f2: t('fig.f2'), p1: t('fig.p1'), e1: t('fig.e1'), e3: t('fig.e3'), m: t('fig.m') },
     });
   }
   function buildQuant(force) {
@@ -488,7 +485,6 @@
 
   // ===== 開始 =====
   I18n.init(document);
-  syncIntro();
   state.tab = tabFromHash();
   state.sel = selFromSearch(location.search) || state.sel;
   selectTab(state.tab);

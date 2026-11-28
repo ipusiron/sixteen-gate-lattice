@@ -18,10 +18,6 @@
     helpButton: 'ヘルプ',
     introLead: '2つの条件AとBから作れる論理演算は、ANDやORを含めて16個あります。'
       + 'このツールは16個を「どの場合に真になるか」で1枚の図に並べ、ある演算が別の演算より厳しいか緩いかを、図の上の位置で見せます。',
-    introMore: 'くわしく（3つのタブでできること）',
-    introFeature1: '図で見る：演算を選ぶと、それより緩い演算と厳しい演算に色が付く',
-    introFeature2: 'ルールで読む：許可や検知の条件を書き換えたとき、厳しくなったかを判定する',
-    introFeature3: '座学：16個の数え方、「ならば」の読み方、証明の型、暗号の安全性の証明',
     introTF: '「T（True）＝1＝真」「F（False）＝0＝偽」と\u200bします。',
     noscript: 'このツールを使うには、JavaScriptを有効にしてください。',
     tabsLabel: 'ツールのタブ',
@@ -181,7 +177,7 @@
     refLead: '16の演算の数え方と図の読み方から、証明の型と暗号の安全性の証明までを、カードにまとめました。',
     card1Title: '16個はどこから来るか',
     card1Body: 'AとBの真偽の組み合わせ（場合）は、TT・TF・FT・FFの4つです。演算は、この4つの場合それぞれで、答えを真にするか偽にするかを決めたものです。'
-      + 'TTで真か偽かの2通り、TFで2通り、FTで2通り、FFで2通りを選べるので、組み合わせは全部で2×2×2×2＝16通り\u200bになります。'
+      + 'TTの演算結果が真か偽かの2通り、TFで2通り、FTで2通り、FFで2通りを選べるので、組み合わせは全部で2×2×2×2＝16通り\u200bになります。'
       + '真になる場合の数で分けると、下の表のとおりです。',
     card1Head1: '真になる場合の数',
     card1Head2: '演算の数',
@@ -305,6 +301,7 @@
     'fig.r': 'R：RSA問題を解くアルゴリズム',
     'fig.f1': 'F：素因数分解を解く',
     'fig.f2': 'アルゴリズム（中は見ない）',
+    'fig.p1': 'p−1とq−1を計算する',
     'fig.e1': '拡張ユークリッドの互除法',
     'fig.e3': 'となるdを求める',
     'fig.m': 'm＝c^d mod Nを計算する',
@@ -315,7 +312,9 @@
     card11Step2: 'φ(N)＝(p−1)(q−1)を計算する。',
     card11Step3: 'ed≡1 (mod φ(N))となるdを、拡張ユークリッドの互除法で求める。',
     card11Step4: 'm＝c^d mod Nを計算して出力する。',
-    card11Body2: 'F以外の手順は効率のよい計算だけなので、Fが効率よく動けばRも効率よく動きます。',
+    card11Body2: 'F以外の手順は効率のよい計算だけなので、Fが効率よく動けばRも効率よく動きます。'
+      + 'RはFの中身を見ず、Nを渡してpとqを受け取るだけなので、素因数分解を解くどのアルゴリズムをFに差し込んでも動きます。'
+      + 'つまりRは「ある1つのRが、どのFにも使える」（∃R∀F）というカード10の右の形です。',
     card11Head1: '区分',
     card11Head2: '内容',
     card11Row1a: 'この帰着が示すこと',
@@ -371,10 +370,6 @@
     introLead: 'From two conditions A and B you can build 16 logic operations, AND and OR among them. '
       + 'This tool places all 16 on one diagram by the cases in which each one is true, so that you can see from the positions '
       + 'whether one operation is stricter or looser than another.',
-    introMore: 'More (what the three tabs do)',
-    introFeature1: 'Diagram: choose an operation, and the looser and stricter operations are colored',
-    introFeature2: 'Rules: when you rewrite a condition for access or detection, see whether it became stricter',
-    introFeature3: 'Reference: how to count the 16, how to read "if ... then", the types of proof, and security proofs of ciphers',
     introTF: 'T stands for true (1) and F for false (0).',
     noscript: 'Enable JavaScript to use this tool.',
     tabsLabel: 'Tool tabs',
@@ -535,7 +530,7 @@
     card1Title: 'Where the 16 come from',
     card1Body: 'The truth values of A and B make four combinations (cases): TT, TF, FT and FF. '
       + 'An operation decides whether the answer is true or false in each of the four cases. '
-      + 'There are 2 choices for TT, 2 for TF, 2 for FT and 2 for FF, so there are 2×2×2×2 = 16 combinations in all. '
+      + 'The result for TT is true or false (2 choices), and there are 2 for TF, 2 for FT and 2 for FF, so there are 2×2×2×2 = 16 combinations in all. '
       + 'Sorted by how many cases are true, they are as in the table below.',
     card1Head1: 'Cases that are true',
     card1Head2: 'Operations',
@@ -669,6 +664,7 @@
     'fig.r': 'R: algorithm for the RSA problem',
     'fig.f1': 'F: algorithm for factoring',
     'fig.f2': '(not looked inside)',
+    'fig.p1': 'compute p−1 and q−1',
     'fig.e1': 'Extended Euclidean algorithm',
     'fig.e3': 'finds d',
     'fig.m': 'compute m = c^d mod N',
@@ -679,7 +675,9 @@
     card11Step2: 'Compute φ(N) = (p − 1)(q − 1).',
     card11Step3: 'Find d with ed ≡ 1 (mod φ(N)) by the extended Euclidean algorithm.',
     card11Step4: 'Compute m = c^d mod N and output it.',
-    card11Body2: 'Apart from F, every step is an efficient computation, so if F runs efficiently, so does R.',
+    card11Body2: 'Apart from F, every step is an efficient computation, so if F runs efficiently, so does R. '
+      + 'R does not look inside F; it only gives N and receives p and q, so it works whichever factoring algorithm is plugged in as F. '
+      + 'R therefore has the right-hand form of card 10: "one R works for every F" (∃R ∀F).',
     card11Head1: 'Point',
     card11Head2: 'Content',
     card11Row1a: 'What this reduction shows',

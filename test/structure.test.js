@@ -34,7 +34,7 @@ test('タブ3つ（diagram・rules・reference）と、それぞれのパネル�
   assert.deepEqual([...html.matchAll(/<button\s+id="tab-([a-z]+)" class="tab" type="button" role="tab"/g)].map((m) => m[1]), tabs);
   assert.deepEqual([...html.matchAll(/<section id="panel-([a-z]+)" class="panel" role="tabpanel" aria-labelledby="tab-\1"/g)].map((m) => m[1]), tabs);
   for (const id of ['figure', 'sel-line', 'count-line', 'legend', 'reset', 'crypto', 'detail-body', 'scene-buttons', 'before', 'after', 'verdict',
-    'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'intro-more', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
+    'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
   assert.match(html, /<button id="crypto" class="switch" type="button" role="switch" aria-checked="false" aria-describedby="crypto-hint">/);
@@ -61,10 +61,10 @@ test('ヘルプ：ダイアログの中に、できること・図の読み方�
   for (const href of ['otp-animation', 'perceptron-otp-visualizer', 'account-domino-mapper']) assert.ok(dialog.includes(href), href);
   const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
   assert.deepEqual([...footer.matchAll(/data-i18n="([a-zA-Z0-9]+)"/g)].map((m) => m[1]), ['introNote', 'githubLink']);
-  // 冒頭は目的の段落・できること3つ（たためる）・T/F の対応
+  // 冒頭は目的の段落と T/F の対応だけ（タブでできることはヘルプにある）
   const intro = html.slice(html.indexOf('<section class="intro"'), html.indexOf('</section>', html.indexOf('<section class="intro"')));
   assert.deepEqual([...intro.matchAll(/data-i18n="([a-zA-Z0-9]+)"/g)].map((m) => m[1]),
-    ['introLead', 'introMore', 'introFeature1', 'introFeature2', 'introFeature3', 'introTF']);
+    ['introLead', 'introTF']);
 });
 
 test('外部リンクはすべて別タブ・opener なし。フッターに GitHub のリンク', () => {

@@ -223,14 +223,23 @@
   function buildReduction(container, opts) {
     const W = Math.max(226, Math.min(560, Math.floor(opts.width)));
     const fs = 13, lh = 18;
-    const laneX = 18, x0 = 40, x1 = W - 12, xc = (x0 + x1) / 2, xNe = x1 - 26;
+    // 左の通り道＝c、右の2本＝N と e。箱はその間に置く
+    const laneC = 18, laneN = W - 34, laneE = W - 18, x0 = 40, x1 = W - 48, xc = (x0 + x1) / 2;
     const svg = S('svg', { viewBox: `0 0 ${W} 100`, width: W, height: 100, class: 'reduction', role: 'img', 'aria-label': opts.ariaLabel }, container);
     const lines = (s, max) => wrap(s, max, fs, opts.split);
     const writeLines = (list, x, y, attrs) => list.forEach((l, i) => text(svg, round(x), round(y + i * lh), l, Object.assign({ 'font-size': fs }, attrs)));
-    const vArrow = (x, y1, y2, cls) => {
-      S('line', { x1: round(x), y1: round(y1), x2: round(x), y2: round(y2 - 9), class: 'flow ' + (cls || '') }, svg);
+    const label = (x, y, s, anchor) => text(svg, round(x), round(y), s, { 'font-size': fs, class: 'io', 'text-anchor': anchor || 'start' });
+    const vArrow = (x, y1, y2) => {
+      S('line', { x1: round(x), y1: round(y1), x2: round(x), y2: round(y2 - 9), class: 'flow' }, svg);
       head(svg, [x, y2], [x, y1], 10, 'flow-head');
     };
+    // 通り道から箱の横へ入る矢印（左からか右から）
+    const enter = (lane, y, fromRight) => {
+      const tip = fromRight ? x1 : x0;
+      S('line', { x1: lane, y1: round(y), x2: round(tip + (fromRight ? 9 : -9)), y2: round(y), class: 'flow' }, svg);
+      head(svg, [tip, y], [lane, y], 10, 'flow-head');
+    };
+    const inner = x1 - x0 - 16;
     const box = (y, list, cls) => {
       const h = list.length * lh + 14;
       S('rect', { x: x0, y: round(y), width: round(x1 - x0), height: h, rx: 6, class: 'box ' + cls }, svg);
@@ -238,42 +247,59 @@
       writeLines(list, xc, y + 7 + lh - 4, { 'text-anchor': 'middle', class: 'box-text' });
       return h;
     };
+    // 長い式は、収まらなければ「mod」の前で2行に分ける
+    const formula = (s) => (textWidth(s, fs) <= inner ? [s] : s.split(/ (?=\(mod)/));
     // 入力
-    text(svg, laneX, 14, 'c', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
-    text(svg, xNe, 14, '(N, e)', { 'font-size': fs, 'text-anchor': 'middle', class: 'io' });
+    label(laneC, 14, 'c', 'middle');
+    label((laneN + laneE) / 2, 14, '(N, e)', 'middle');
     const rTop = 26;
-    // R の名前（c の通り道の右、(N, e) の矢印の左に収める）
-    const title = lines(opts.texts.r, xNe - 14 - (laneX + 10));
-    writeLines(title, laneX + 10, rTop + 18, { class: 'box-title' });
+    const title = lines(opts.texts.r, laneN - 12 - (laneC + 10));
+    writeLines(title, laneC + 10, rTop + 18, { class: 'box-title' });
     let y = rTop + 18 + (title.length - 1) * lh + 16;
-    // F（中を見ない箱は二重の枠）
-    vArrow(xNe, 20, y);
-    text(svg, xNe - 6, round(y - 6), 'N', { 'font-size': fs, 'text-anchor': 'end', class: 'io' });
-    const fLines = lines(opts.texts.f1, x1 - x0 - 20).concat(lines(opts.texts.f2, x1 - x0 - 20));
-    y += box(y, fLines, 'box-f');
-    // p, q と、互除法に入れる e, p−1, q−1
-    const gap = 46;
+    const gap = 34;
+    // F（中を見ない箱は二重の枠）。N は右から入る
+    const fLines = lines(opts.texts.f1, inner - 4).concat(lines(opts.texts.f2, inner - 4));
+    const fTop = y;
+    const fh = box(y, fLines, 'box-f');
+    const nY = fTop + fh / 2;
+    enter(laneN, nY, true);
+    label(x1 + 4, nY - 5, 'N');
+    y += fh;
+    // p, q → p−1, q−1 を計算
     vArrow(xc, y, y + gap);
-    text(svg, xc + 8, round(y + 17), 'p, q', { 'font-size': fs, class: 'io' });
-    text(svg, xc + 8, round(y + gap - 6), 'e, p−1, q−1', { 'font-size': fs, class: 'io' });
+    label(xc + 8, y + 22, 'p, q');
     y += gap;
-    const eLines = lines(opts.texts.e1, x1 - x0 - 16).concat(['ed≡1 (mod (p−1)(q−1))'], lines(opts.texts.e3, x1 - x0 - 16));
-    y += box(y, eLines, 'box-e');
-    vArrow(xc, y, y + 34);
-    text(svg, xc + 8, round(y + 22), 'd', { 'font-size': fs, class: 'io' });
-    y += 34;
-    const mLines = lines(opts.texts.m, x1 - x0 - 16);
+    y += box(y, lines(opts.texts.p1, inner), 'box-e');
+    // p−1, q−1 と e → 拡張ユークリッドの互除法
+    vArrow(xc, y, y + gap);
+    label(xc + 8, y + 22, 'p−1, q−1');
+    y += gap;
+    const eTop = y;
+    const eLines = lines(opts.texts.e1, inner).concat(formula('ed≡1 (mod (p−1)(q−1))'), lines(opts.texts.e3, inner));
+    const eh = box(y, eLines, 'box-e');
+    const eY = eTop + eh / 2;
+    enter(laneE, eY, true);
+    label(x1 + 4, eY - 5, 'e');
+    y += eh;
+    // d → m を計算。c は左から、N は右から入る
+    vArrow(xc, y, y + gap);
+    label(xc + 8, y + 22, 'd');
+    y += gap;
     const mTop = y;
-    const mh = box(y, mLines, 'box-m');
-    // c は左の通り道を下り、最後の箱の左から入る
-    const cy = mTop + mh / 2;
-    S('polyline', { points: `${laneX},20 ${laneX},${round(cy)} ${x0 - 9},${round(cy)}`, class: 'flow' }, svg);
-    head(svg, [x0, cy], [laneX, cy], 10, 'flow-head');
+    const mh = box(y, lines(opts.texts.m, inner), 'box-m');
+    const mY = mTop + mh / 2;
+    S('line', { x1: laneC, y1: 20, x2: laneC, y2: round(mY), class: 'flow' }, svg);
+    enter(laneC, mY, false);
+    S('line', { x1: laneN, y1: 20, x2: laneN, y2: round(mY), class: 'flow' }, svg);
+    S('circle', { cx: laneN, cy: round(nY), r: 3, class: 'flow-head' }, svg);
+    enter(laneN, mY, true);
+    label(x1 + 4, mY - 5, 'N');
+    S('line', { x1: laneE, y1: 20, x2: laneE, y2: round(eY), class: 'flow' }, svg);
     y += mh;
     const rBottom = y + 14;
     S('rect', { x: 4, y: rTop, width: W - 8, height: round(rBottom - rTop), rx: 8, class: 'box box-r' }, svg);
     vArrow(xc, y, rBottom + 26);
-    text(svg, xc + 8, round(rBottom + 20), 'm', { 'font-size': fs, class: 'io' });
+    label(xc + 8, rBottom + 20, 'm');
     const H = Math.ceil(rBottom + 32);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('height', H);

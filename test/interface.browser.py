@@ -144,7 +144,6 @@ def test_layout(browser, url, width, height, language, theme, name):
     check(page.evaluate("document.documentElement.lang") == language, (name, "lang"))
     check(page.evaluate("document.documentElement.dataset.theme") == theme, (name, "theme"))
     # The intro lists the three tabs from 600 px; below that it is folded
-    check(page.evaluate("document.getElementById('intro-more').open") == (width >= 600), (name, "intro folded below 600 px"))
     for selector in ("h1", ".subtitle", ".footer-note", ".github"):
         off = page.evaluate(f"""() => {{ const el = document.querySelector('{selector}'); const r = document.createRange();
           r.selectNodeContents(el); const box = r.getBoundingClientRect();
