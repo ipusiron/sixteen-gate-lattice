@@ -129,6 +129,15 @@ test('水の流れのカードは電子回路のカードの直後。文中の�
   }
 });
 
+test('共有：共有の画面は http(s) でタッチの端末のときだけ。ほかはクリップボード、だめなら読み取り専用の欄', () => {
+  const app = read('app.js');
+  assert.match(app, /const useShareSheet = \(\) => \/\^https\?:\$\/\.test\(location\.protocol\) && window\.matchMedia\('\(pointer: coarse\)'\)\.matches;/);
+  assert.match(app, /if \(useShareSheet\(\) && typeof navigator\.share === 'function'\)/);
+  const share = app.slice(app.indexOf('async function share()'), app.indexOf("$('share').addEventListener"));
+  const at = (s) => share.indexOf(s);
+  assert.ok(at('navigator.share') < at('navigator.clipboard') && at('navigator.clipboard') < at('showShareBox(url)'));
+});
+
 test('ヘルプ：ダイアログの中に、できること・図の読み方・出典・関連ツールの順。フッターは注記と GitHub のリンクだけ', () => {
   const dialog = html.slice(html.indexOf('<dialog id="help-dialog"'), html.indexOf('</dialog>'));
   assert.match(html, /<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">/);

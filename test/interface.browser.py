@@ -420,9 +420,13 @@ SHARE_STUB = """(mode) => { Object.defineProperty(navigator, 'share', { value: u
 def test_share(browser, url, name, width, height, language):
     context, page, errors = open_page(browser, url, width, height, language, "light", "&sel=implies,anotb#diagram")
     page.evaluate(SHARE_STUB, "ok")
+    # A computer (a fine pointer) copies the link and does not open the share sheet
+    page.evaluate("""() => { window.__shares = 0;
+      Object.defineProperty(navigator, 'share', { value: () => { window.__shares += 1; return Promise.resolve(); }, configurable: true }); }""")
     before = page.evaluate("[document.getElementById('reset').getBoundingClientRect().left, document.getElementById('share').getBoundingClientRect().left]")
     page.click("#share")
     page.wait_for_function("document.getElementById('share-status').textContent !== ''")
+    check(page.evaluate("window.__shares") == 0, (name, "no share sheet on a computer"))
     copied = page.evaluate("window.__copied")
     check(copied and "sel=implies,anotb" in copied and "lang=" not in copied and copied.endswith("#diagram"), (name, "copied link", copied))
     status = page.text_content("#share-status")
@@ -502,12 +506,14 @@ def test_file_url(browser, name):
     page.goto((ROOT / "index.html").as_uri() + "#rules")
     page.wait_for_function("document.querySelectorAll('#rules-figure .node').length === 16")
     check(not page.evaluate("document.getElementById('panel-rules').hidden"), (name, "file:// opens #rules"))
-    # Share from file:// raises no error, whatever the browser offers
+    # Share from file:// never opens the share sheet: it copies the link, or shows it in the box, without an error
     page.click("#tab-diagram")
-    page.evaluate("Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })")
+    page.evaluate("""() => { window.__shares = 0;
+      Object.defineProperty(navigator, 'share', { value: () => { window.__shares += 1; return Promise.resolve(); }, configurable: true }); }""")
     page.click("#share")
     page.wait_for_timeout(300)
-    shown = page.evaluate("[document.getElementById('share-status').textContent, document.getElementById('share-box').hidden]")
+    shown = page.evaluate("[document.getElementById('share-status').textContent, document.getElementById('share-box').hidden, window.__shares]")
+    check(shown[2] == 0, (name, "file:// does not call navigator.share", shown))
     check(shown[0] != "" or not shown[1], (name, "file:// share gives the link", shown))
     check(not errors, (name, "file:// errors", errors))
     context.close()

@@ -258,6 +258,8 @@
   $('reset').addEventListener('click', () => { state.sel = []; renderDiagram(); });
 
   // 共有：lang を除いたリンクを、共有の画面かクリップボードで渡す。どちらも使えないときは、読み取り専用の欄に出して選ぶ
+  // パソコンのブラウザーの共有の画面に file:// の URL を渡すと不安定なため、共有の画面はスマホ・タブレットの http(s) だけで使い、パソコンではコピーにする
+  const useShareSheet = () => /^https?:$/.test(location.protocol) && window.matchMedia('(pointer: coarse)').matches;
   let shareTimer = 0;
   function shareStatus(key) {
     window.clearTimeout(shareTimer);
@@ -276,7 +278,7 @@
     const url = Core.shareUrl(location.href, state.sel);
     $('share-box').hidden = true;
     try {
-      if (typeof navigator.share === 'function') {
+      if (useShareSheet() && typeof navigator.share === 'function') {
         try {
           await navigator.share({ title: document.title, url });
           return;
