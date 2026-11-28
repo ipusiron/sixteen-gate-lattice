@@ -177,6 +177,34 @@
     'say.free.stricter': '真になる場合が減りました。',
     'say.free.neither': '真になる場合が入れ替わりました。',
     'say.free.same': '真になる場合は変わりません。',
+    notesHeading: '解説',
+    notesTitle: '{scene}について',
+    'notes.permit.1': 'ANDは、社内からの接続で、しかも多要素認証を済ませた接続だけを通します。ORにすると、社外からでも多要素認証を済ませていれば通り、社内からなら多要素認証なしでも通ります。'
+      + 'ANDとORで通る接続が違うのは、表のTFとFTの2行です。',
+    'notes.permit.2': '通る場合が増えるほど、攻撃者が入り込める道も増えます（攻撃面が広がる）。たとえば社内のネットワークに入り込んだ攻撃者は、ORのルールなら多要素認証なしで通れます。'
+      + '開いた直後のORからANDへの書き換えは、この道を閉じる変更です。',
+    'notes.permit.3': '発展：ゼロトラストの考え方では、「社内からなら信用する」という前提を置かず、接続のたびに利用者と端末を確かめます。'
+      + '条件付きアクセスと呼ばれる仕組みでは、場所・端末の状態・サインインの危険度などを組み合わせて、許可するか、追加の確認を求めるか、拒否するかを決めます。条件をANDで足すほど、図の下の段へ動きます。',
+    'notes.detect.1': 'ANDは、深夜で、しかも初めての端末からのログインだけに警告を出します。ORにすると、どちらか一方でも警告します。'
+      + '厳しくする（AND）と誤検知は減りますが見逃しが増え、緩くする（OR）とその逆になります。',
+    'notes.detect.2': '開いた直後のORからANDへの書き換えでは、昼間に初めての端末から入った攻撃者には警告が出なくなります。どの見逃しなら受け入れられるかを決めてから、ルールを厳しくする必要があります。',
+    'notes.detect.3': '発展：実際の監視では、1つ1つは弱い兆候を組み合わせて警告を出す相関ルールがよく使われます。兆候ごとに点数を付け、合計がしきい値を超えたら警告する方法もあります。'
+      + '兆候が「ある・ない」だけでなく強さを持つ場合や、兆候の数が多い場合は、2つの条件の真偽だけを扱うこのツールの外の話です。',
+    'notes.implication.1': '「社外からの接続は、すべて多要素認証を済ませている」（A→B）と「多要素認証を済ませた接続は、すべて社外からのものだ」（B→A）は、似ていても別の主張です。'
+      + 'ポリシーの文を書き直すときや、監査で確かめるときに、この取り違えが起こります。',
+    'notes.implication.2': 'たとえばA→Bを確かめたいのに、多要素認証を済ませた接続を集めて「すべて社外からだった」と確かめても、それはB→Aです。'
+      + 'A→Bを確かめるには、社外からの接続を集めて、そのすべてが多要素認証を済ませているかを見ます。',
+    'notes.implication.3': '発展：監査では、A→Bが破れる場合、つまりA∧¬B（社外からで、多要素認証を済ませていない接続）の件数を数えると確かめられます。'
+      + '0件ならA→Bは記録の上で成り立っており、1件でもあれば、その記録が反例です。図では、A∧¬BはA→Bを180度回した位置にあります。',
+    'notes.recovery.1': 'パスワードの再設定を、メールの確認かSMSの確認のどちらかで受け付ける（OR）と、攻撃者は破りやすいほうの入口を選べます。アカウント全体の強さは、一番弱い入口の強さで決まります。',
+    'notes.recovery.2': 'たとえば、攻撃者が携帯電話会社をだまして電話番号を自分のSIMカードに移す（SIMスワップ）と、SMSで届く確認のコードを受け取れます。'
+      + 'SMSの確認だけで再設定できるなら、パスワードがどれだけ強くても、そこから乗っ取られます。',
+    'notes.recovery.3': '開いた直後のORからANDへの書き換えは両方の確認を求めるので、攻撃者が選べる入口は減ります。その代わり、正しい持ち主がメールかSMSのどちらかを使えなくなったときに、再設定できない場合が増えます。',
+    'notes.recovery.4': '発展：入口そのものを減らすことも大切です。パスキーは端末に保存した鍵で利用者を確かめる方式で、フィッシングに強く、パスワードの再設定に頼る場面を減らせます。'
+      + 'あるアカウントの復旧の入口が別のアカウントにつながっている様子は、Account Domino Mapperで地図にできます。',
+    'notes.free.1': 'AとBに意味を付けない場面です。図の上の段ほど真になる場合が多い緩い演算、下の段ほど真になる場合が少ない厳しい演算です。',
+    'notes.free.2': '変更前から線を上へたどって変更後へ行ければ「緩くなった」、下へたどれれば「厳しくなった」、どちらへもたどれなければ「どちらでもない」です。'
+      + 'ほかの場面に当てはまらないルールは、AとBを自分の条件に置き換えて、ここで判定できます。',
 
     // ===== タブ3：座学 =====
     refLead: 'カードを5つの分野に分けました。分野の見出しを押すと開き、もう一度押すと閉じます。',
@@ -640,6 +668,54 @@
     'say.free.stricter': 'Fewer cases are true.',
     'say.free.neither': 'The cases that are true changed places.',
     'say.free.same': 'The cases that are true do not change.',
+    notesHeading: 'Notes',
+    notesTitle: 'About: {scene}',
+    'notes.permit.1': 'AND lets through only connections that come from inside the office and have passed multi-factor authentication. '
+      + 'With OR, a connection from outside passes if it has multi-factor authentication, and one from inside passes even without it. '
+      + 'AND and OR differ in the two rows TF and FT of the table.',
+    'notes.permit.2': 'The more cases pass, the more ways an attacker has to get in (the attack surface grows). '
+      + 'An attacker who has got into the office network, for example, passes an OR rule without multi-factor authentication. '
+      + 'The change shown at first, from OR to AND, closes that way in.',
+    'notes.permit.3': 'Going further: zero trust drops the assumption that a connection from inside the office can be trusted, '
+      + 'and checks the user and the device on every connection. '
+      + 'With what is called conditional access, conditions such as location, '
+      + 'device state and sign-in risk are combined to allow access, ask for another check, or block it. '
+      + 'Each condition added with AND moves the rule down the diagram.',
+    'notes.detect.1': 'AND raises an alert only for a login that is late at night and from a new device; OR raises one for either. '
+      + 'Stricter (AND) means fewer false alarms but more misses; looser (OR) means the opposite.',
+    'notes.detect.2': 'With the change shown at first, from OR to AND, '
+      + 'an attacker who logs in from a new device in the daytime no longer raises an alert. '
+      + 'Before making a rule stricter, decide which misses are acceptable.',
+    'notes.detect.3': 'Going further: real monitoring often uses correlation rules that raise an alert from a combination of signs that are each weak on their own. '
+      + 'Another way gives each sign a score and raises an alert when the total passes a threshold. '
+      + 'When signs have strengths rather than just being present or absent, or when there are many of them, '
+      + 'this goes beyond this tool, which handles only the truth values of two conditions.',
+    'notes.implication.1': '"Every connection from outside has passed multi-factor authentication" (A→B) and '
+      + '"every connection that passed multi-factor authentication came from outside" (B→A) look alike but claim different things. '
+      + 'The two get mixed up when a policy is reworded or checked in an audit.',
+    'notes.implication.2': 'For example, if you want to check A→B but collect the connections that passed multi-factor authentication '
+      + 'and find that all came from outside, you have checked B→A. '
+      + 'To check A→B, collect the connections from outside and see whether every one of them passed multi-factor authentication.',
+    'notes.implication.3': 'Going further: an audit can check A→B by counting the cases that break it, that is, '
+      + 'A∧¬B (connections from outside without multi-factor authentication). '
+      + 'If there are none, A→B holds in the records; if there is even one, that record is a counterexample. '
+      + 'In the diagram, A∧¬B is where A→B lands when the diagram is turned 180 degrees.',
+    'notes.recovery.1': 'If a password reset is accepted after either an email check or an SMS check (OR), '
+      + 'an attacker can pick whichever way in is easier to break. '
+      + 'The account as a whole is only as strong as its weakest way in.',
+    'notes.recovery.2': 'For example, an attacker who tricks a mobile carrier into moving the phone number to the attacker\'s SIM card '
+      + '(a SIM swap) receives the codes sent by SMS. '
+      + 'If an SMS check alone is enough for a reset, the account can be taken over that way, however strong the password is.',
+    'notes.recovery.3': 'The change shown at first, from OR to AND, asks for both checks, so the attacker has fewer ways in to choose from. '
+      + 'In exchange, the rightful owner can no longer reset the password after losing access to either the email or the phone.',
+    'notes.recovery.4': 'Going further: reducing the ways in matters too. '
+      + 'A passkey confirms the user with a key stored on the device; it resists phishing and leaves fewer occasions to rely on a password reset. '
+      + 'Account Domino Mapper maps how the recovery routes of one account lead to other accounts.',
+    'notes.free.1': 'Here A and B have no meaning. '
+      + 'The higher the row, the more cases are true and the looser the operation; the lower the row, the stricter.',
+    'notes.free.2': 'If you can follow the lines up from the rule before to the rule after, it became looser; if down, '
+      + 'stricter; if neither way, the answer is neither. '
+      + 'A rule that fits none of the other situations can be judged here by reading A and B as your own conditions.',
 
     refLead: 'The cards are grouped into five fields. Press the heading of a field to open it, and press it again to close it.',
     genreA: 'The 16 operations and the diagram (5 cards)',

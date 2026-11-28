@@ -106,3 +106,12 @@ test('語の切れ目：句に分けても元の文に戻り、1語として扱�
   assert.ok(!I18n.phrases(M.ja.card11Body3).some((p) => p.endsWith('RSA')));
   assert.deepEqual(I18n.phrases('Plain English text'), ['Plain English text']);
 });
+
+test('解説：5つの場面それぞれに2〜4段落（日英）', () => {
+  for (const s of C.SCENES) {
+    let n = 0;
+    while (M.has(`notes.${s.id}.${n + 1}`)) n += 1;
+    assert.ok(n >= 2 && n <= 4, `${s.id}: ${n}`);
+    for (let i = 1; i <= n; i++) assert.ok(M.en[`notes.${s.id}.${i}`], `${s.id} ${i}`);
+  }
+});

@@ -41,7 +41,7 @@ CSP_WATCH = """document.addEventListener('securitypolicyviolation', (e) => {
 WRAP_CHECK = """(help) => {
   const sel = help ? '.help-body li, .help-body p' : ['.intro-lead', '.intro-list li', '.intro-tf'].concat(['.lead', '.seg-note', '.rank-note',
     '.sel-line', '.count-line', '.legend li', '.detail p', '.detail dd', '.meaning', '.scene-desc', '.verdict', '.say', '.scene-note',
-    '.study-card p', '.study-card td', '.study-card li', '.cases-table td'].map((x) => '.panel:not([hidden]) ' + x)).join(', ');
+    '.study-card p', '.study-card td', '.study-card li', '.cases-table td', '.notes-body p', '.notes-body h3'].map((x) => '.panel:not([hidden]) ' + x)).join(', ');
   const out = [];
   for (const el of document.querySelectorAll(sel)) {
     if (!el.getClientRects().length) continue;
@@ -163,13 +163,16 @@ def test_layout(browser, url, width, height, language, theme, name):
             if other != tab:
                 check(page.is_hidden(f"#panel-{other}"), (name, tab, other, "other panel hidden"))
         check(page.evaluate("location.hash") == "#" + tab, (name, tab, "hash"))
+        if tab == "rules":
+            page.evaluate("document.getElementById('rules-notes').open = true")
+            page.wait_for_timeout(50)
         if tab == "reference":
             # Only the first field is open at first; summaries are at least 44 px high. Open all of them before measuring
-            check(page.evaluate("[...document.querySelectorAll('details.genre')].map(d => d.open)") == [True, False, False, False, False],
+            check(page.evaluate("[...document.querySelectorAll('#panel-reference details.genre')].map(d => d.open)") == [True, False, False, False, False],
                   (name, "only the first field is open"))
-            heights = page.evaluate("[...document.querySelectorAll('.genre-summary')].map(s => s.getBoundingClientRect().height)")
+            heights = page.evaluate("[...document.querySelectorAll('#panel-reference .genre-summary')].map(s => s.getBoundingClientRect().height)")
             check(min(heights) >= 44, (name, "summary height", heights))
-            page.evaluate("document.querySelectorAll('details.genre').forEach(d => { d.open = true; })")
+            page.evaluate("document.querySelectorAll('#panel-reference details.genre').forEach(d => { d.open = true; })")
             page.wait_for_timeout(150)
             check(page.evaluate("!!document.querySelector('#reduction-figure svg') && !!document.querySelector('#quant-figure svg')"),
                   (name, "figures drawn when the fields open"))
@@ -313,13 +316,21 @@ def test_diagram(browser, url, name, width, height):
 def test_rules(browser, url, name, width, height):
     context, page, errors = open_page(browser, url, width, height, "ja", "light", "#rules")
     verdict = lambda: page.text_content("#verdict")
-    check(verdict() == "判定：緩くなった（当てはまる場合が増えた）", (name, "permit", verdict()))
+    check(verdict() == "判定：厳しくなった（当てはまる場合が減った）", (name, "permit", verdict()))
     check(page.evaluate("document.querySelectorAll('#rules-figure .edge.path').length") == 2, (name, "path along two lines"))
     check(page.evaluate("document.querySelectorAll('#rules-figure .arrow-head').length") == 1, (name, "arrow head"))
-    check(page.evaluate("[...document.querySelectorAll('#cases-body tr')].map(r => r.className)") == ["", "gained", "gained", ""], (name, "rows"))
-    check(page.text_content("#say") == "通れる場合が増えました。通してはいけない場合まで通していないかを確かめてください。", (name, "say permit"))
+    check(page.evaluate("[...document.querySelectorAll('#cases-body tr')].map(r => r.className)") == ["", "lost", "lost", ""], (name, "rows"))
+    check(page.text_content("#say") == "通れる場合が減りました。これまで通れた人が通れなくなります。", (name, "say permit"))
+    # Notes at the bottom: closed at first; the text follows the situation
+    check(not page.evaluate("document.getElementById('rules-notes').open"), (name, "notes closed at first"))
+    page.click("#rules-notes > summary")
+    notes = lambda: page.text_content("#notes-body")
+    permit_notes = notes()
+    check(permit_notes.startswith("許可のルールについて") and "ゼロトラスト" in permit_notes, (name, "notes permit", permit_notes[:30]))
+    check(page.evaluate("document.querySelectorAll('#notes-body p').length") == 3, (name, "notes permit paragraphs"))
     page.click("[data-scene=detect]")
-    check(page.text_content("#say").startswith("警告を出す場合が増えました。"), (name, "detect"))
+    check(page.text_content("#say").startswith("警告を出す場合が減りました。"), (name, "detect"))
+    check(notes() != permit_notes and "相関ルール" in notes(), (name, "notes follow the situation"))
     page.click("[data-scene=implication]")
     check(verdict() == "判定：どちらでもない（当てはまる場合が入れ替わった）", (name, "implication"))
     check(page.evaluate("document.querySelectorAll('#rules-figure .arrow-line.neither').length") == 1, (name, "arc"))
@@ -329,6 +340,11 @@ def test_rules(browser, url, name, width, height):
     page.click("[data-scene=recovery]")
     check(verdict() == "判定：厳しくなった（当てはまる場合が減った）", (name, "recovery"))
     check(page.is_visible("#scene-link a") and page.get_attribute("#scene-link a", "target") == "_blank", (name, "link to the related tool"))
+    check("SIMスワップ" in page.text_content("#notes-body"), (name, "notes recovery"))
+    check(not page.evaluate(STICK_OUT, "panel-rules"), (name, "notes inside the panel"))
+    for issue in page.evaluate(WRAP_CHECK, False):
+        WRAP_ISSUES.append((name, "notes", *issue))
+        check(False, (name, "notes", "mid-word", *issue))
     page.select_option("#after", "or")
     check(verdict() == "判定：同じ（当てはまる場合は変わらない）", (name, "same"))
     check("same" in page.get_attribute("#rules-figure .node[data-id=or]", "class"), (name, "double frame"))
@@ -340,7 +356,7 @@ def test_rules(browser, url, name, width, height):
     check(page.text_content("#scene-meaning") == "A＝条件A　B＝条件B", (name, "free meaning"))
     # The diagram of the tab is only a picture: pressing selects nothing
     page.evaluate("document.querySelector('#rules-figure .node[data-id=xor]').dispatchEvent(new MouseEvent('click', { bubbles: true }))")
-    check(page.input_value("#before") == "and" and page.input_value("#after") == "or", (name, "rules diagram is display only"))
+    check(page.input_value("#before") == "or" and page.input_value("#after") == "and", (name, "rules diagram is display only"))
     check(page.evaluate("document.querySelectorAll('#rules-figure .node[tabindex]').length") == 0, (name, "no focusable marks"))
     # The selection of the diagram tab is kept apart
     page.click("#tab-diagram")

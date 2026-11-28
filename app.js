@@ -41,8 +41,8 @@
     sel: ['and'],
     crypto: false,
     scene: 'permit',
-    before: 'and',
-    after: 'or',
+    before: Core.SCENES[0].before, // 許可のルールの初めの変更前・変更後
+    after: Core.SCENES[0].after,
   };
 
   // ===== 名前 =====
@@ -451,6 +451,12 @@
   $('before').addEventListener('change', () => { state.before = $('before').value; renderRules(); });
   $('after').addEventListener('change', () => { state.after = $('after').value; renderRules(); });
 
+  // 一番下の「解説」：選んでいる場面の段落を順に出す（notes.<場面>.1, .2, …）
+  function renderNotes(id) {
+    const parts = [E('h3', null, words(t('notesTitle', { scene: t(`scene.${id}.label`).replace(/​/g, '') })))];
+    for (let i = 1; Messages.has(`notes.${id}.${i}`); i++) parts.push(words(t(`notes.${id}.${i}`), 'p'));
+    $('notes-body').replaceChildren(...parts);
+  }
   function renderRules() {
     const scene = Core.SCENES.find((s) => s.id === state.scene);
     for (const b of sceneButtons) b.setAttribute('aria-pressed', b.dataset.scene === scene.id ? 'true' : 'false');
@@ -471,6 +477,7 @@
       class: [row.change, scene.id === 'implication' && i === 2 ? 'focus-row' : null].filter(Boolean).join(' ') || null,
     }, E('td', null, tf(row.a)), E('td', null, tf(row.b)), E('td', { class: row.before ? 'yes' : null }, tf(row.before)),
     E('td', { class: row.after ? 'yes' : null }, tf(row.after)), E('td', { class: 'change' }, row.change ? words(t(row.change)) : ''))));
+    renderNotes(scene.id);
     const note = $('scene-note');
     note.hidden = !Messages.has(`scene.${scene.id}.note`);
     note.replaceChildren(note.hidden ? '' : words(t(`scene.${scene.id}.note`)));
@@ -502,7 +509,7 @@
     }
   }
   // 分野を開いたときは、中の図を描き直す（閉じている間は幅が0で描けないため）
-  for (const genre of document.querySelectorAll('details.genre')) {
+  for (const genre of document.querySelectorAll('#panel-reference details.genre')) {
     genre.addEventListener('toggle', () => { if (genre.open) fitFigures(true); });
   }
   $('card8-go').addEventListener('click', () => {

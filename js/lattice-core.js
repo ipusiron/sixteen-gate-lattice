@@ -154,11 +154,11 @@
 
   // 場面：種類（許可・検知・復旧・自由）と、初めの変更前・変更後
   const SCENES = Object.freeze([
-    Object.freeze({ id: 'permit', kind: 'permit', before: 'and', after: 'or' }),
-    Object.freeze({ id: 'detect', kind: 'detect', before: 'and', after: 'or' }),
+    Object.freeze({ id: 'permit', kind: 'permit', before: 'or', after: 'and' }),
+    Object.freeze({ id: 'detect', kind: 'detect', before: 'or', after: 'and' }),
     Object.freeze({ id: 'implication', kind: 'free', before: 'implies', after: 'converse' }),
     Object.freeze({ id: 'recovery', kind: 'recovery', before: 'or', after: 'and' }),
-    Object.freeze({ id: 'free', kind: 'free', before: 'and', after: 'or' }),
+    Object.freeze({ id: 'free', kind: 'free', before: 'or', after: 'and' }),
   ]);
   const KINDS = Object.freeze(['permit', 'detect', 'recovery', 'free']);
   const VERDICTS = Object.freeze(['looser', 'stricter', 'neither', 'same']);

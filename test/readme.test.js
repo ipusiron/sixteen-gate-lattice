@@ -80,12 +80,15 @@ test('見出し：シリーズの順で、日英が同じ数・同じ順', () =>
 });
 
 test('例の値：このツールならではの使い方の値を、計算部で出し直して日英とも照らし合わせる', () => {
-  const change = C.compare('and', 'or');
-  assert.equal(change.verdict, 'looser');
-  const gainedCases = change.rows.map((r, i) => (r.change === 'gained' ? C.CASE_LABELS[i] : null)).filter(Boolean);
-  assert.deepEqual(gainedCases, ['TF', 'FT']);
-  assert.ok(ja.includes(`当てはまる場合が${change.gained}つ増えます（${gainedCases.join('と')}）`));
-  assert.ok(en.includes(`with two more cases matching (${gainedCases.join(' and ')})`) && change.gained === 2);
+  const change = C.compare('or', 'and');
+  assert.equal(change.verdict, 'stricter');
+  const lostCases = change.rows.map((r, i) => (r.change === 'lost' ? C.CASE_LABELS[i] : null)).filter(Boolean);
+  assert.deepEqual(lostCases, ['TF', 'FT']);
+  assert.ok(ja.includes(`当てはまる場合が${change.lost}つ減ります（${lostCases.join('と')}）`));
+  assert.ok(en.includes(`with two fewer cases matching (${lostCases.join(' and ')})`) && change.lost === 2);
+  // 許可のルールを開いた直後の変更前・変更後と同じ
+  const permit = C.SCENES.find((s) => s.id === 'permit');
+  assert.deepEqual([permit.before, permit.after], ['or', 'and']);
   const swap = C.compare('implies', 'converse');
   assert.equal(swap.verdict, 'neither');
   assert.ok(ja.includes(`当てはまるようになった場合が${swap.gained}つ、外れた場合が${swap.lost}つ`));

@@ -190,7 +190,7 @@ test('線をたどる道：比べられる組は、隣の段へ1本ずつ進む�
 
 test('場面：5つの場面の初めの判定と、種類と判定の16文のキー', () => {
   const verdicts = Object.fromEntries(C.SCENES.map((s) => [s.id, C.compare(s.before, s.after).verdict]));
-  assert.deepEqual(verdicts, { permit: 'looser', detect: 'looser', implication: 'neither', recovery: 'stricter', free: 'looser' });
+  assert.deepEqual(verdicts, { permit: 'stricter', detect: 'stricter', implication: 'neither', recovery: 'stricter', free: 'stricter' });
   const keys = C.KINDS.flatMap((k) => C.VERDICTS.map((v) => C.sentenceKey(k, v)));
   assert.equal(new Set(keys).size, 16);
   assert.equal(C.sentenceKey('detect', 'looser'), 'say.detect.looser');

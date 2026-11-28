@@ -34,7 +34,7 @@ test('タブ3つ（diagram・rules・reference）と、それぞれのパネル�
   assert.deepEqual([...html.matchAll(/<button\s+id="tab-([a-z]+)" class="tab" type="button" role="tab"/g)].map((m) => m[1]), tabs);
   assert.deepEqual([...html.matchAll(/<section id="panel-([a-z]+)" class="panel" role="tabpanel" aria-labelledby="tab-\1"/g)].map((m) => m[1]), tabs);
   for (const id of ['figure', 'sel-line', 'count-line', 'legend', 'reset', 'share', 'share-status', 'share-url', 'crypto', 'detail-body',
-    'scene-buttons', 'before', 'after', 'verdict',
+    'scene-buttons', 'before', 'after', 'verdict', 'rules-notes', 'notes-body',
     'say', 'rules-figure', 'cases-body', 'reduction-figure', 'card8-go', 'theme', 'language', 'help', 'help-dialog', 'help-close']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }

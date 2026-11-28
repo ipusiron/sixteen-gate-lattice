@@ -345,6 +345,11 @@ th { background: var(--bg); font-size: .875rem; }
 }
 .genre[open] > .genre-summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
 .genre > .study-grid { padding: .7rem; }
+/* ルールで読むタブの一番下の「解説」：今選んでいる場面の話を出す */
+.notes { margin-top: 1rem; }
+.notes-body { padding: .2rem .8rem .6rem; }
+.notes-body h3 { margin: .5rem 0 .4rem; font-size: 1rem; color: var(--ink); }
+.notes-body p { margin: 0 0 .5rem; font-size: .9375rem; }
 @media (max-width: 399px) {
   .genre > .study-grid { padding: .5rem .4rem; }
 }
