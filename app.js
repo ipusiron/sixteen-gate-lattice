@@ -107,6 +107,7 @@
   // ===== タブ =====
   function selectTab(name, focus) {
     if (!TABS.includes(name)) name = 'diagram';
+    if (state.tab !== name) resetShare();
     state.tab = name;
     for (const tab of TABS) {
       const button = $('tab-' + tab);
@@ -143,7 +144,9 @@
     else params.delete('sel');
     const query = params.toString().replace(/%2C/g, ',');
     const url = (query ? '?' + query : location.pathname) + '#' + state.tab;
-    if (location.search + location.hash !== (query ? '?' + query : '') + '#' + state.tab) history.replaceState(null, '', url);
+    if (location.search + location.hash !== (query ? '?' + query : '') + '#' + state.tab) {
+      try { history.replaceState(null, '', url); } catch (_) { /* 履歴を更新できなくても図を描き直す */ }
+    }
   }
   const tabFromHash = () => {
     const h = location.hash.replace('#', '');
@@ -271,6 +274,16 @@
   // パソコンのブラウザーの共有の画面に file:// の URL を渡すと不安定なため、共有の画面はスマホ・タブレットの http(s) だけで使い、パソコンではコピーにする
   const useShareSheet = () => /^https?:$/.test(location.protocol) && window.matchMedia('(pointer: coarse)').matches;
   let shareTimer = 0;
+  let shareRevision = 0;
+  let shareSelection = '';
+  function resetShare(keepBox = false) {
+    shareRevision++;
+    shareStatus(null);
+    if (!keepBox) {
+      $('share-box').hidden = true;
+      $('share-url').value = '';
+    }
+  }
   function shareStatus(key) {
     window.clearTimeout(shareTimer);
     if (key) I18n.setText($('share-status'), t(key));
@@ -291,7 +304,8 @@
   }
   async function share() {
     const url = Core.shareUrl(location.href, state.sel, publicUrl());
-    $('share-box').hidden = true;
+    resetShare();
+    const revision = shareRevision;
     try {
       if (useShareSheet() && typeof navigator.share === 'function') {
         try {
@@ -301,18 +315,24 @@
           if (error && error.name === 'AbortError') return; // 共有の画面を閉じただけ
         }
       }
+      if (revision !== shareRevision) return;
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         await navigator.clipboard.writeText(url);
-        shareStatus('shareCopied');
+        if (revision === shareRevision) shareStatus('shareCopied');
         return;
       }
     } catch (_) { /* 使えないときは下の欄に出す */ }
-    showShareBox(url);
+    if (revision === shareRevision) showShareBox(url);
   }
   $('share').addEventListener('click', () => { share(); });
   $('crypto').addEventListener('click', () => { state.crypto = !state.crypto; renderDiagram(); });
 
   function renderDiagram() {
+    const selection = state.sel.join(',');
+    if (shareSelection !== selection) {
+      shareSelection = selection;
+      resetShare(true); // 開いていた手動コピー欄は、描き直し時に最新の選択へ更新する
+    }
     writeUrl();
     const sel = state.sel;
     const one = sel.length === 1 ? sel[0] : null;
@@ -576,7 +596,7 @@
     renderRules();
     fitFigures(true);
   }
-  I18n.onChange(() => renderAll());
+  I18n.onChange(() => { resetShare(); renderAll(); });
 
   // ===== 開始 =====
   I18n.init(document);
