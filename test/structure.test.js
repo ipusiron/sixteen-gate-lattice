@@ -193,3 +193,25 @@ test('明暗の初期化：保存した値か端末の設定で、描画の前�
   assert.doesNotMatch(src, /setItem/, '初回は保存しない');
   assert.ok(html.indexOf('href="style.css"') < html.indexOf('src="theme-init.js"'));
 });
+
+test('共有の取り消し後に以前のコピー結果や代替の共有欄を出さない', async () => {
+  const app = read('app.js');
+  const elements = { 'share-url': {}, 'share-box': {}, 'share-status': { replaceChildren() {} } };
+  const pending = [], messages = [];
+  const api = require('node:vm').runInNewContext(
+    app.slice(app.indexOf('let shareTimer'), app.indexOf("$('share').addEventListener")) + '\n({ share, resetShare })', {
+      $: id => elements[id], t: key => key, state: { sel: [] }, location: {}, document: { querySelector: () => null },
+      Core: { shareUrl: () => 'https://example.org/' }, I18n: { setText: (_, msg) => messages.push(msg) },
+      window: { clearTimeout() {}, setTimeout() {} }, useShareSheet: () => false,
+      navigator: { clipboard: { writeText: () => new Promise((ok, fail) => pending.push({ ok, fail })) } }
+    });
+  const first = api.share(), second = api.share();
+  pending[1].ok(); await second;
+  pending[0].fail(); await first;
+  assert.equal(elements['share-box'].hidden, true);
+  assert.deepEqual(messages, ['shareCopied']);
+  const third = api.share();
+  api.resetShare();
+  pending[2].ok(); await third;
+  assert.deepEqual(messages, ['shareCopied']);
+});
