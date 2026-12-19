@@ -215,3 +215,26 @@ test('共有の取り消し後に以前のコピー結果や代替の共有欄�
   pending[2].ok(); await third;
   assert.deepEqual(messages, ['shareCopied']);
 });
+
+test('URL：開いた直後の例の AND は書かず、?lang= で開いたあとに替えた言語を URL にも合わせる', () => {
+  const app = read('app.js');
+  const run = (search, state, lang) => {
+    const written = [];
+    const api = require('node:vm').runInNewContext(
+      app.slice(app.indexOf('function writeUrl'), app.indexOf('const tabFromHash')) + '\n({ writeUrl })', {
+        URLSearchParams, state, I18n: { lang },
+        location: { search, hash: '#diagram', pathname: '/sixteen-gate-lattice/' },
+        history: { replaceState: (_, __, url) => written.push(url) },
+      });
+    api.writeUrl();
+    return written.at(-1) || search + '#diagram';
+  };
+  // 例の AND は URL に書かない（読み込み直しても例のまま）
+  assert.equal(run('', { tab: 'diagram', sel: ['and'], example: true }, 'ja'), '#diagram'); // 書き換えない
+  // 利用者が選んだ AND は書く
+  assert.equal(run('', { tab: 'diagram', sel: ['and'], example: false }, 'ja'), '?sel=and#diagram');
+  // ?lang=en で開いて日本語へ替えたら、lang も ja にする
+  assert.equal(run('?lang=en&sel=or', { tab: 'rules', sel: ['or'], example: false }, 'ja'), '?lang=ja&sel=or#rules');
+  // lang のない URL には足さない
+  assert.equal(run('?sel=or', { tab: 'diagram', sel: ['or'], example: false }, 'en'), '?sel=or#diagram');
+});

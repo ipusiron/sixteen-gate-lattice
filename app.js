@@ -140,8 +140,11 @@
   }
   function writeUrl() {
     const params = new URLSearchParams(location.search);
-    if (state.sel.length) params.set('sel', state.sel.join(','));
+    // 開いた直後の例の AND は URL に書かない（書くと、読み込み直したときに例でなくなる）
+    if (state.sel.length && !state.example) params.set('sel', state.sel.join(','));
     else params.delete('sel');
+    // ?lang= で開いたあとに言語を替えたら、URL の lang も合わせる（読み込み直したときに元の言語へ戻らないように）
+    if (params.has('lang')) params.set('lang', I18n.lang);
     const query = params.toString().replace(/%2C/g, ',');
     const url = (query ? '?' + query : location.pathname) + '#' + state.tab;
     if (location.search + location.hash !== (query ? '?' + query : '') + '#' + state.tab) {
